@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "416a3df7465f48b0",
+        "id": "cbe39d5dea6eeb11",
         "type": "tabs",
         "children": [
           {
-            "id": "1e28f2b866ecce50",
+            "id": "018aa884b741cb41",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Xem biểu đồ"
+              "type": "markdown",
+              "state": {
+                "file": "Hello.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Hello"
             }
           }
         ]
@@ -90,6 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "Chưa đặt tên.base",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -99,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Liên kết đến"
+              "title": "Liên kết đến của Chưa đặt tên"
             }
           },
           {
@@ -108,11 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "Chưa đặt tên.base",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Liên kết đi ra"
+              "title": "Liên kết đi ra từ Chưa đặt tên"
             }
           },
           {
@@ -150,12 +156,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "Chưa đặt tên.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Đề cương"
+              "title": "Đề cương của Chưa đặt tên"
             }
           }
         ]
@@ -173,12 +180,17 @@
       "daily-notes:Mở ghi chú hôm nay": false,
       "templates:Chèn mẫu": false,
       "command-palette:Mở khay lệnh": false,
-      "bases:Tạo cơ sở mới": false
+      "bases:Tạo cơ sở mới": false,
+      "obsidian-git:Open Git source control": false
     }
   },
-  "active": "1e28f2b866ecce50",
+  "active": "018aa884b741cb41",
   "lastOpenFiles": [
+    "Chưa đặt tên.canvas",
+    "Hello.md",
     "Chào mừng.md",
+    "Chưa đặt tên.base",
+    "Chưa đặt tên",
     "03_Cheatsheets",
     "thư mục không có tiêu đề",
     "02_Knowledge_Base",
