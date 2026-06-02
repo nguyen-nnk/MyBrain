@@ -160,13 +160,23 @@
               "icon": "lucide-list",
               "title": "Đề cương của Chưa đặt tên"
             }
+          },
+          {
+            "id": "346d5f8cac3ca678",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
           }
-        ]
+        ],
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
