@@ -157,13 +157,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Chưa đặt tên.base",
+                "file": "NGÔN SỨ.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Đề cương của Chưa đặt tên"
+              "title": "Đề cương của NGÔN SỨ"
             }
           },
           {
@@ -177,7 +177,7 @@
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
@@ -195,12 +195,14 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "b79bf390ceeab5b2",
+  "active": "9f41ea500bdeff3b",
   "lastOpenFiles": [
+    "Chưa đặt tên 2.base",
+    "Chưa đặt tên.base",
+    "Chưa đặt tên 1.canvas",
     "NGÔN SỨ.md",
     "Chưa đặt tên 1.base",
     "Chưa đặt tên.canvas",
-    "Chưa đặt tên.base",
     "2026-06-01.md",
     "Hello.md",
     "Chào mừng.md",
