@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "79658544431f3c0a",
+        "id": "ebb6966dfb1ee2ef",
         "type": "tabs",
         "children": [
           {
-            "id": "cb67750a660b735c",
+            "id": "b79bf390ceeab5b2",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "NGÔN SỨ.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Tab mới"
+              "title": "NGÔN SỨ"
             }
           }
         ]
@@ -74,7 +78,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "6c4b4995a9155fc7",
@@ -190,11 +195,13 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "cb67750a660b735c",
+  "active": "b79bf390ceeab5b2",
   "lastOpenFiles": [
+    "NGÔN SỨ.md",
+    "Chưa đặt tên 1.base",
     "Chưa đặt tên.canvas",
-    "2026-06-01.md",
     "Chưa đặt tên.base",
+    "2026-06-01.md",
     "Hello.md",
     "Chào mừng.md",
     "Chưa đặt tên",

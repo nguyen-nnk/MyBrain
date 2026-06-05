@@ -1,13 +1,4 @@
 {
-	"nodes":[
-		{"id":"7834f85a04e88e0c","x":-920,"y":100,"width":250,"height":94,"type":"text","text":""},
-		{"id":"f2f44d2b8da807d8","x":-1560,"y":260,"width":250,"height":94,"color":"1","type":"text","text":""}
-	],
-	"edges":[
-		{"id":"49d3488f17a30f89","fromNode":"f2f44d2b8da807d8","fromSide":"top","toNode":"7834f85a04e88e0c","toSide":"bottom"},
-		{"id":"7c90e55115962d6c","fromNode":"7834f85a04e88e0c","fromSide":"bottom","toNode":"f2f44d2b8da807d8","toSide":"top"},
-		{"id":"ea78a7497ebf25b7","fromNode":"f2f44d2b8da807d8","fromSide":"bottom","toNode":"7834f85a04e88e0c","toSide":"top"},
-		{"id":"4a7937b206761699","fromNode":"7834f85a04e88e0c","fromSide":"right","toNode":"f2f44d2b8da807d8","toSide":"left"},
-		{"id":"d6a1b321e4294370","fromNode":"f2f44d2b8da807d8","fromSide":"right","toNode":"7834f85a04e88e0c","toSide":"left"}
-	]
+	"nodes":[],
+	"edges":[]
 }
