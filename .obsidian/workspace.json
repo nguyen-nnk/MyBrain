@@ -20,8 +20,26 @@
               "icon": "lucide-file",
               "title": "NGÔN SỨ"
             }
+          },
+          {
+            "id": "27444d4f9b049378",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "Chưa đặt tên 2.canvas",
+                "viewState": {
+                  "x": 0,
+                  "y": 0,
+                  "zoom": 0
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Chưa đặt tên 2"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -195,12 +213,14 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "b79bf390ceeab5b2",
+  "active": "27444d4f9b049378",
   "lastOpenFiles": [
+    "Chưa đặt tên.md",
+    "Chưa đặt tên 2.canvas",
+    "NGÔN SỨ.md",
     "Chưa đặt tên 2.base",
     "Chưa đặt tên.base",
     "Chưa đặt tên 1.canvas",
-    "NGÔN SỨ.md",
     "Chưa đặt tên 1.base",
     "Chưa đặt tên.canvas",
     "2026-06-01.md",
