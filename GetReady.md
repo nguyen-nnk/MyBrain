@@ -1,3 +1,6 @@
 
 
-![[Ảnh màn hình 2026-07-30 lúc 17.52.13.png]]
+Wave a Flag
+
+***wget <đường_link_tải_file>***
+
