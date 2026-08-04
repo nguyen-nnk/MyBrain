@@ -4,39 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "4f3f5dbbaeace964",
+        "id": "83a3f1848880912a",
         "type": "tabs",
         "children": [
           {
-            "id": "bc21c3ae5c225e98",
+            "id": "1c605840bb1c6fe9",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Makedown_Sample.md",
+                "file": "02_Knowledge_Base/1.1 ASSEMBLY.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Makedown_Sample"
-            }
-          },
-          {
-            "id": "349950dd1cfcfe63",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "02_Knowledge_Base/DayZero_ClarifyThePath.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "DayZero_ClarifyThePath"
+              "title": "1.1 ASSEMBLY"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -95,7 +80,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "6c4b4995a9155fc7",
@@ -197,7 +183,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 200,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -211,22 +198,25 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "349950dd1cfcfe63",
+  "active": "1c605840bb1c6fe9",
   "lastOpenFiles": [
-    "GetReady.md",
+    "02_Knowledge_Base/1.REVERSE ENGINEERING.md",
+    "02_Knowledge_Base/1.1 ASSEMBLY.md",
+    "Chưa đặt tên 1.base",
+    "Chưa đặt tên.base",
+    "Makedown_Sample.md",
+    "2026-08-04.md",
+    "Chưa đặt tên 1.canvas",
+    "Chưa đặt tên.canvas",
     "02_Knowledge_Base/DayZero_ClarifyThePath.md",
+    "GetReady.md",
     "Chưa đặt tên",
     "Ảnh màn hình 2026-07-30 lúc 17.52.13.png",
-    "Makedown_Sample.md",
     "Hello.md",
-    "Chưa đặt tên.base",
     "2026-06-01.md",
     "2026-07-30.md",
-    "Chưa đặt tên.canvas",
-    "Chưa đặt tên 1.canvas",
     "NGÔN SỨ.md",
     "Chưa đặt tên 2.base",
-    "Chưa đặt tên 1.base",
     "Chưa đặt tên 2.canvas",
     "Chào mừng.md",
     "03_Cheatsheets",
