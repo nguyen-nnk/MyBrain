@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02_Knowledge_Base/1.1 ASSEMBLY.md",
+                "file": "02_Knowledge_Base/1.2 EXECUTABLE FORMATS.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "1.1 ASSEMBLY"
+              "title": "1.2 EXECUTABLE FORMATS"
             }
           }
         ]
@@ -201,6 +201,7 @@
   "active": "1c605840bb1c6fe9",
   "lastOpenFiles": [
     "02_Knowledge_Base/1.REVERSE ENGINEERING.md",
+    "02_Knowledge_Base/1.2 EXECUTABLE FORMATS.md",
     "02_Knowledge_Base/1.1 ASSEMBLY.md",
     "Chưa đặt tên 1.base",
     "Chưa đặt tên.base",
