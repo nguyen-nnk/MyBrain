@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02_Knowledge_Base/LOW-LEVEL MASTERY/BATTLE MAP.md",
+                "file": "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/ARM64 TUTORIAL.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "BATTLE MAP"
+              "title": "ARM64 TUTORIAL"
             }
           }
         ]
@@ -201,6 +201,7 @@
   "active": "68d04cda194c32a3",
   "lastOpenFiles": [
     "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/CISC vs RISC.md",
+    "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/ARM64 TUTORIAL.md",
     "02_Knowledge_Base/LOW-LEVEL MASTERY/BATTLE MAP.md",
     "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE",
     "Ảnh màn hình 2026-08-11 lúc 14.40.18.png",
