@@ -1,5 +1,4 @@
-Qswdefrgthynlop;'[likljhgnbv cxzvp[0-]\=\
- vcbxz## 1. Bản Đồ Thanh Ghi (Registers)
+1. Bản Đồ Thanh Ghi (Registers)
 
 Kiến trúc ARM64 cực kỳ hào phóng, cung cấp cho bạn 31 thanh ghi đa dụng. Đặc tính này giúp nó ít phải thao tác chậm chạp với RAM.
 

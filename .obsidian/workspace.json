@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/ARM64 TUTORIAL.md",
+                "file": "02_Knowledge_Base/1.1 ASSEMBLY.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ARM64 TUTORIAL"
+              "title": "1.1 ASSEMBLY"
             }
           }
         ]
@@ -80,8 +80,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "6c4b4995a9155fc7",
@@ -200,24 +199,24 @@
   },
   "active": "68d04cda194c32a3",
   "lastOpenFiles": [
+    "02_Knowledge_Base/DayZero_ClarifyThePath.md",
+    "02_Knowledge_Base/1.REVERSE ENGINEERING.md",
+    "02_Knowledge_Base/1.3 OS INTERNALS.md",
+    "02_Knowledge_Base/1.2 EXECUTABLE FORMATS.md",
+    "02_Knowledge_Base/1.1 ASSEMBLY.md",
+    "02_Knowledge_Base/LOW-LEVEL MASTERY/BATTLE MAP.md",
     "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/CISC vs RISC.md",
     "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/ARM64 TUTORIAL.md",
-    "02_Knowledge_Base/LOW-LEVEL MASTERY/BATTLE MAP.md",
     "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE",
     "Ảnh màn hình 2026-08-11 lúc 14.40.18.png",
     "02_Knowledge_Base/LOW-LEVEL MASTERY/Chưa đặt tên 1.md",
     "02_Knowledge_Base/LOW-LEVEL MASTERY/Chưa đặt tên.md",
-    "02_Knowledge_Base/1.3 OS INTERNALS.md",
     "02_Knowledge_Base/LOW-LEVEL MASTERY",
-    "02_Knowledge_Base/DayZero_ClarifyThePath.md",
-    "02_Knowledge_Base/1.1 ASSEMBLY.md",
     "Makedown_Sample.md",
     "2026-08-04.md",
     "Ảnh màn hình 2026-07-30 lúc 17.52.13.png",
-    "02_Knowledge_Base/1.2 EXECUTABLE FORMATS.md",
     "Chưa đặt tên 1.base",
     "Chưa đặt tên.canvas",
-    "02_Knowledge_Base/1.REVERSE ENGINEERING.md",
     "Chưa đặt tên.base",
     "Chưa đặt tên 1.canvas",
     "GetReady.md",
