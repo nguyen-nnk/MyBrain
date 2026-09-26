@@ -1,0 +1,26 @@
+
+--- USER_MESSAGE [2026-09-26T07:30:37.637Z] ---
+{
+  "userMessage": "Hello there",
+  "hasSelection": false
+}
+
+--- API_ERROR [2026-09-26T07:30:39.192Z] ---
+{
+  "error": "ChatGPT OAuth request failed (404): The model `gpt-5.5` does not exist or you do not have access to it.. The Codex backend may not accept the selected model or request format. Try reconnecting, picking a different model, or switching to OpenAI API Key.",
+  "model": "gpt-5.5",
+  "provider": "chatgpt-oauth"
+}
+
+--- USER_MESSAGE [2026-09-26T07:32:05.671Z] ---
+{
+  "userMessage": "hi there",
+  "hasSelection": false
+}
+
+--- API_ERROR [2026-09-26T07:32:06.157Z] ---
+{
+  "error": "Anthropic API error (401): x-api-key header is required",
+  "model": "",
+  "provider": "anthropic"
+}
