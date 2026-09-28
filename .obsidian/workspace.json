@@ -11,10 +11,14 @@
             "id": "c5d3d382d645e2ee",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "02_Knowledge_Base/1.1 ASSEMBLY.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Tab mới"
+              "title": "1.1 ASSEMBLY"
             }
           }
         ],
@@ -204,8 +208,11 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "6583331a7fccc89e",
+  "active": "c5d3d382d645e2ee",
   "lastOpenFiles": [
+    "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/CISC vs RISC.md",
+    "02_Knowledge_Base/LOW-LEVEL MASTERY/BATTLE MAP.md",
+    "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/ARM64 TUTORIAL.md",
     "Chưa đặt tên 1.canvas",
     "Chưa đặt tên 2.base",
     "2026-09-26.md",
@@ -220,9 +227,6 @@
     "Chưa đặt tên",
     "02_Knowledge_Base/1.2 EXECUTABLE FORMATS.md",
     "02_Knowledge_Base/1.1 ASSEMBLY.md",
-    "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/CISC vs RISC.md",
-    "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/ARM64 TUTORIAL.md",
-    "02_Knowledge_Base/LOW-LEVEL MASTERY/BATTLE MAP.md",
     "02_Knowledge_Base/DayZero_ClarifyThePath.md",
     "02_Knowledge_Base/1.REVERSE ENGINEERING.md",
     "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE",
