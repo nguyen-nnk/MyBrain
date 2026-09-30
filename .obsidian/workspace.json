@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00_TEAMQ_PRINT/01-Roadmap.md",
+                "file": "00_TEAMQ_PRINT/Daily_Check/Day 0.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01-Roadmap"
+              "title": "Day 0"
             }
           },
           {
@@ -27,16 +27,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00_TEAMQ_PRINT/Daily_Check/Day 0.md",
+                "file": "00_TEAMQ_PRINT/01-Roadmap.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Day 0"
+              "title": "01-Roadmap"
             }
           }
         ],
-        "currentTab": 1,
         "stacked": true
       }
     ],
@@ -96,7 +95,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 200
   },
   "right": {
     "id": "6c4b4995a9155fc7",
@@ -224,7 +223,7 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "214660eeec244e5c",
+  "active": "626041e1bfe7d81c",
   "lastOpenFiles": [
     "00_TEAMQ_PRINT/01-Roadmap.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 0.md",
