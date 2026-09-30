@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00_TEAMQ_PRINT/Daily_Check/Day 0.md",
+                "file": "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.9 CALLING CONVENTION.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Day 0"
+              "title": "1.9 CALLING CONVENTION"
             }
           },
           {
@@ -223,10 +223,17 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "626041e1bfe7d81c",
+  "active": "cee3d7a9d2fd7f24",
   "lastOpenFiles": [
-    "00_TEAMQ_PRINT/01-Roadmap.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.8 VIRTUAL MEMORY.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.7 SYSCALL.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.5 PROCESS.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.4 MEMORY.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.3 ASSEMBLY.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.2 EXECUTABLE FORMATS.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.1 OS INTERNALS.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 0.md",
+    "00_TEAMQ_PRINT/01-Roadmap.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 1.md",
     "Makedown_Sample.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 7.md",
@@ -246,12 +253,6 @@
     "02_SECURITY/2.3 BUFFER OVERFLOW.md",
     "02_SECURITY/2.10 SYMBOLIC EXECUTION.md",
     "02_SECURITY/2.9 TAINT ANALYSIS.md",
-    "02_SECURITY/2.8 DYNAMIC ANALYSIS.md",
-    "02_SECURITY/2.7 STATIC ANALYSIS.md",
-    "02_SECURITY/2.5 FORMAT STRING.md",
-    "02_SECURITY/2.4 USE AFTER FREE.md",
-    "02_SECURITY/2.1 VUNERABLE.md",
-    "01_LOW_LEVEL/MASTERY/BATTLE MAP.md",
     "02_SECURITY",
     "00_TEAMQ_PRINT",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT",
