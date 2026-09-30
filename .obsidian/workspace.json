@@ -4,24 +4,81 @@
     "type": "split",
     "children": [
       {
-        "id": "236c2f27da81fdd8",
+        "id": "2c826064a0073c75",
         "type": "tabs",
         "children": [
           {
-            "id": "c5d3d382d645e2ee",
+            "id": "6e13bbc452890691",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02_Knowledge_Base/1.1 ASSEMBLY.md",
+                "file": "Chưa đặt tên.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "1.1 ASSEMBLY"
+              "title": "Chưa đặt tên"
+            }
+          },
+          {
+            "id": "1e24a9ab779f45b2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Chưa đặt tên 2.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Chưa đặt tên 2"
+            }
+          },
+          {
+            "id": "420e504bb5df2bcc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Chưa đặt tên 4.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Chưa đặt tên 4"
+            }
+          },
+          {
+            "id": "8a27424832cdf622",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Chưa đặt tên 5.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Chưa đặt tên 5"
+            }
+          },
+          {
+            "id": "7861784236601651",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "03_Cheatsheets/000_STARTED.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "000_STARTED"
             }
           }
         ],
+        "currentTab": 4,
         "stacked": true
       }
     ],
@@ -174,8 +231,8 @@
             "state": {
               "type": "git-view",
               "state": {},
-              "icon": "git-pull-request",
-              "title": "Source Control"
+              "icon": "lucide-ghost",
+              "title": "git-view"
             }
           },
           {
@@ -193,7 +250,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 392.56396484375
+    "width": 392.56396484375,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -208,43 +266,48 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "c5d3d382d645e2ee",
+  "active": "8a27424832cdf622",
   "lastOpenFiles": [
-    "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/CISC vs RISC.md",
-    "02_Knowledge_Base/LOW-LEVEL MASTERY/BATTLE MAP.md",
-    "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE/ARM64 TUTORIAL.md",
-    "Chưa đặt tên 1.canvas",
-    "Chưa đặt tên 2.base",
-    "2026-09-26.md",
-    "Chưa đặt tên.canvas",
-    "Chưa đặt tên.base",
+    "Chưa đặt tên 4.md",
+    "Chưa đặt tên 5.md",
+    "Chưa đặt tên 2.md",
     "Chưa đặt tên.md",
+    "03_Cheatsheets/000_STARTED.md",
+    "2.3 BUFFER OVERFLOW.md",
+    "2.2 MEMORY CORRUPTION.md",
+    "02_SECURITY/2.1 VUNERABLE.md",
+    "Chưa đặt tên 3.md",
     "Chưa đặt tên 1.md",
-    "GetReady.md",
-    "Chưa đặt tên 1.base",
     "Makedown_Sample.md",
-    "02_Knowledge_Base/1.3 OS INTERNALS.md",
-    "Chưa đặt tên",
-    "02_Knowledge_Base/1.2 EXECUTABLE FORMATS.md",
-    "02_Knowledge_Base/1.1 ASSEMBLY.md",
-    "02_Knowledge_Base/DayZero_ClarifyThePath.md",
-    "02_Knowledge_Base/1.REVERSE ENGINEERING.md",
-    "02_Knowledge_Base/LOW-LEVEL MASTERY/CPU ARCHITECTURE",
+    "01_LOW_LEVEL/MASTERY/BATTLE MAP.md",
+    "01_LOW_LEVEL/MASTERY/1.REVERSE ENGINEERING.md",
+    "01_LOW_LEVEL/MASTERY/CPU ARCHITECTURE/CISC vs RISC.md",
+    "01_LOW_LEVEL/MASTERY/CPU ARCHITECTURE/ARM64 TUTORIAL.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.9 CALLING CONVENTION.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.10 DEBUGGING.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.3 ASSEMBLY.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.2 EXECUTABLE FORMATS.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.8 VIRTUAL MEMORY.md",
+    "01_LOW_LEVEL/DayZero_ClarifyThePath.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.1 OS INTERNALS.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.7 SYSCALL.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.6 THREAD.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.5 PROCESS.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.4 MEMORY.md",
+    "02_SECURITY",
+    "00_TEAMQ_PRINT",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT",
     "Ảnh màn hình 2026-08-11 lúc 14.40.18.png",
-    "02_Knowledge_Base/LOW-LEVEL MASTERY/Chưa đặt tên 1.md",
-    "02_Knowledge_Base/LOW-LEVEL MASTERY/Chưa đặt tên.md",
-    "02_Knowledge_Base/LOW-LEVEL MASTERY",
-    "2026-08-04.md",
+    "Chưa đặt tên.canvas",
+    "Chưa đặt tên 1.canvas",
+    "Chưa đặt tên 1.base",
+    "Chưa đặt tên 2.base",
+    "Chưa đặt tên.base",
+    "01_LOW_LEVEL/MASTERY/CPU ARCHITECTURE",
+    "01_LOW_LEVEL/MASTERY",
     "Ảnh màn hình 2026-07-30 lúc 17.52.13.png",
-    "Hello.md",
-    "2026-06-01.md",
-    "2026-07-30.md",
-    "NGÔN SỨ.md",
     "Chưa đặt tên 2.canvas",
-    "Chào mừng.md",
     "03_Cheatsheets",
-    "thư mục không có tiêu đề",
-    "02_Knowledge_Base",
-    "02_"
+    "thư mục không có tiêu đề"
   ]
 }

@@ -24,3 +24,29 @@
   "model": "",
   "provider": "anthropic"
 }
+
+--- USER_MESSAGE [2026-09-30T06:01:48.912Z] ---
+{
+  "userMessage": "hi",
+  "hasSelection": false
+}
+
+--- API_ERROR [2026-09-30T06:01:51.081Z] ---
+{
+  "error": "ChatGPT OAuth request failed (404): The model `gpt-5.5` does not exist or you do not have access to it.. The Codex backend may not accept the selected model or request format. Try reconnecting, picking a different model, or switching to OpenAI API Key.",
+  "model": "gpt-5.5",
+  "provider": "chatgpt-oauth"
+}
+
+--- USER_MESSAGE [2026-09-30T06:03:50.278Z] ---
+{
+  "userMessage": "hi",
+  "hasSelection": false
+}
+
+--- API_ERROR [2026-09-30T06:03:51.425Z] ---
+{
+  "error": "OpenAI API error (401): Incorrect API key provided: ''. You can find your API key at https://platform.openai.com/account/api-keys.",
+  "model": "gpt-5.4",
+  "provider": "openai"
+}

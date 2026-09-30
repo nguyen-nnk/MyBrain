@@ -1,7 +1,7 @@
 {
-  "provider": "chatgpt-oauth",
+  "provider": "anthropic",
   "apiKey": "",
-  "model": "gpt-5.5",
+  "model": "",
   "maxIterations": 20,
   "enableWebSearch": true
 }
