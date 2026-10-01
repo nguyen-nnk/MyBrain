@@ -27,7 +27,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Phase B — Binary → Execution.md",
+                "file": "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase B — Binary → Execution.md",
                 "mode": "source",
                 "source": false
               },
@@ -41,16 +41,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase A__ C to Binary.md",
+                "file": "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase A — C → Binary.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Phase A__ C to Binary"
+              "title": "Phase A — C → Binary"
             }
           }
         ],
-        "currentTab": 2,
+        "currentTab": 1,
         "stacked": true
       }
     ],
@@ -72,7 +72,7 @@
               "state": {
                 "sortOrder": "alphabetical",
                 "autoReveal": true,
-                "showSearch": false,
+                "showSearch": true,
                 "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
@@ -238,10 +238,10 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "c762594a609b499e",
+  "active": "626041e1bfe7d81c",
   "lastOpenFiles": [
-    "Phase B — Binary → Execution.md",
-    "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase A__ C to Binary.md",
+    "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase A — C → Binary.md",
+    "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase B — Binary → Execution.md",
     "00_TEAMQ_PRINT/Daily_Check/DAY 1.1.md",
     "00_TEAMQ_PRINT/Daily_Check/DAY 0 — RESEARCH MINDSET & PAPER READING.md",
     "00_TEAMQ_PRINT/Daily_Check/DAY 1 — FROM C PROGRAM TO PROCESS.md",
