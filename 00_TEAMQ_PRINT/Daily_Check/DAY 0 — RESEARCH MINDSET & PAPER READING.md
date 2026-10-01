@@ -1,4 +1,4 @@
-# DAY 0 — RESEARCH MINDSET & PAPER READING
+# RESEARCH MINDSET & PAPER READING
 
 > [!abstract]  
 > Mục tiêu của Day 0:

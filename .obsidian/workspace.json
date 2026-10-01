@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.9 CALLING CONVENTION.md",
+                "file": "03_Cheatsheets/000_STARTED.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "1.9 CALLING CONVENTION"
+              "title": "000_STARTED"
             }
           },
           {
@@ -27,15 +27,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00_TEAMQ_PRINT/01-Roadmap.md",
+                "file": "00_TEAMQ_PRINT/Daily_Check/DAY 1 — FROM C PROGRAM TO PROCESS.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01-Roadmap"
+              "title": "DAY 1 — FROM C PROGRAM TO PROCESS"
             }
           }
         ],
+        "currentTab": 1,
         "stacked": true
       }
     ],
@@ -223,8 +224,14 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "cee3d7a9d2fd7f24",
+  "active": "214660eeec244e5c",
   "lastOpenFiles": [
+    "03_Cheatsheets/000_STARTED.md",
+    "00_TEAMQ_PRINT/Daily_Check/DAY 0 — RESEARCH MINDSET & PAPER READING.md",
+    "00_TEAMQ_PRINT/Daily_Check/DAY 1 — FROM C PROGRAM TO PROCESS.md",
+    "00_TEAMQ_PRINT/01-Roadmap.md",
+    "00_TEAMQ_PRINT/Daily_Check/Day 2.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.9 CALLING CONVENTION.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.8 VIRTUAL MEMORY.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.7 SYSCALL.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.5 PROCESS.md",
@@ -232,27 +239,21 @@
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.3 ASSEMBLY.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.2 EXECUTABLE FORMATS.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.1 OS INTERNALS.md",
-    "00_TEAMQ_PRINT/Daily_Check/Day 0.md",
-    "00_TEAMQ_PRINT/01-Roadmap.md",
-    "00_TEAMQ_PRINT/Daily_Check/Day 1.md",
     "Makedown_Sample.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 7.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 6.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 5.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 4.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 3.md",
-    "00_TEAMQ_PRINT/Daily_Check/Day 2.md",
     "00_TEAMQ_PRINT/Daily_Check",
     "00_TEAMQ_PRINT/02-Research-Notes.md",
     "ROAD.md",
     "Chưa đặt tên",
-    "03_Cheatsheets/000_STARTED.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/1.10 DEBUGGING.md",
     "02_SECURITY/2.2 MEMORY CORRUPTION.md",
     "02_SECURITY/2.6 FUZZING.md",
     "02_SECURITY/2.3 BUFFER OVERFLOW.md",
     "02_SECURITY/2.10 SYMBOLIC EXECUTION.md",
-    "02_SECURITY/2.9 TAINT ANALYSIS.md",
     "02_SECURITY",
     "00_TEAMQ_PRINT",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT",
