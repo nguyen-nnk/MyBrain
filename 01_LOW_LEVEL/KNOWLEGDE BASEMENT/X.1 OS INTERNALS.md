@@ -1,3 +1,12 @@
+***├── Process Management***
+***├── Memory Management***
+***├── File System***
+***├── Scheduling***
+***├── I/O***
+***├── Protection***
+***└── System Call***
+
+
 Đó là lúc **OS Internals (Kiến trúc hệ điều hành)** bước ra ánh sáng. OS chính là vị trọng tài, người cấp phát đất đai (bộ nhớ), phân bổ thời gian (CPU) và cung cấp dịch vụ (System Calls) cho các chương trình.
 
 Đối với một Reverse Engineer hoặc System Security Researcher, việc không hiểu OS Internals giống như đi tháo gỡ bom mà không hiểu nguyên lý dòng điện. Dưới đây là 3 trụ cột thiết yếu nhất của OS Internals bạn cần nắm vững:
