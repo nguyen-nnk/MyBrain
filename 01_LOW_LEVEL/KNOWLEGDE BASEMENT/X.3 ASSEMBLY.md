@@ -50,3 +50,6 @@ Ví dụ kinh điển về cấu trúc `if-else` khi bị "làm phẳng" thành 
     
 
 Chỉ cần nhận diện được mẫu hình 4 bước này, bạn tự động hiểu đó là một câu lệnh `if-else` mà không cần biết chính xác từng thanh ghi đang cộng trừ thế nào.
+
+
+
