@@ -1,377 +1,361 @@
-# DAY 2 — ASSEMBLY FUNDAMENTALS
+# B.2.2 — CPU EXECUTION MODEL
 
-# 0. Ôn lại Day 1
+## Registers → Program Counter → Instruction → Fetch → Decode → Execute
 
-## 0.1. Câu chuyện hôm qua
+> [!abstract]  
+> Mục tiêu:
+> 
+> - Hiểu CPU execution model ở mức đủ sâu để đọc Assembly
+>     
+> - Hiểu Register Set trong lúc CPU thực thi chương trình
+>     
+> - Hiểu Program Counter / Instruction Pointer
+>     
+> - Hiểu Instruction thực chất là gì
+>     
+> - Hiểu Stack Pointer
+>     
+> - Hiểu Flags
+>     
+> - Hiểu vòng lặp Fetch → Decode → Execute
+>     
+> - Chuẩn bị nền cho `mov`, `add`, `cmp`, `jmp`, `call`, `ret`
+>     
 
-Khi viết:
+---
 
-```c
-int add(int a, int b) {
-    return a + b;
-}
-```
+# 1. Câu hỏi trung tâm
 
-ta đang ở **cấp độ ngôn ngữ C**.
-
-Compiler không đơn giản biến từng dòng C thành từng dòng Assembly.
-
-Nó đi qua một pipeline đại khái:
+Ở Phase B.1, ta đã biết:
 
 ```text
 C Source
    ↓
-Preprocessor
+Compiler
    ↓
-Translation Unit
-   ↓
-Compiler Front-end
-   ↓
-AST / Semantic Analysis
-   ↓
-IR
-   ↓
-Optimization
-   ↓
-Compiler Back-end
-   ↓
-Target-specific Assembly / Machine Code
-```
-
-Điểm quan trọng:
-
-> **IR là lớp trung gian giúp compiler tách logic chương trình khỏi kiến trúc CPU cụ thể.**
-
-Vì vậy cùng một C program có thể:
-
-```text
-                 C
-                 ↓
-                IR
-             ↙     ↘
-        x86-64     ARM64
-```
-
----
-
-# 1. Từ đây: CPU thực sự nhìn thấy gì?
-
-CPU không hiểu:
-
-```c
-int add(int a, int b)
-```
-
-CPU cũng không hiểu:
-
-```c
-a + b
-```
-
-CPU thực thi **machine instructions**.
-
-Ví dụ conceptual:
-
-```text
-load value
-+
-perform addition
-+
-put result somewhere
-+
-continue execution
-```
-
-Assembly là cách con người biểu diễn những operation đó dưới dạng dễ đọc hơn machine-code bytes.
-
-Mental model:
-
-```text
-C
- ↓
-"Ý nghĩa"
-
 Assembly
- ↓
-"CPU sẽ làm những operation gì?"
-
+   ↓
 Machine Code
- ↓
-"Những operation đó được encode thành bytes thế nào?"
 ```
+
+Bây giờ có một câu hỏi mới:
+
+> **Machine code đó được CPU thực thi như thế nào?**
+
+Ví dụ một chương trình cuối cùng có các instruction:
+
+```asm
+mov
+add
+cmp
+jmp
+ret
+```
+
+Ta không muốn chỉ biết:
+
+> "`add` là phép cộng."
+
+Ta muốn biết:
+
+> CPU đang ở trạng thái gì → đọc instruction ở đâu → instruction yêu cầu CPU làm gì → register/memory thay đổi ra sao → CPU biết instruction tiếp theo ở đâu như thế nào?
+
+Toàn bộ bài này xoay quanh câu hỏi đó.
 
 ---
 
-# 2. Assembly không phải "C viết khó hơn"
+# 2. CPU State
 
-Đây là một misconception rất hay gặp.
+Tại một thời điểm, CPU có một trạng thái.
 
-Ví dụ C:
-
-```c
-int c = a + b;
-```
-
-Ở C, bạn nói:
-
-> Tôi muốn `c` có giá trị `a + b`.
-
-Ở Assembly, bạn gần như phải chỉ rõ:
-
-> Giá trị nằm ở đâu → lấy nó ra → tính toán → đặt kết quả ở đâu.
-
-Assembly vì vậy gần với **machine model** hơn.
-
----
-
-# 3. Machine Model
-
-Để đọc Assembly, trước tiên cần có mental model về CPU.
-
-Tạm thời hãy tưởng tượng CPU có:
+Có thể hình dung đơn giản:
 
 ```text
-Registers
-Memory
-Instruction Pointer
-Flags
-```
-
-CPU làm:
-
-```text
-Instruction Pointer
-        ↓
-   lấy instruction
-        ↓
-      execute
-        ↓
- cập nhật state
-        ↓
- instruction tiếp theo
-```
-
-Ta sẽ đào từng thành phần.
-
----
-
-# 4. Register là gì?
-
-Register là những vùng lưu trữ cực nhỏ nằm ngay trong CPU, được CPU sử dụng để giữ dữ liệu hoặc trạng thái mà nó đang xử lý.
-
-Có thể hình dung:
-
-```text
-CPU
-┌─────────────────────────────┐
-│ Registers                   │
-│                             │
-│ RAX                         │
-│ RBX                         │
-│ RCX                         │
-│ RDX                         │
-│ RIP                         │
-│ RSP                         │
-│ ...                         │
-└─────────────────────────────┘
-```
-
-Register không giống RAM.
-
-### RAM
-
-```text
-Rất lớn
-Truy cập theo address
-```
-
-### Register
-
-```text
-Rất ít
-Nằm trong CPU
-Được instruction sử dụng trực tiếp
-```
-
-Mental model:
-
-```text
-CPU
+CPU STATE
 │
-├── Registers  ← đang xử lý
+├── Registers
 │
-└── Memory     ← dữ liệu / code bên ngoài CPU
+├── Program Counter / Instruction Pointer
+│
+├── Flags / Status
+│
+└── các trạng thái phần cứng khác
 ```
 
----
+Khi CPU thực thi một instruction:
 
-# 5. Tại sao CPU cần register?
+```text
+CPU state trước
+      ↓
+   instruction
+      ↓
+CPU state sau
+```
 
 Ví dụ:
 
-```c
-int a = 10;
-int b = 20;
-
-int c = a + b;
-```
-
-CPU không nhất thiết có thể nói:
-
-> "Cộng trực tiếp hai biến C."
-
-Nó cần một cơ chế kiểu:
-
 ```text
-đưa a vào nơi CPU đang xử lý
-đưa b vào nơi CPU đang xử lý
-thực hiện phép cộng
-giữ kết quả
+RAX = 10
+RBX = 20
+
+add rax, rbx
+
+RAX = 30
+RBX = 20
 ```
 
-Registers chính là một trong những nơi đó.
+Điều thực sự thay đổi là **CPU state**.
 
-Conceptually:
-
-```text
-Memory
-  │
-  ├── a = 10
-  └── b = 20
-      ↓
-    Registers
-      ↓
-     ADD
-      ↓
-   Register
-      ↓
-      30
-```
+Đây là mental model quan trọng nhất để đọc Assembly.
 
 ---
 
-# 6. Register không chỉ chứa số
+# 3. Register là gì?
 
-Một register có thể chứa bit pattern được dùng theo nhiều vai trò.
+Register là những vùng lưu trữ rất nhỏ nằm trong CPU, dùng để giữ dữ liệu và trạng thái mà CPU đang cần.
 
-Ví dụ:
+Trên x86-64, các general-purpose registers thường gặp:
+
+```text
+RAX
+RBX
+RCX
+RDX
+RSI
+RDI
+R8
+R9
+R10
+R11
+R12
+R13
+R14
+R15
+```
+
+Chúng có thể chứa:
 
 ```text
 integer
-address
 pointer
+address
 function argument
-return value
-counter
 temporary value
+counter
+...
 ```
 
-Điều quan trọng:
+Điểm cần nhớ:
 
-> **Register chỉ chứa bit pattern; ý nghĩa của bit pattern phụ thuộc vào instruction và cách chương trình sử dụng nó.**
-
-Ví dụ cùng một `0x1000` có thể được hiểu như:
-
-```text
-integer = 4096
-```
-
-hoặc:
-
-```text
-address = 0x1000
-```
+> Register chỉ chứa bit pattern. Nó không tự biết bit pattern đó "là integer" hay "là pointer".
 
 ---
 
-# 7. Một register đặc biệt: Instruction Pointer
+# 4. Vì sao Register quan trọng?
 
-CPU phải biết:
-
-> "Instruction tiếp theo nằm ở đâu?"
-
-Trên x86-64 register này thường gọi là:
-
-```text
-RIP
-```
-
-Conceptually:
-
-```text
-RIP
- ↓
-address of next instruction
-```
+CPU thực hiện rất nhiều thao tác trên register.
 
 Ví dụ:
 
-```text
-RIP = 0x1000
-
-memory:
-0x1000 → instruction A
-0x1004 → instruction B
-0x1008 → instruction C
+```asm
+mov rax, 10
+mov rbx, 20
+add rax, rbx
 ```
 
-CPU execute A, rồi chuyển tới instruction tiếp theo.
-
-Đừng học đây là quy tắc máy móc kiểu:
+Ta có:
 
 ```text
-RIP += 4
+Bước 1:
+RAX = 10
+
+Bước 2:
+RBX = 20
+
+Bước 3:
+RAX = RAX + RBX
+     = 30
 ```
 
-Instruction có thể có độ dài khác nhau.
+Như vậy Assembly có thể được đọc như một chuỗi biến đổi CPU state:
 
-Mental model đúng là:
-
-> **RIP xác định vị trí instruction hiện tại/tiếp theo theo trạng thái thực thi của CPU.**
+```text
+State 0
+ ↓ mov
+State 1
+ ↓ mov
+State 2
+ ↓ add
+State 3
+```
 
 ---
 
-# 8. Một register cực quan trọng khác: Stack Pointer
+# 5. Program Counter / Instruction Pointer
 
-Trên x86-64:
+CPU cần biết:
+
+> **Instruction tiếp theo nằm ở đâu?**
+
+Đây là vai trò của **Program Counter (PC)**.
+
+"Program Counter" là tên gọi khái quát của khái niệm này.
+
+Trên x86-64, register tương ứng là:
 
 ```text
-RSP
+RIP
 ```
 
-RSP thường giữ vị trí hiện tại của stack.
+Trên AArch64, thường gọi là:
+
+```text
+PC
+```
+
+Do đó:
+
+```text
+Program Counter
+      ↓
+architecture-specific register
+      ↓
+x86-64 → RIP
+ARM64  → PC
+```
+
+---
+
+# 6. RIP giữ gì?
+
+Ta có một vùng memory chứa instructions:
+
+```text
+Address        Instruction
+
+0x1000         mov rax, 10
+0x1007         mov rbx, 20
+0x100E         add rax, rbx
+0x1011         ret
+```
+
+Nếu CPU đang ở instruction đầu:
+
+```text
+RIP = 0x1000
+```
+
+CPU biết instruction cần được lấy từ vị trí đó.
+
+Sau instruction, execution tiếp tục sang instruction tiếp theo theo quy tắc của instruction hiện tại.
+
+Điểm rất quan trọng:
+
+> **RIP không phải "biến đếm số instruction". Nó biểu diễn vị trí trong instruction stream.**
+
+---
+
+# 7. Tại sao gọi là Instruction Pointer?
+
+Vì nó "trỏ" tới vị trí execution trong code.
 
 Mental model:
 
 ```text
-RSP
- ↓
-┌───────────────┐
-│ stack data    │
-├───────────────┤
-│ ...           │
-└───────────────┘
+                 RIP
+                  │
+                  ↓
+Code Memory:
+┌────────────────────────────┐
+│ instruction A              │ ← current
+│ instruction B              │
+│ instruction C              │
+│ instruction D              │
+└────────────────────────────┘
 ```
 
-Đừng vội học:
+Sau khi A hoàn thành:
 
-> RSP = stack.
+```text
+                 RIP
+                  │
+                  ↓
+Code Memory:
+┌────────────────────────────┐
+│ instruction A              │
+│ instruction B              │ ← next/current
+│ instruction C              │
+│ instruction D              │
+└────────────────────────────┘
+```
 
-Không.
+Nhưng khi gặp branch:
 
-RSP là **một register chứa một giá trị được dùng làm stack pointer**.
+```asm
+jmp 0x2000
+```
 
-Stack là một vùng memory / cơ chế dữ liệu.
+thì execution không tiếp tục tuần tự nữa.
+
+RIP sẽ được thay đổi để trỏ tới target mới.
 
 ---
 
-# 9. Instruction là gì?
+# 8. Đây là Control Flow
 
-Instruction là một operation mà CPU có thể thực hiện.
+Một chương trình không chỉ chạy:
 
-Ví dụ trên x86-64:
+```text
+A
+↓
+B
+↓
+C
+↓
+D
+```
 
-```asm
+Nó có thể:
+
+```text
+A
+↓
+B
+↓
+if condition
+↙        ↘
+C         D
+↓         ↓
+E         F
+```
+
+Ở machine level, control flow được thực hiện bằng việc **thay đổi instruction pointer**.
+
+Đó là lý do các instruction như:
+
+```text
+jmp
+je
+jne
+jg
+jl
+call
+ret
+```
+
+quan trọng.
+
+Chúng tác động tới nơi CPU sẽ tiếp tục thực thi.
+
+---
+
+# 9. Instruction thực chất là gì?
+
+Ở mức machine, instruction là một encoding mà CPU instruction set architecture (ISA) định nghĩa và CPU có thể thực hiện.
+
+Ví dụ:
+
+```text
 mov
 add
 sub
@@ -381,68 +365,478 @@ call
 ret
 ```
 
-Ta tạm dịch:
+Trong Assembly:
 
-```text
-mov → di chuyển / sao chép dữ liệu
-add → cộng
-sub → trừ
-cmp → so sánh
-jmp → nhảy
-call → gọi function
-ret → quay về
+```asm
+add rax, rbx
 ```
 
-Nhưng bản dịch tiếng Việt này **chỉ để hình dung**, không phải toàn bộ semantics.
+là cách con người viết instruction đó.
+
+CPU cuối cùng không đọc chữ:
+
+```text
+add
+```
+
+CPU đọc **machine-code encoding** tương ứng.
+
+Mental model:
+
+```text
+Assembly text
+     ↓
+Assembler
+     ↓
+Machine-code bytes
+     ↓
+CPU
+```
 
 ---
 
-# 10. `mov` — instruction đầu tiên
+# 10. ISA là gì?
+
+ISA = **Instruction Set Architecture**.
+
+Đây là "hợp đồng" giữa software và CPU architecture, mô tả những thứ như:
+
+```text
+CPU có register nào?
+Instruction nào tồn tại?
+Instruction nhận operand gì?
+Memory access hoạt động thế nào?
+Instruction tác động tới flags ra sao?
+...
+```
 
 Ví dụ:
+
+```text
+x86-64
+ARM64 / AArch64
+```
+
+là hai ISA khác nhau.
+
+Do đó:
 
 ```asm
 mov rax, rbx
 ```
 
-Hiểu đơn giản:
+là cú pháp/instruction của x86-64.
 
-```text
-rax = rbx
-```
-
-Tức là copy value.
-
-```text
-RBX
- │
- │ value
- ↓
-RAX
-```
-
-Đây không nhất thiết có nghĩa:
-
-> "move" theo nghĩa xóa RBX.
-
-Sau instruction:
-
-```text
-RBX vẫn giữ value cũ
-RAX nhận một bản sao
-```
-
-Do đó có thể nghĩ:
-
-```text
-mov = copy
-```
-
-trong rất nhiều trường hợp.
+ARM64 có instruction set và register set khác.
 
 ---
 
-# 11. `add`
+# 11. Tại sao cùng C lại ra Assembly khác nhau?
+
+Quay lại:
+
+```c
+int add(int a, int b) {
+    return a + b;
+}
+```
+
+Compiler target x86-64:
+
+```text
+C
+ ↓
+IR
+ ↓
+x86-64 backend
+ ↓
+x86-64 instructions
+```
+
+Compiler target ARM64:
+
+```text
+C
+ ↓
+IR
+ ↓
+ARM64 backend
+ ↓
+ARM64 instructions
+```
+
+Cùng semantics, nhưng machine representation khác.
+
+Đây chính là thứ bạn đã nhận ra từ B.1.
+
+---
+
+# 12. Stack Pointer
+
+Bây giờ chúng ta đến `RSP`.
+
+CPU cần một vùng memory thường được dùng như **stack** để hỗ trợ:
+
+- function calls
+    
+- local execution state
+    
+- lưu tạm dữ liệu
+    
+- return information
+    
+- các cơ chế ABI khác
+    
+
+Trên x86-64, register thường dùng làm stack pointer là:
+
+```text
+RSP
+```
+
+Mental model:
+
+```text
+        RSP
+         ↓
+┌──────────────────┐
+│ top of stack     │
+├──────────────────┤
+│ older stack data │
+├──────────────────┤
+│ ...              │
+└──────────────────┘
+```
+
+---
+
+# 13. Stack Pointer không phải Stack
+
+Cần phân biệt:
+
+```text
+RSP
+=
+một register
+
+Stack
+=
+một vùng/cơ chế memory
+```
+
+`RSP` giữ một giá trị được dùng để xác định vị trí hiện tại của stack.
+
+Đừng nói:
+
+> "RSP là stack."
+
+Hãy nói:
+
+> "RSP là stack pointer."
+
+---
+
+# 14. Stack hoạt động theo hướng nào?
+
+Trên x86-64 thông thường, stack phát triển về phía **địa chỉ thấp hơn** khi push dữ liệu.
+
+Ví dụ conceptual:
+
+```text
+Trước:
+RSP = 0x1000
+
+push value
+
+Sau:
+RSP = 0x0FF8
+```
+
+với một push 8-byte trong trường hợp thích hợp.
+
+Nhưng đừng biến đây thành quy tắc chung cho mọi architecture.
+
+Điểm cần nhớ cho x86-64:
+
+```text
+push
+→ RSP thay đổi
+→ dữ liệu được đặt lên stack
+```
+
+---
+
+# 15. Vì sao Stack liên quan tới Function Call?
+
+Giả sử:
+
+```c
+int main() {
+    foo();
+}
+```
+
+Execution:
+
+```text
+main
+ ↓
+call foo
+ ↓
+foo
+ ↓
+ret
+ ↓
+main tiếp tục
+```
+
+CPU cần lưu thông tin để biết:
+
+> "Sau khi `foo` xong, quay lại đâu?"
+
+Cơ chế `call`/`ret` gắn rất chặt với stack và instruction pointer.
+
+Conceptually:
+
+```text
+caller
+   │
+   │ call
+   ↓
+stack giữ return information
+   │
+   ↓
+callee
+   │
+   │ ret
+   ↓
+quay lại caller
+```
+
+Chi tiết ABI/stack frame sẽ được đào sâu ở phần Calling Convention.
+
+---
+
+# 16. Flags là gì?
+
+Một instruction đôi khi không chỉ thay đổi register.
+
+Nó còn cập nhật **flags**, tức các bit trạng thái của CPU.
+
+Trên x86-64, chúng nằm trong:
+
+```text
+RFLAGS
+```
+
+Ví dụ sau một phép toán/so sánh, CPU có thể lưu thông tin:
+
+```text
+kết quả bằng 0?
+có carry?
+có overflow?
+kết quả âm?
+...
+```
+
+Các thông tin này rất quan trọng cho conditional branch.
+
+---
+
+# 17. Ví dụ: Compare
+
+Giả sử:
+
+```asm
+cmp rax, rbx
+```
+
+Điều quan trọng là `cmp` giúp CPU xác định mối quan hệ giữa hai giá trị bằng cách cập nhật flags.
+
+Ta có:
+
+```text
+RAX
+RBX
+ ↓
+cmp
+ ↓
+RFLAGS
+```
+
+Sau đó instruction như:
+
+```asm
+je ...
+```
+
+có thể kiểm tra trạng thái thích hợp trong flags để quyết định có nhảy hay không.
+
+---
+
+# 18. Đây là cách `if` của C xuống machine level
+
+C:
+
+```c
+if (a == b) {
+    foo();
+}
+```
+
+Conceptually:
+
+```text
+load / obtain a
+load / obtain b
+       ↓
+     compare
+       ↓
+     flags
+       ↓
+conditional jump
+       ↓
+foo()
+```
+
+Một implementation x86 có thể có dạng:
+
+```asm
+cmp ...
+jne ...
+call foo
+```
+
+Không cần nhớ chính xác code hôm nay.
+
+Quan trọng là hiểu:
+
+```text
+C condition
+   ↓
+comparison
+   ↓
+flags
+   ↓
+branch
+```
+
+Đây là cầu nối cực kỳ quan trọng giữa C và Assembly.
+
+---
+
+# 19. Flags không phải "kết quả phép tính"
+
+Ví dụ:
+
+```asm
+cmp rax, rbx
+```
+
+không nhất thiết lưu một số nguyên mới vào một register có nghĩa là:
+
+```text
+difference = RAX - RBX
+```
+
+Theo semantics của `cmp`, CPU cập nhật flags dựa trên phép so sánh tương ứng.
+
+Ta quan tâm tới:
+
+```text
+ZF
+SF
+CF
+OF
+...
+```
+
+Ví dụ:
+
+```text
+ZF = 1
+```
+
+thường biểu thị kết quả so sánh/operation có tính chất "zero/equal" theo context thích hợp.
+
+---
+
+# 20. Fetch → Decode → Execute
+
+Bây giờ ta có đủ các mảnh để nối lại.
+
+CPU phải thực thi instruction.
+
+Một mental model kinh điển là:
+
+```text
+FETCH
+  ↓
+DECODE
+  ↓
+EXECUTE
+  ↓
+REPEAT
+```
+
+Đây là **mô hình khái niệm**, không phải mô tả đầy đủ cách CPU hiện đại thực hiện instruction.
+
+---
+
+# 21. FETCH
+
+CPU cần lấy instruction từ instruction stream.
+
+Mental model:
+
+```text
+RIP
+ ↓
+instruction location
+ ↓
+fetch instruction
+```
+
+Ví dụ:
+
+```text
+RIP = 0x1000
+
+Memory:
+0x1000 → instruction A
+```
+
+CPU lấy instruction A.
+
+---
+
+# 22. DECODE
+
+CPU cần hiểu instruction vừa lấy là gì.
+
+Ví dụ machine-code encoding tương ứng với:
+
+```asm
+add rax, rbx
+```
+
+CPU phải xác định:
+
+```text
+operation = ADD
+source = RBX
+destination = RAX
+```
+
+Nói đơn giản:
+
+> Decode biến một chuỗi bit thành cấu trúc operation mà phần thực thi của CPU hiểu được.
+
+---
+
+# 23. EXECUTE
+
+CPU thực hiện operation.
 
 Ví dụ:
 
@@ -450,663 +844,706 @@ Ví dụ:
 add rax, rbx
 ```
 
-Mental model:
-
-```text
-RAX = RAX + RBX
-```
-
-Ví dụ:
+nếu:
 
 ```text
 RAX = 10
 RBX = 20
 ```
 
-sau:
-
-```asm
-add rax, rbx
-```
-
-thì:
+sau execute:
 
 ```text
 RAX = 30
 RBX = 20
 ```
 
+Flags cũng có thể thay đổi tùy instruction.
+
 ---
 
-# 12. Assembly không có "variable" giống C
+# 24. Sau EXECUTE thì sao?
 
-Đây là bước chuyển mental model rất quan trọng.
+CPU phải tiếp tục execution.
 
-Trong C:
+Nếu instruction là instruction tuần tự bình thường:
+
+```text
+instruction A
+↓
+instruction B
+```
+
+thì instruction pointer tiến tới vị trí phù hợp của instruction kế tiếp.
+
+Nếu instruction là branch:
+
+```asm
+jmp target
+```
+
+thì execution chuyển sang target.
+
+Nếu instruction là:
+
+```asm
+call foo
+```
+
+thì control flow chuyển sang `foo`.
+
+Nếu:
+
+```asm
+ret
+```
+
+thì control flow quay về nơi caller thích hợp.
+
+Mental model:
+
+```text
+Fetch
+ ↓
+Decode
+ ↓
+Execute
+ ↓
+Update CPU state
+ ↓
+Instruction tiếp theo
+ ↓
+Fetch
+ ↓
+...
+```
+
+---
+
+# 25. Đây chính là "vòng đời" của execution
+
+Ta có:
+
+```text
+                 ┌──────────────┐
+                 │              │
+                 ↓              │
+               FETCH            │
+                 ↓              │
+               DECODE           │
+                 ↓              │
+               EXECUTE          │
+                 ↓              │
+          Update CPU State      │
+                 ↓              │
+          Update RIP / State    │
+                 │              │
+                 └──────────────┘
+```
+
+Lặp đi lặp lại trong suốt thời gian CPU thực thi instructions.
+
+---
+
+# 26. Nhưng CPU hiện đại có thật sự làm đúng 3 bước tuần tự?
+
+Không đơn giản như vậy.
+
+CPU hiện đại có những kỹ thuật như:
+
+```text
+pipelining
+superscalar execution
+out-of-order execution
+speculation
+branch prediction
+caches
+...
+```
+
+Nên CPU thực tế có thể xử lý nhiều instruction ở những stage khác nhau cùng lúc.
+
+Ví dụ mental model:
+
+```text
+Instruction A → execute
+Instruction B → decode
+Instruction C → fetch
+```
+
+có thể xảy ra theo pipeline.
+
+Tuy nhiên, **Fetch → Decode → Execute vẫn là mental model rất tốt để bắt đầu học ISA và Assembly**.
+
+Không nên nhảy ngay vào microarchitecture.
+
+---
+
+# 27. ISA ≠ Microarchitecture
+
+Đây là một phân biệt quan trọng.
+
+## ISA
+
+Nói:
+
+> CPU "hứa" với software những instruction nào tồn tại và semantics của chúng là gì.
+
+Ví dụ:
+
+```text
+x86-64
+ARM64
+```
+
+## Microarchitecture
+
+Nói:
+
+> Một CPU cụ thể hiện thực ISA đó bên trong như thế nào.
+
+Ví dụ:
+
+```text
+pipeline
+execution units
+branch predictor
+cache
+out-of-order engine
+...
+```
+
+Hai CPU có thể cùng hỗ trợ:
+
+```text
+x86-64
+```
+
+nhưng microarchitecture hoàn toàn khác nhau.
+
+---
+
+# 28. Vì sao chúng ta học ISA trước?
+
+Vì khi đọc Assembly/Reverse, ta chủ yếu cần biết:
+
+```text
+Instruction có ý nghĩa gì?
+Register nào bị đọc?
+Register nào bị ghi?
+Memory có được truy cập không?
+Flags thay đổi không?
+Control flow đi đâu?
+```
+
+Chưa cần biết transistor nào thực hiện phép cộng.
+
+Đó là abstraction boundary rất hữu ích.
+
+---
+
+# 29. CPU State qua một ví dụ hoàn chỉnh
+
+Giả sử:
+
+```asm
+mov rax, 10
+mov rbx, 20
+add rax, rbx
+```
+
+### State ban đầu
+
+```text
+RAX = ?
+RBX = ?
+RIP = address A
+```
+
+### Instruction 1
+
+```asm
+mov rax, 10
+```
+
+State:
+
+```text
+RAX = 10
+RBX = ?
+RIP = next instruction
+```
+
+### Instruction 2
+
+```asm
+mov rbx, 20
+```
+
+State:
+
+```text
+RAX = 10
+RBX = 20
+RIP = next instruction
+```
+
+### Instruction 3
+
+```asm
+add rax, rbx
+```
+
+State:
+
+```text
+RAX = 30
+RBX = 20
+RIP = next instruction
+Flags = updated according to ADD
+```
+
+Đây chính là cách đọc Assembly:
+
+> **theo dõi state transformation.**
+
+---
+
+# 30. C → CPU State
+
+Quay lại C:
 
 ```c
 int x = 10;
+int y = 20;
+int z = x + y;
 ```
 
-Bạn nghĩ:
+C nói:
+
+```text
+x = 10
+y = 20
+z = 30
+```
+
+Assembly/CPU level hỏi:
+
+```text
+x được biểu diễn ở đâu?
+
+y được biểu diễn ở đâu?
+
+CPU lấy chúng từ đâu?
+
+Instruction nào cộng chúng?
+
+Kết quả nằm ở đâu?
+
+Nếu z không cần memory storage thì sao?
+
+```
+
+Đây chính là mental transition:
+
+```text
+C semantics
+    ↓
+Machine state
+```
+
+---
+
+# 31. Một điều rất quan trọng: CPU không biết biến `x`
+
+CPU không biết:
 
 ```text
 x
+y
+z
 ```
 
-là một variable.
+theo nghĩa tên source-level.
 
-Trong Assembly, ta thường phải xác định:
+Những tên đó thuộc về source code.
+
+CPU chỉ thấy:
 
 ```text
-10 đang nằm ở đâu?
+registers
+memory
+addresses
+instructions
+control flow
+flags
 ```
 
-Có thể là:
+Nếu debug information hoặc symbols tồn tại, tools có thể giúp ta liên hệ:
 
 ```text
+x
+↕
+machine-level location
+```
+
+nhưng bản thân CPU không hiểu khái niệm "biến `x`".
+
+Đây chính là một trong những lý do Reverse Engineering khó.
+
+---
+
+# 32. Liên hệ với Reverse Engineering
+
+Reverse engineer nhận:
+
+```text
+Machine code
+```
+
+và phải suy luận ngược:
+
+```text
+instructions
+ ↓
+CPU state changes
+ ↓
+data flow
+ ↓
+control flow
+ ↓
+function behavior
+ ↓
+high-level semantics
+```
+
+Ví dụ:
+
+```asm
+mov eax, edi
+add eax, esi
+ret
+```
+
+Ta có thể suy luận:
+
+```text
+argument 1
+argument 2
+     ↓
+ addition
+     ↓
+return value
+```
+
+và có thể phục hồi một biểu diễn gần với:
+
+```c
+return a + b;
+```
+
+Nhưng đó là **inference**, không phải CPU thật sự lưu source code C.
+
+---
+
+# 33. Liên hệ với Security
+
+Bây giờ hãy tưởng tượng:
+
+```text
+Attacker-controlled data
+        ↓
+memory
+        ↓
 register
+        ↓
+instruction
+        ↓
+control flow
 ```
 
-hoặc:
+Nếu một bug làm thay đổi:
 
 ```text
 memory
 ```
 
-hoặc có thể compiler tối ưu khiến representation bạn tưởng tượng không còn tồn tại theo cách đó.
-
-Vì vậy:
+thì nó có thể dẫn đến:
 
 ```text
-C variable
-    ↓
-không nhất thiết
-    ↓
-một memory location cố định
+register state
+     ↓
+control flow
+     ↓
+program behavior
 ```
 
----
-
-# 13. Register Operand vs Memory Operand
-
-Ví dụ:
-
-```asm
-mov rax, rbx
-```
-
-ta đang thao tác:
-
-```text
-register → register
-```
-
-Trong khi dạng như:
-
-```asm
-mov rax, [rbx]
-```
-
-lại có ý tưởng:
-
-```text
-address = RBX
-load value từ memory[address]
-→ RAX
-```
-
-Dấu:
-
-```text
-[rbx]
-```
-
-cực kỳ quan trọng trong x86 assembly.
-
-Mental model:
-
-```text
-RBX
- ↓
-địa chỉ
- ↓
-Memory[RBX]
- ↓
-value
- ↓
-RAX
-```
-
----
-
-# 14. Vì sao điều này quan trọng?
-
-Quay lại Phase A.
-
-Ta đã có:
-
-```c
-int x = 10;
-int *p = &x;
-```
-
-Phase A:
-
-```text
-p
- ↓
-address của x
- ↓
-x
-```
-
-Bây giờ Assembly có thể thể hiện những operation gần với điều đó:
+Đó là lý do understanding:
 
 ```text
 register
- ↓
-address
- ↓
-memory access
-```
-
-Đây chính là lúc:
-
-```text
-C pointer
-        ↓
-Assembly memory operand
-```
-
-bắt đầu nối với nhau.
-
----
-
-# 15. Một ví dụ Cực nhỏ
-
-C:
-
-```c
-int add(int a, int b) {
-    return a + b;
-}
-```
-
-Một Assembly x86-64 đơn giản có thể có dạng:
-
-```asm
-add:
-    lea eax, [rdi + rsi]
-    ret
-```
-
-Chưa cần quan tâm `lea` sâu.
-
-Chỉ quan sát:
-
-```text
-rdi
-rsi
- ↓
-computation
- ↓
-eax
- ↓
-ret
-```
-
-Điều này gợi ý:
-
-```text
-a → register
-b → register
-result → register
-```
-
----
-
-# 16. Đây là lúc Calling Convention bắt đầu xuất hiện
-
-Bạn chưa cần học ABI đầy đủ.
-
-Chỉ cần nhận ra một câu hỏi:
-
-> **Compiler quyết định `a` nằm ở đâu bằng cách nào?**
-
-Không thể mỗi function tự tiện quyết định một kiểu.
-
-Các chương trình cần một quy ước.
-
-Đó chính là:
-
-# Calling Convention
-
-Ví dụ với x86-64 System V ABI, các integer/pointer argument đầu tiên thường đi qua:
-
-```text
-RDI
-RSI
-RDX
-RCX
-R8
-R9
-```
-
-Return value thường ở:
-
-```text
-RAX
-```
-
-Vì thế trong ví dụ:
-
-```c
-int add(int a, int b)
-```
-
-ta có thể thấy:
-
-```text
-a → RDI
-b → RSI
-return → RAX/EAX
-```
-
-Đây là lý do Assembly bắt đầu trở nên đọc được.
-
----
-
-# 17. Một chi tiết về `EAX` và `RAX`
-
-Trên x86-64:
-
-```text
-RAX
-```
-
-là register 64-bit.
-
-```text
-EAX
-```
-
-là phần thấp 32-bit của RAX.
-
-Có thể hình dung:
-
-```text
-RAX
-┌────────────────────────────────────────┐
-│              64 bits                   │
-└────────────────────────────────────────┘
-│             EAX                        │
-└────────────────┘
-```
-
-Điều này sẽ rất hay gặp.
-
----
-
-# 18. `ret` là gì?
-
-Một function cần quay lại nơi nó được gọi.
-
-Conceptually:
-
-```text
-caller
-  ↓
-call function
-  ↓
-function executes
-  ↓
-ret
-  ↓
-caller continues
-```
-
-Về cơ chế cụ thể, `call/ret` liên quan rất chặt tới:
-
-```text
-stack
-return address
+memory
+RIP
 RSP
-calling convention
+flags
 ```
 
-Chúng ta sẽ đào sâu hơn sau.
+là prerequisite rất mạnh cho vulnerability research.
 
 ---
 
-# 19. Điều quan trọng hôm nay
+# 34. Một mental model về 4 thứ phải theo dõi
 
-Không học:
-
-```text
-mov = move
-add = add
-ret = return
-```
-
-rồi thôi.
-
-Hãy học:
+Khi đọc Assembly, hãy luôn hỏi 4 câu:
 
 ```text
-Instruction
-     ↓
-CPU state
-     ↓
-Register / Memory
-     ↓
-Program execution
+1. DATA
+   Giá trị đang nằm ở đâu?
+
+2. ADDRESS
+   Địa chỉ / pointer nào đang được sử dụng?
+
+3. CONTROL
+   CPU sẽ đi tới instruction nào tiếp theo?
+
+4. STATE
+   Register / flags nào vừa thay đổi?
 ```
 
-Ví dụ:
-
-```asm
-mov rax, rbx
-```
-
-phải đọc được như:
-
-> "Lấy value hiện đang ở RBX và ghi nó vào RAX."
-
-chứ không phải:
-
-> "À, lệnh mov."
+Đây gần như là "bộ kính hiển vi" cho Assembly.
 
 ---
 
-# 20. Mini Experiment — C → x86 Assembly
+# 35. Research Connection
 
-Tạo:
+Từ hôm nay, ta có thể hình thành một câu hỏi khá thú vị:
 
-```text
-add.c
-```
-
-```c
-int add(int a, int b) {
-    return a + b;
-}
-```
-
-Trên Mac M2:
-
-```bash
-clang -target x86_64-apple-macos -O0 -S add.c -o add_x86.s
-```
-
-Mở:
-
-```bash
-cat add_x86.s
-```
-
-Sau đó **đọc từng instruction**.
-
-Bạn có thể sẽ thấy một function dài hơn ví dụ lý tưởng ở trên vì `-O0` ưu tiên việc dễ debug hơn là tối ưu.
-
-Đừng sợ.
-
-Ta sẽ lấy chính output của máy bạn để đọc.
-
----
-
-# 21. Experiment tiếp theo
-
-Sau đó:
-
-```bash
-clang -target x86_64-apple-macos -O2 -S add.c -o add_x86_O2.s
-```
-
-So sánh:
-
-```text
--O0
-vs
--O2
-```
-
-Tự hỏi:
-
-```text
-Function có ngắn hơn không?
-
-Có dùng stack không?
-
-Argument được xử lý thế nào?
-
-Return value nằm đâu?
-
-Compiler có bỏ bớt instruction không?
-```
-
----
-
-# 22. Research Connection
-
-Ta bắt đầu có một câu hỏi rất đẹp:
-
-```text
-C source
-    ↓
--O0
-    ↓
-Assembly A
-
-C source
-    ↓
--O2
-    ↓
-Assembly B
-```
-
-### Research Question candidate
-
-> **How does compiler optimization change the low-level representation of the same program?**
-
-Sau này mới phát triển thành:
-
-```text
-Optimization
-     ↓
-Binary representation
-     ↓
-Reverse Engineering
-     ↓
-Recoverability of program semantics
-```
-
----
-
-# 23. Common Misconceptions
-
-## ❌ Register = variable
-
-Không.
-
-Register là hardware-visible storage.
-
-Compiler có thể dùng register để biểu diễn temporary value, nhưng C variable không đồng nhất với register.
-
----
-
-## ❌ `mov` xóa source
-
-Không.
-
-Thông thường:
-
-```asm
-mov rax, rbx
-```
-
-là copy value từ RBX sang RAX.
-
----
-
-## ❌ `[rbx]` là giá trị RBX
-
-Không.
+> **Nếu hai compiler tạo ra hai instruction sequence khác nhau nhưng cùng semantics, ta có thể nhận biết rằng chúng đang thực hiện cùng một computation chỉ từ CPU-level behavior không?**
 
 Mental model:
 
 ```text
-RBX
+C
  ↓
-lấy giá trị RBX làm address
+Compiler A
  ↓
-memory tại address đó
+Assembly A
+ ↓
+CPU behavior
 ```
+
+và:
+
+```text
+C
+ ↓
+Compiler B
+ ↓
+Assembly B
+ ↓
+CPU behavior
+```
+
+Hai assembly có thể rất khác:
+
+```text
+Assembly A ≠ Assembly B
+```
+
+nhưng:
+
+```text
+Program behavior ≈ same semantics
+```
+
+Đây là một câu hỏi liên quan trực tiếp đến:
+
+```text
+Binary Analysis
+Reverse Engineering
+Program Similarity
+Malware Detection
+```
+
+Chưa cần giải quyết.
 
 ---
 
-## ❌ Assembly instruction luôn tương ứng 1-1 với C statement
+# 36. Common Misconceptions
+
+## ❌ CPU chỉ có Register
 
 Không.
 
-```text
-1 C statement
-→ nhiều instructions
+CPU tương tác với memory và nhiều thành phần phần cứng khác.
 
-nhiều C operations
-→ có thể bị optimize thành rất ít instructions
-```
+Register chỉ là một phần của CPU state.
 
 ---
 
-# 24. Self-Test
+## ❌ RIP luôn tăng cùng một số cố định
+
+Không.
+
+Instruction có thể có độ dài khác nhau và control-flow instruction có thể thay đổi RIP theo cách khác.
+
+---
+
+## ❌ RSP chính là stack
+
+Không.
+
+RSP là một register dùng để theo dõi stack position.
+
+---
+
+## ❌ Flags là một register chứa "kết quả"
+
+Không hẳn.
+
+Flags là các bit trạng thái được nhiều instruction cập nhật và các instruction khác có thể kiểm tra.
+
+---
+
+## ❌ Fetch → Decode → Execute mô tả đầy đủ CPU hiện đại
+
+Không.
+
+Đó là mental model cơ bản.
+
+CPU hiện đại có pipeline, out-of-order execution, speculation và nhiều cơ chế khác.
+
+---
+
+## ❌ Assembly = CPU state
+
+Không.
+
+Assembly là notation để biểu diễn instructions/low-level operations.
+
+CPU state là trạng thái thực tế của processor khi execute chúng.
+
+---
+
+# 37. Self-Test
 
 ### Q1
 
-CPU khác RAM ở điểm nào?
+CPU state gồm những thành phần quan trọng nào mà chúng ta vừa học?
 
 ### Q2
 
-Register dùng để làm gì?
+Tại sao CPU cần Program Counter / Instruction Pointer?
 
 ### Q3
 
-`RIP` có vai trò gì?
+Trên x86-64, Program Counter tương ứng với register nào?
 
 ### Q4
 
 Phân biệt:
 
 ```text
-register operand
-memory operand
+RSP
+Stack
 ```
 
 ### Q5
 
-Với:
-
-```asm
-mov rax, rbx
-```
-
-sau instruction này, giá trị của `rax` và `rbx` thế nào?
+`RFLAGS` dùng để làm gì?
 
 ### Q6
 
-Với:
-
-```asm
-mov rax, [rbx]
-```
-
-hãy giải thích `[rbx]` bằng ngôn ngữ của Phase A.
+Vì sao `cmp` và conditional jump thường xuất hiện cùng nhau?
 
 ### Q7
 
-Tại sao cần calling convention?
+Hãy mô tả:
+
+```asm
+mov rax, 10
+mov rbx, 20
+add rax, rbx
+```
+
+dưới dạng thay đổi CPU state.
 
 ### Q8
 
-Trong ví dụ x86-64 System V:
-
-```c
-int add(int a, int b)
-```
-
-`a`, `b` và return value thường nằm ở đâu?
+Tại sao một C variable không đồng nhất với một register?
 
 ### Q9
 
-Tại sao cùng một C function có thể sinh Assembly khác nhau khi `-O0` và `-O2`?
+Fetch → Decode → Execute mô tả điều gì?
 
-### Q10 — Research
+### Q10 — Reverse
 
-Ta quan sát:
+Nếu thấy:
 
-```text
--O0 → 12 instructions
--O2 → 3 instructions
+```asm
+mov eax, edi
+add eax, esi
+ret
 ```
 
-Ta có thể kết luận:
+bạn có thể suy luận điều gì ở mức high-level?
 
-> "`-O2` tốt hơn `-O0`."
-
-không?
-
-Hãy áp dụng mindset Day 0.
+Không cần chính xác 100%; hãy giải thích reasoning.
 
 ---
 
-# 25. Mental Model hôm nay
+# 38. Mental Model Cuối B.2.2
 
 ```text
-                    C
-                    │
-                    ↓
-              Compiler / IR
-                    │
-                    ↓
-                 Assembly
-                    │
-             ┌──────┼──────┐
-             ↓      ↓      ↓
-          Register Memory  Control Flow
-             │      │       │
-             └──────┼───────┘
-                    ↓
-                  CPU
-                    │
-                    ↓
-                Program State
-```
-
-Một function:
-
-```text
-C:
-int add(a, b)
-```
-
-có thể trở thành:
-
-```text
-a ──→ register
-b ──→ register
-       ↓
-    instruction
-       ↓
-    result register
-       ↓
-      ret
+                    PROGRAM
+                       │
+                       ↓
+                  MACHINE CODE
+                       │
+                       ↓
+                     CPU
+                       │
+             ┌─────────┼─────────┐
+             ↓         ↓         ↓
+          REGISTERS   MEMORY    FLAGS
+             │                    │
+             │                    │
+             └────────┬───────────┘
+                      ↓
+                 CPU STATE
+                      │
+                      ↓
+              INSTRUCTION POINTER
+                      │
+                      ↓
+                   FETCH
+                      ↓
+                   DECODE
+                      ↓
+                  EXECUTE
+                      ↓
+               STATE CHANGES
+                      │
+              ┌───────┴────────┐
+              ↓                ↓
+       sequential flow      branch/call/ret
+              │                │
+              └───────┬────────┘
+                      ↓
+              UPDATE EXECUTION
+                      │
+                      └────────→ FETCH
 ```
 
 > [!important]  
-> **Assembly không phải một phiên bản C khó đọc hơn.**
+> Assembly nên được nhìn như **một chuỗi biến đổi CPU state**.
 > 
-> Nó là một representation gần CPU hơn, nơi ta bắt đầu phải quan tâm:
+> Khi đọc một instruction, đừng chỉ hỏi:
 > 
-> **data đang ở đâu → CPU thao tác thế nào → kết quả đi đâu → control flow tiếp tục ở đâu.**
+> **“Instruction này nghĩa là gì?”**
 > 
-> Đây chính là cây cầu từ **C Memory Model của Phase A** sang **CPU Execution và Reverse Engineering**.
+> Hãy hỏi:
+> 
+> **“CPU đang có state gì trước instruction này, instruction đọc gì, thay đổi gì, và sau đó execution sẽ đi đâu?”**
+> 
+> Đây là mental model nền tảng để từ Assembly đi sang **Calling Convention → Stack Frame → Reverse Engineering → Vulnerability Analysis**.
