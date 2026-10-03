@@ -50,6 +50,7 @@
             }
           }
         ],
+        "currentTab": 1,
         "stacked": true
       }
     ],
@@ -237,10 +238,10 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "112e2749cfdb6b15",
+  "active": "51e7e6519aa010e8",
   "lastOpenFiles": [
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/01. C Runtime_Execution Model.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/02. C to Executable.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/01. C Runtime_Execution Model.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/04. Register Set.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/03. CPU Execution Model.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/06. Virtual Memory.md",
