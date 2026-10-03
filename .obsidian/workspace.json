@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01_LOW_LEVEL/KNOWLEGDE BASEMENT/05. Thread.md",
+                "file": "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase A — C → Binary.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "05. Thread"
+              "title": "Phase A — C → Binary"
             }
           },
           {
@@ -239,8 +239,8 @@
   },
   "active": "f1f7cb4831ff55b9",
   "lastOpenFiles": [
-    "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase B — Binary → Execution.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/05. Thread.md",
+    "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase B — Binary → Execution.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/04. Process.md",
     "00_TEAMQ_PRINT/Daily_Check/DAY 1.1.md",
     "00_TEAMQ_PRINT/Daily_Check/DAY 1 — FROM C PROGRAM TO PROCESS.md",
