@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01_LOW_LEVEL/KNOWLEGDE BASEMENT/10. Kernel.md",
-                "mode": "source",
+                "file": "01_LOW_LEVEL/KNOWLEGDE BASEMENT/08. Privilege_Protection.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "10. Kernel"
+              "title": "08. Privilege_Protection"
             }
           },
           {
@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01_LOW_LEVEL/KNOWLEGDE BASEMENT/06.1. Virtual Memory — TLB, Page Fault & Protection.md",
-                "mode": "source",
+                "file": "01_LOW_LEVEL/KNOWLEGDE BASEMENT/08. Privilege_Protection.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "06.1. Virtual Memory — TLB, Page Fault & Protection"
+              "title": "08. Privilege_Protection"
             }
           },
           {
@@ -239,15 +239,15 @@
   },
   "active": "1fbaf89f3a3a228c",
   "lastOpenFiles": [
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/09. System call.md",
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/08. Privilege_Protection.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/07. Memory Mangement Model.md",
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/06. Virtual Memory.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/06.1. Virtual Memory — TLB, Page Fault & Protection.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/08. Privilege_Protection.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/09. System call.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/10. Kernel.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/06. Virtual Memory.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/04. Register Set.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/11. Calling Convention & ABI.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/05. Process & Thread.md",
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/10. Kernel.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/03. CPU Execution Model.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/02. C to Executable.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/01. C Runtime_Execution Model.md",
