@@ -4,49 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "7ecaa108759c9857",
+        "id": "f20d02210a6be21f",
         "type": "tabs",
         "children": [
           {
-            "id": "1fbaf89f3a3a228c",
+            "id": "a3b6af61d9dd79ed",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01_LOW_LEVEL/KNOWLEGDE BASEMENT/10. Kernel.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "10. Kernel"
-            }
-          },
-          {
-            "id": "080fa4e669b88f3e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "01_LOW_LEVEL/KNOWLEGDE BASEMENT/08. Privilege_Protection.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "08. Privilege_Protection"
-            }
-          },
-          {
-            "id": "774b54da9a8828ea",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "01_LOW_LEVEL/KNOWLEGDE BASEMENT/11. Calling Convention & ABI.md",
+                "file": "GABRIEL/00_Attempt.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "11. Calling Convention & ABI"
+              "title": "00_Attempt"
             }
           }
         ],
@@ -237,14 +209,16 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "1fbaf89f3a3a228c",
+  "active": "a3b6af61d9dd79ed",
   "lastOpenFiles": [
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/10. Kernel.md",
+    "GABRIEL/00_Attempt.md",
+    "GABRIEL",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/11. Calling Convention & ABI.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/08. Privilege_Protection.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/07. Memory Mangement Model.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/06.1. Virtual Memory — TLB, Page Fault & Protection.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/09. System call.md",
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/10. Kernel.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/06. Virtual Memory.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/04. Register Set.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/05. Process & Thread.md",
@@ -265,7 +239,6 @@
     "02_SECURITY/2.10 SYMBOLIC EXECUTION.md",
     "02_SECURITY/2.9 TAINT ANALYSIS.md",
     "02_SECURITY/2.8 DYNAMIC ANALYSIS.md",
-    "02_SECURITY/2.2 MEMORY CORRUPTION/2.4 USE AFTER FREE.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 1",
     "01_LOW_LEVEL/MASTERY/05. Thread",
     "01_LOW_LEVEL/MASTERY/04. Process",
@@ -274,7 +247,6 @@
     "01_LOW_LEVEL/MASTERY/03. CPU Execution Model",
     "02_SECURITY",
     "00_TEAMQ_PRINT",
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT",
     "Ảnh màn hình 2026-08-11 lúc 14.40.18.png",
     "Chưa đặt tên.canvas",
     "Chưa đặt tên 1.canvas",
