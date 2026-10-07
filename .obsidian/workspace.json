@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02_SECURITY/2.8 DYNAMIC ANALYSIS.md",
+                "file": "GABRIEL/*Cheat_Sheet.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2.8 DYNAMIC ANALYSIS"
+              "title": "*Cheat_Sheet"
             }
           }
         ],
@@ -211,10 +211,11 @@
   },
   "active": "a3b6af61d9dd79ed",
   "lastOpenFiles": [
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/03. CPU Execution Model.md",
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/01. C Runtime_Execution Model.md",
     "GABRIEL/00_Attempt.md",
     "GABRIEL/*Cheat_Sheet.md",
+    "02_SECURITY/2.8 DYNAMIC ANALYSIS.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/03. CPU Execution Model.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/01. C Runtime_Execution Model.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/10. Kernel.md",
     "GABRIEL",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/11. Calling Convention & ABI.md",
@@ -238,7 +239,6 @@
     "02_SECURITY/2.2 MEMORY CORRUPTION",
     "02_SECURITY/2.1 VUNERABILITY.md",
     "02_SECURITY/2.10 SYMBOLIC EXECUTION.md",
-    "02_SECURITY/2.9 TAINT ANALYSIS.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 1",
     "01_LOW_LEVEL/MASTERY/05. Thread",
     "01_LOW_LEVEL/MASTERY/04. Process",

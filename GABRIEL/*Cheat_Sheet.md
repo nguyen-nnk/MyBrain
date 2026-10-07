@@ -42,7 +42,7 @@ Kiểm tra MySQL đã sẵn sàng:
 
 ```bash
 docker exec gabriel-mysql mysqladmin -u gabriel -pgabriel ping
-```
+``` 
 
 Kết quả mong muốn:
 
