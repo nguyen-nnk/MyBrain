@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Creepie.md",
+                "file": "GABRIEL/*Cheat_Sheet.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Creepie"
+              "title": "*Cheat_Sheet"
             }
           }
         ],
@@ -97,7 +97,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Creepie.md",
+                "file": "GABRIEL/*Cheat_Sheet.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -116,7 +116,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Creepie.md",
+                "file": "GABRIEL/*Cheat_Sheet.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -208,13 +208,15 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "626041e1bfe7d81c",
+  "active": "8b24720d3bec7cda",
   "lastOpenFiles": [
+    "GABRIEL/00_Attempt.md",
+    "GABRIEL/*Cheat_Sheet.md",
+    "Makedown_Sample.md",
+    "Creepie.md",
+    "CV_ROAD.md",
     "GABRIEL/G4br13l_Investigation.md",
     "GABRIEL/Project_G4br13l.md",
-    "Creepie.md",
-    "GABRIEL/*Cheat_Sheet.md",
-    "GABRIEL/00_Attempt.md",
     "02_SECURITY/2.8 DYNAMIC ANALYSIS.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/03. CPU Execution Model.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/01. C Runtime_Execution Model.md",
@@ -229,9 +231,7 @@
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/04. Register Set.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/05. Process & Thread.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/02. C to Executable.md",
-    "CV_ROAD.md",
     "02_SECURITY/2.7 FUZZING.md",
-    "Makedown_Sample.md",
     "02_SECURITY/2.13 CONTROL FLOW HIJACKING.md",
     "02_SECURITY/2.12 RACE CONDITION.md",
     "02_SECURITY/2.11 INTERGER OVERFLOW.md",
