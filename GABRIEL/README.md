@@ -45,14 +45,17 @@ Các chi tiết dùng để theo dõi và tái hiện thí nghiệm:
 - Kết quả trước/sau bản sửa.
 - Lệnh kiểm tra thay đổi bằng `git diff`.
 
-### 3. Reproducible local lab
+### 3. Standalone demo lab
 
-**[Open lab/](./lab/)** — hướng dẫn chạy, schema prerequisite local, SQL dữ liệu giả, regression test và diff bản sửa.
+**[Open lab/](./lab/)** — mô hình Flask + SQLite độc lập, dùng dữ liệu giả để minh họa hành vi trước/sau khi kiểm tra phân công. Không cần source Gabriel hoặc MySQL.
 
 - [Lab instructions](./lab/README.md)
-- [Fake-data seed](./lab/seed.sql)
-- [Attendance authorization test](./lab/test_attendance_access.py)
-- [Proposed patch diff](./lab/attendance-access-control.diff)
+- [Demo application](./lab/demo_app.py)
+- [SQLite schema and fake data](./lab/seed.sql)
+- [Before/after test script](./lab/test_attendance_access.py)
+- [Dependencies](./lab/requirements.txt)
+
+**Lưu ý:** Đây là mô hình giáo dục độc lập, không phải bản sao của ứng dụng Gabriel. Source-specific patch và schema prerequisite được giữ riêng trong khu vực review nội bộ.
 
 ## Finding under investigation
 
@@ -87,7 +90,7 @@ Bản sửa thử nghiệm dùng `getUserCourses()` để kiểm tra người d�
 
 1. Xin Team Dev xác nhận chính sách quyền xem điểm danh giữa các lớp.
 2. Kiểm tra hành vi cache khi phân công lớp thay đổi hoặc bị thu hồi.
-3. Nhờ người khác review script, dữ liệu giả và patch trong thư mục `lab/`.
+3. Nhờ người khác review lab mô phỏng; xác nhận chính sách nghiệp vụ và rà soát cache.
 4. Chỉ cân nhắc PR sau khi các điểm trên được xác nhận.
 
 ## Scope and safety
