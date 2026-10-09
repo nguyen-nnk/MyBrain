@@ -1,94 +1,267 @@
-# 00 — Bắt đầu chạm vào Gabriel
+# 02 — First Run: Chạm được vào Gabriel
 
-## Vì sao tôi chui vào Gabriel?
+> [!info] Milestone  
+> **Mục tiêu lần này:** Không chỉ nhìn source, mà thật sự khởi động Gabriel và gửi request đầu tiên vào backend.
 
-Tối qua tôi vừa mới join vào project **Gabriel**.
+Sau khi có repository local, bước tiếp theo của tôi khá rõ:
 
-Thú thật là lúc mới nghe tên project, tôi gần như không biết nó là gì 😭.  
-Tôi trước giờ chưa học Web Development tử tế, nên mấy thứ kiểu frontend, backend, API... vẫn còn khá mơ hồ.
+> **Chạy thử nó.**
 
-Nhưng tôi vẫn thấy project này khá thú vị.
+Tôi muốn biến Gabriel từ:
 
-Gabriel là một hệ thống dùng để quản lý hoạt động của Xứ đoàn, kiểu như:
+```text
+source code trên GitHub
+```
 
-- Thiếu nhi
-    
-- Huynh trưởng
-    
-- Lớp
-    
-- Điểm danh
-    
-- Điểm số
-    
-- Thời khóa biểu
-    
-- Học kỳ
-    
-- GPA
-    
+thành:
 
-Tức là đây không phải một website demo để học theo tutorial, mà là **một hệ thống đang giải quyết một bài toán thật**.
-
-Và tôi nghĩ đây có thể là cơ hội khá tốt để học.
+```text
+một hệ thống thật đang chạy trên máy
+```
 
 ---
 
-## Nhưng tôi không muốn chỉ học Web
+## 1. Bắt đầu từ Backend
 
-Nếu học Gabriel chỉ để biết:
-
-> "Frontend là gì?"  
-> "Backend là gì?"  
-> "Python dùng để làm gì?"
-
-thì hơi phí.
-
-Thứ tôi thích hơn vẫn là **low-level**.
-
-Tôi muốn thử xem một web app như Gabriel, nhìn từ bên dưới, thực sự chạy như thế nào.
-
-Ví dụ:
+Trong README, Gabriel yêu cầu:
 
 ```text
-Tôi bấm một nút
-      ↓
-Frontend làm gì?
-      ↓
-Request đi đâu?
-      ↓
-Backend nhận thế nào?
-      ↓
-Database được gọi ra sao?
-      ↓
-Cuối cùng OS đang làm gì?
+Python 3.12
+pip
 ```
 
-Tôi vẫn chưa biết hết những thứ đó.
+Phần backend có flow:
 
-Nhưng chính vì chưa biết nên tôi muốn thử.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python app.py
+```
+
+Tôi thực hiện lần lượt.
 
 ---
 
-## Những gì tôi biết về Gabriel lúc này
+## 2. Tạo môi trường Python riêng
 
-Từ README, tôi mới chỉ biết sơ sơ:
+Đầu tiên:
 
-```text
-Backend  → Python 3.12
-Frontend → có thư mục web/
-Docker   → có Docker Compose
-Backend  → chạy ở port 9001
-Web      → chạy ở port 9002
+```bash
+python -m venv .venv
 ```
 
-Có một endpoint nhìn khá dễ thương:
+Lệnh này tạo một Python virtual environment riêng cho Gabriel.
+
+Ý tưởng khá quen thuộc:
+
+```text
+Mac / Host Python
+        │
+        └── Gabriel
+              │
+              └── .venv
+```
+
+Thay vì cài dependency của Gabriel trực tiếp vào Python hệ thống, project có một environment riêng.
+
+Sau đó activate:
+
+```bash
+source .venv/bin/activate
+```
+
+Từ đây, các package tôi cài sẽ nằm trong environment của Gabriel.
+
+---
+
+## 3. Cài dependencies
+
+Tiếp theo:
+
+```bash
+pip install -r requirements.txt
+```
+
+Ở bước này tôi chưa cần cố nhớ toàn bộ package.
+
+Điều tôi quan tâm trước mắt chỉ là:
+
+> **Gabriel cần những thành phần gì để backend có thể chạy?**
+
+`requirements.txt` chính là một trong những file đầu tiên cho tôi manh mối về stack phía backend.
+
+Tôi sẽ quay lại nó khi cần.
+
+---
+
+## 4. Tạo `.env`
+
+README hướng dẫn:
+
+```bash
+cp .env.example .env
+```
+
+Điều này lập tức khiến tôi chú ý.
+
+Gabriel có:
+
+```text
+.env.example
+```
+
+→ nghĩa là backend có một nhóm configuration/environment variables cần thiết khi chạy.
+
+Flow lúc này có thể hình dung:
+
+```text
+.env.example
+      │
+      │ copy
+      ▼
+    .env
+      │
+      ▼
+   Gabriel
+```
+
+Nhưng ở thời điểm này tôi chưa tự suy đoán `.env` chứa gì.
+
+Tôi cần nhìn source để biết:
+
+```text
+environment variable nào?
+dùng vào đâu?
+có secret không?
+database config?
+port?
+hay các service khác?
+```
+
+Đây cũng là một security surface mà tôi sẽ để ý về sau.
+
+---
+
+# 5. Chạy Gabriel
+
+Sau khi chuẩn bị environment:
+
+```bash
+python app.py
+```
+
+Đây là một mốc quan trọng.
+
+Lúc trước:
+
+```text
+Git repository
+```
+
+Bây giờ:
+
+```text
+Git repository
+      ↓
+Python process
+      ↓
+Gabriel backend
+```
+
+Và nếu backend khởi động thành công, tôi bắt đầu có một **process thật** chạy trên máy.
+
+Đây chính là chỗ low-level bắt đầu nối vào project.
+
+---
+
+## 6. Nhìn từ góc độ hệ điều hành
+
+Ở mức web:
+
+```text
+Gabriel Backend
+```
+
+Nhưng ở mức OS:
+
+```text
+python app.py
+      ↓
+   Process
+      ↓
+    Socket
+      ↓
+    Port
+```
+
+README cho biết backend sử dụng:
+
+```text
+localhost:9001
+```
+
+và endpoint health/status là:
 
 ```text
 http://localhost:9001/manage/status
 ```
 
-Nếu server chạy thì nó trả về:
+Vậy nên tôi đã có một câu hỏi low-level rất cơ bản:
+
+> **Gabriel đang có process nào listen trên port 9001?**
+
+Tôi chưa cần đào ngay vào syscall hay kernel.
+
+Chỉ cần nhận ra:
+
+```text
+9001
+```
+
+không phải một con số ngẫu nhiên.
+
+Đó là nơi mà một network service đang chờ request.
+
+---
+
+# 7. Request đầu tiên: `curl`
+
+Thay vì mở browser trước, tôi muốn chủ động gửi một HTTP request từ terminal.
+
+Tôi dùng:
+
+```bash
+curl http://localhost:9001/manage/status
+```
+
+Flow lúc này đã trở nên rất cụ thể:
+
+```text
+curl
+ │
+ │ HTTP request
+ ▼
+localhost:9001
+ │
+ ▼
+Gabriel backend
+ │
+ ▼
+/manage/status
+ │
+ ▼
+HTTP response
+```
+
+Đây là lần đầu tôi thực sự **chạm vào Gabriel từ bên ngoài process**.
+
+---
+
+## 8. Health check
+
+README cho biết endpoint này trả về dạng:
 
 ```json
 {
@@ -98,179 +271,169 @@ Nếu server chạy thì nó trả về:
 }
 ```
 
-Tôi chưa hiểu hết bên dưới nó xảy ra chuyện gì.
+Nếu tôi nhận được response tương ứng, có nghĩa là ít nhất flow cơ bản đã hoạt động:
 
-Nhưng ít nhất tôi đã có **một điểm để bắt đầu**.
+```text
+curl
+  ↓
+TCP connection
+  ↓
+HTTP request
+  ↓
+Gabriel
+  ↓
+route /manage/status
+  ↓
+HTTP response
+  ↓
+curl
+```
+
+Từ đây Gabriel không còn chỉ là source code để đọc.
+
+> **Tôi đã có một service thật để quan sát.**
 
 ---
 
-## Initial thought
+# 9. 🤖 AI Insight — Đây mới là điểm thú vị
 
-Tôi đang tưởng tượng Gabriel đơn giản như này:
+Lúc đầu tôi có thể nhìn Gabriel như một **web application**.
+
+Nhưng chỉ với một lệnh:
+
+```bash
+curl http://localhost:9001/manage/status
+```
+
+tôi đã có thể nhìn nó qua nhiều lớp:
 
 ```text
-Browser
-   ↓
+Application
+    ↓
+HTTP
+    ↓
+TCP
+    ↓
+Socket
+    ↓
+Process
+    ↓
+OS
+```
+
+Và đây chính là cách tôi muốn học Gabriel.
+
+Không tách:
+
+```text
 Web
-   ↓
-Backend
-   ↓
-Database
-```
-
-Ngoài ra còn có:
-
-```text
-File / Image
-Docker
-```
-
-Tôi chưa biết mình hiểu đúng tới đâu.
-
-**Đây mới chỉ là suy đoán ban đầu.**
-
----
-
-## Điều tôi muốn làm
-
-Tôi không muốn clone project về rồi mở hàng trăm file lên đọc cho ngợp.
-
-Tôi muốn thử đi từng bước:
-
-```text
-Clone
-  ↓
-Chạy được Gabriel
-  ↓
-Nhìn nó hoạt động
-  ↓
-Thử một chức năng
-  ↓
-Xem chuyện gì xảy ra
-  ↓
-Từ từ lần xuống bên dưới
-```
-
-Ví dụ nếu tôi bấm:
-
-> "Tìm kiếm"
-
-thì tôi muốn biết:
-
-```text
-Nút này
-→ gọi cái gì?
-→ request đi đâu?
-→ server xử lý ở đâu?
-→ dữ liệu lấy từ đâu?
-→ kết quả quay về thế nào?
-```
-
-Rồi nếu trong quá trình đó xuất hiện một thứ tôi không hiểu...
-
-Thì **học đúng thứ đó**.
-
----
-
-## Tôi đang hơi tò mò về một chuyện
-
-README có Docker:
-
-```text
-gabriel-web
-gabriel-server
-```
-
-Tôi muốn xem thử:
-
-> Hai thằng này thực sự nói chuyện với nhau thế nào?
-
-Và vì trước giờ tôi đã nghịch Docker, Linux, network khá nhiều, nên đây có thể là chỗ tôi tận dụng được những thứ mình đã biết.
-
----
-
-## Và chắc chắn sẽ có lúc đụng Security
-
-Ví dụ tôi thấy:
-
-```text
-uploads/
-```
-
-thì chắc chắn tôi sẽ tò mò:
-
-> File được upload lên như thế nào?
-
-Hoặc thấy một API kiểu:
-
-```text
-/student/123
-```
-
-thì có thể sẽ nghĩ:
-
-> Thế nếu đổi `123` thì sao?
-
-Nhưng hiện tại tôi **chưa muốn tự kết luận đây là vấn đề bảo mật**.
-
-Tôi chỉ mới đang đặt câu hỏi.
-
-Có gì hay thì đào tiếp. 😎
-
----
-
-## Kế hoạch lúc này
-
-Việc đầu tiên rất đơn giản:
-
-```text
-Clone Gabriel
-↓
-Chạy Gabriel
-↓
-Mở Gabriel lên
-↓
-Thử dùng nó như một user bình thường
-```
-
-Sau đó tôi sẽ bắt đầu lần ngược lại.
-
----
-
-## Tạm kết
-
-Hiện tại tôi gần như là một người mới bước vào một project Web.
-
-Tôi chưa hiểu frontend.  
-Chưa hiểu backend.  
-Chưa hiểu toàn bộ flow.
-
-Nhưng tôi có một ít nền tảng về:
-
-```text
-C / C++
 OS
 Network
-Linux
-Docker
-Low-level
 Security
+Low-level
 ```
 
-Nên lần này tôi muốn thử một cách khác:
+thành những thứ hoàn toàn riêng biệt.
 
-> **Không học Web trước rồi mới áp dụng vào project. Tôi chui thẳng vào project, gặp gì không biết thì học cái đó.**
-
-Biết đâu sau vài ngày nhìn lại, từ một đứa:
-
-> _"Gabriel là cái gì vậy?"_
-
-lại thành:
-
-> _"À, cái request này đi xuống đây, rồi backend xử lý chỗ này, sau đó database làm việc này..."_
-
-Thế là đủ vui rồi.
+Mà lấy **một flow thực tế** rồi đi xuyên qua từng layer.
 
 ---
 
-**Next:** Clone Gabriel và thử chạy nó lần đầu.
+# 10. Observation / Hypothesis / Unknown
+
+### ✅ Observation
+
+Tôi đã đi từ repository đến một backend có thể chạy locally.
+
+Endpoint health check được README xác định là:
+
+```text
+http://localhost:9001/manage/status
+```
+
+Request có thể gửi trực tiếp bằng:
+
+```bash
+curl http://localhost:9001/manage/status
+```
+
+### 💭 Hypothesis
+
+Một architecture ban đầu tôi có thể hình dung:
+
+```text
+curl / Browser
+       │
+       ▼
+ Gabriel Backend
+       │
+       ├── application logic
+       ├── database
+       └── filesystem / other services
+```
+
+Nhưng tôi vẫn chưa biết chính xác bên trong được tổ chức thế nào.
+
+### ❓ Unknown
+
+Tôi vẫn cần tìm:
+
+```text
+- app.py khởi tạo cái gì?
+- framework backend là gì?
+- route /manage/status nằm ở đâu?
+- request đi qua những layer nào?
+- database connection được tạo ở đâu?
+- authentication nằm ở đâu?
+- authorization nằm ở đâu?
+```
+
+Và đặc biệt:
+
+> **User A có thể truy cập object của User B hay không?**
+
+Câu hỏi security từ note trước vẫn còn nguyên.
+
+---
+
+# 11. Mốc hiện tại
+
+Tôi có thể đánh dấu quá trình hiện tại như sau:
+
+```text
+[✓] Clone repository
+[✓] Mirror sang GitHub cá nhân
+[✓] Tạo Python environment
+[✓] Cài dependencies
+[✓] Chuẩn bị .env
+[✓] Start backend
+[✓] Gửi request bằng curl
+[?] Trace request bên trong Gabriel
+[?] Tìm database
+[?] Tìm authentication / authorization
+[?] Kiểm tra object-level access control
+```
+
+Điều quan trọng nhất:
+
+> **Tôi đã chuyển từ “đọc một project” sang “đang điều tra một hệ thống đang chạy”.**
+
+Và từ đây, mỗi câu hỏi security sẽ có thể đi theo cùng một flow:
+
+```text
+Question
+   ↓
+Hypothesis
+   ↓
+Source
+   ↓
+Running system
+   ↓
+Experiment
+   ↓
+Evidence
+   ↓
+Conclusion
+```
+
+Đây cũng chính là cách tôi muốn bắt đầu hình thành tư duy research.

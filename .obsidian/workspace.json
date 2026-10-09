@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GABRIEL/*Cheat_Sheet.md",
+                "file": "GABRIEL/00_Attempt.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "*Cheat_Sheet"
+              "title": "00_Attempt"
             }
           }
         ],
@@ -211,9 +211,9 @@
   },
   "active": "a85c2addd9f59d72",
   "lastOpenFiles": [
+    "GABRIEL/*Cheat_Sheet.md",
     "Project_G4br13l.md",
     "Chưa đặt tên.md",
-    "GABRIEL/*Cheat_Sheet.md",
     "GABRIEL/00_Attempt.md",
     "02_SECURITY/2.8 DYNAMIC ANALYSIS.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/03. CPU Execution Model.md",
