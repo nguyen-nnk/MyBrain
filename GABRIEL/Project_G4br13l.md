@@ -64,7 +64,7 @@ Giả thuyết H2: Một tài khoản Huynh trưởng có thể đọc dữ li�
 
 Tôi đã tìm thấy route lấy điểm danh theo mã lớp trong mã nguồn. Route này sử dụng @authn mà không hề đụng đến decorator @permission, cũng có thể route để kiểm tra AuthZ nằm ở 1 nơi nào khác. Nên chúng ta cần kiểm tra thực tế.
 
-## 4. Thử nghiệm trên hệ thống đang chạy
+## 4. Thử nghiệm tái hiện trên Localhost
 
 Tôi tạo một tình huống gồm hai Teacher, hai Thiếu nhi và hai lớp:
 

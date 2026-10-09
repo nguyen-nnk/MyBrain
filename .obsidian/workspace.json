@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GABRIEL/*Cheat_Sheet.md",
+                "file": "GABRIEL/G4br13l_Investigation.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "*Cheat_Sheet"
+              "title": "G4br13l_Investigation"
             }
           }
         ],
@@ -97,7 +97,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "GABRIEL/*Cheat_Sheet.md",
+                "file": "GABRIEL/G4br13l_Investigation.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -116,7 +116,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "GABRIEL/*Cheat_Sheet.md",
+                "file": "GABRIEL/G4br13l_Investigation.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -210,13 +210,13 @@
   },
   "active": "8b24720d3bec7cda",
   "lastOpenFiles": [
-    "GABRIEL/00_Attempt.md",
-    "GABRIEL/*Cheat_Sheet.md",
-    "Makedown_Sample.md",
-    "Creepie.md",
-    "CV_ROAD.md",
-    "GABRIEL/G4br13l_Investigation.md",
     "GABRIEL/Project_G4br13l.md",
+    "Creepie.md",
+    "GABRIEL/G4br13l_Investigation.md",
+    "GABRIEL/*Cheat_Sheet.md",
+    "GABRIEL/00_Attempt.md",
+    "Makedown_Sample.md",
+    "CV_ROAD.md",
     "02_SECURITY/2.8 DYNAMIC ANALYSIS.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/03. CPU Execution Model.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/01. C Runtime_Execution Model.md",
