@@ -52,12 +52,12 @@ Những thay đổi schema này chỉ phục vụ môi trường local để cod
 
 Tôi tạo một tình huống gồm hai Teacher, hai Thiếu nhi và hai lớp:
 
-|Đối tượng|Mã giả|Phân công|
-|---|---|---|
-|Teacher A|`HQ261009T1`|Lớp A|
-|Teacher B|`HQ261009T2`|Lớp B|
-|Thiếu nhi A|`HQ261009S1`|Lớp A|
-|Thiếu nhi B|`HQ261009S2`|Lớp B|
+| Đối tượng   | Mã giả       | Phân công |
+| ----------- | ------------ | --------- |
+| Teacher A   | `HQ261009T1` | Lớp A     |
+| Teacher B   | `HQ261009T2` | Lớp B     |
+| Thiếu nhi A | `HQ261009S1` | Lớp A     |
+| Thiếu nhi B | `HQ261009S2` | Lớp B     |
 
 Hai lớp sử dụng mã `HQ261009A` và `HQ261009B`; cả hai thuộc grade thử nghiệm `HQ261009G`.
 
@@ -235,11 +235,11 @@ PY
 
 Kết quả trước khi sửa:
 
-|Trường hợp|HTTP|Dữ liệu trả về|
-|---|--:|---|
-|A xem lớp A|200|`HQ261009S1`|
-|A xem lớp B|200|`HQ261009S2`|
-|B xem lớp B|200|`HQ261009S2`|
+| Trường hợp  | HTTP | Dữ liệu trả về |
+| ----------- | ---: | -------------- |
+| A xem lớp A |  200 | `HQ261009S1`   |
+| A xem lớp B |  200 | `HQ261009S2`   |
+| B xem lớp B |  200 | `HQ261009S2`   |
 
 Kết quả đáng chú ý nhất là Teacher A nhận được dữ liệu của `HQ261009S2`, dù trong dữ liệu thử nghiệm, A chỉ được phân công vào lớp A.
 
