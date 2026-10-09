@@ -1,64 +1,60 @@
--- Fake data for the G4br13l attendance authorization lab.
--- Intended ONLY for the local gabriel_dev database.
--- Re-running this file replaces records carrying the HQ261009 test prefix.
+-- Standalone SQLite demo data for G4br13l attendance authorization.
+-- All identifiers and attendance records are fake. No Gabriel schema is used.
+PRAGMA foreign_keys = ON;
 
-START TRANSACTION;
+CREATE TABLE IF NOT EXISTS courses (
+    code TEXT PRIMARY KEY,
+    name TEXT NOT NULL
+);
 
-DELETE FROM attendance
-WHERE code LIKE 'HQ261009%'
-   OR course_code LIKE 'HQ261009%';
+CREATE TABLE IF NOT EXISTS users (
+    code TEXT PRIMARY KEY,
+    role TEXT NOT NULL
+);
 
-DELETE FROM timetable
-WHERE course_code LIKE 'HQ261009%';
+CREATE TABLE IF NOT EXISTS users_courses (
+    user_code TEXT NOT NULL,
+    course_code TEXT NOT NULL,
+    level TEXT NOT NULL,
+    is_abandoned INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (user_code, course_code, level),
+    FOREIGN KEY (user_code) REFERENCES users(code),
+    FOREIGN KEY (course_code) REFERENCES courses(code)
+);
 
-DELETE FROM users_courses
-WHERE user_code LIKE 'HQ261009%'
-   OR course_code LIKE 'HQ261009%';
+CREATE TABLE IF NOT EXISTS attendance (
+    student_code TEXT NOT NULL,
+    course_code TEXT NOT NULL,
+    attendance_date TEXT NOT NULL,
+    status TEXT NOT NULL,
+    reason TEXT,
+    PRIMARY KEY (student_code, course_code, attendance_date),
+    FOREIGN KEY (student_code) REFERENCES users(code),
+    FOREIGN KEY (course_code) REFERENCES courses(code)
+);
 
-DELETE FROM user
-WHERE code LIKE 'HQ261009%';
+INSERT INTO courses (code, name) VALUES
+    ('HQ261009A', 'LAB Test Class A'),
+    ('HQ261009B', 'LAB Test Class B')
+ON CONFLICT(code) DO UPDATE SET name = excluded.name;
 
-DELETE FROM course
-WHERE code LIKE 'HQ261009%';
+INSERT INTO users (code, role) VALUES
+    ('HQ261009T1', 'teacher'),
+    ('HQ261009T2', 'teacher'),
+    ('HQ261009S1', 'student'),
+    ('HQ261009S2', 'student')
+ON CONFLICT(code) DO UPDATE SET role = excluded.role;
 
-DELETE FROM grade
-WHERE code = 'HQ261009G';
+INSERT INTO users_courses (user_code, course_code, level, is_abandoned) VALUES
+    ('HQ261009T1', 'HQ261009A', 'teacher', 0),
+    ('HQ261009S1', 'HQ261009A', 'student', 0),
+    ('HQ261009T2', 'HQ261009B', 'teacher', 0),
+    ('HQ261009S2', 'HQ261009B', 'student', 0)
+ON CONFLICT(user_code, course_code, level)
+DO UPDATE SET is_abandoned = excluded.is_abandoned;
 
-INSERT INTO grade (code, name, year_code, created_by)
-VALUES ('HQ261009G', 'LAB Test Grade', '2023-2024', 'HQ-LAB');
-
-INSERT INTO course (code, name, grade_code, shift_id, created_by)
-VALUES
-    ('HQ261009A', 'LAB Test Class A', 'HQ261009G', NULL, 'HQ-LAB'),
-    ('HQ261009B', 'LAB Test Class B', 'HQ261009G', NULL, 'HQ-LAB');
-
-INSERT INTO user
-    (code, level, baptism_name, last_name, first_name, gender,
-     is_active, is_verified, created_by)
-VALUES
-    ('HQ261009T1', 'teacher', 'Test', 'Teacher', 'A', 'male',   1, 1, 'HQ-LAB'),
-    ('HQ261009T2', 'teacher', 'Test', 'Teacher', 'B', 'female', 1, 1, 'HQ-LAB'),
-    ('HQ261009S1', 'student', 'Test', 'Student', 'A', 'male',   1, 1, 'HQ-LAB'),
-    ('HQ261009S2', 'student', 'Test', 'Student', 'B', 'female', 1, 1, 'HQ-LAB');
-
-INSERT INTO users_courses
-    (user_code, course_code, level, is_abandoned, created_by)
-VALUES
-    ('HQ261009T1', 'HQ261009A', 'teacher', 0, 'HQ-LAB'),
-    ('HQ261009S1', 'HQ261009A', 'student', 0, 'HQ-LAB'),
-    ('HQ261009T2', 'HQ261009B', 'teacher', 0, 'HQ-LAB'),
-    ('HQ261009S2', 'HQ261009B', 'student', 0, 'HQ-LAB');
-
-INSERT INTO timetable
-    (course_code, date, title, is_required, is_day_off, created_by)
-VALUES
-    ('HQ261009A', '2024-01-07', 'LAB Attendance A', 1, 0, 'HQ-LAB'),
-    ('HQ261009B', '2024-01-07', 'LAB Attendance B', 1, 0, 'HQ-LAB');
-
-INSERT INTO attendance
-    (code, course_code, date, status, reason, created_by)
-VALUES
-    ('HQ261009S1', 'HQ261009A', '2024-01-07', 'attendant', NULL, 'HQ-LAB'),
-    ('HQ261009S2', 'HQ261009B', '2024-01-07', 'absence_no_reason', NULL, 'HQ-LAB');
-
-COMMIT;
+INSERT INTO attendance (student_code, course_code, attendance_date, status, reason) VALUES
+    ('HQ261009S1', 'HQ261009A', '2024-01-07', 'attendant', NULL),
+    ('HQ261009S2', 'HQ261009B', '2024-01-07', 'absence_no_reason', NULL)
+ON CONFLICT(student_code, course_code, attendance_date)
+DO UPDATE SET status = excluded.status, reason = excluded.reason;
