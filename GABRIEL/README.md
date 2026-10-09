@@ -90,7 +90,7 @@ Bản sửa thử nghiệm dùng `getUserCourses()` để kiểm tra người d�
 
 1. Xin Team Dev xác nhận chính sách quyền xem điểm danh giữa các lớp.
 2. Kiểm tra hành vi cache khi phân công lớp thay đổi hoặc bị thu hồi.
-3. Nhờ người khác review lab mô phỏng; xác nhận chính sách nghiệp vụ và rà soát cache.
+3. Chạy lab độc lập từ một môi trường Python sạch, rồi xác nhận chính sách nghiệp vụ và rà soát cache.
 4. Chỉ cân nhắc PR sau khi các điểm trên được xác nhận.
 
 ## Scope and safety
