@@ -71,7 +71,3 @@ def create_app(enforce_assignment: bool = True, database_path: str | None = None
 
     return app
 
-
-if __name__ == "__main__":
-    # Optional local demo. Do not use this demo secret or data in production.
-    create_app().run(host="127.0.0.1", port=5055, debug=False)
