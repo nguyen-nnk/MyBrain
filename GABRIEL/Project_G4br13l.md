@@ -4,7 +4,7 @@ Nhật ký tự học và điều tra bảo mật của một sinh viên năm 02
 
 ## 0. Cơ hội để nghịch code
 
-Làm Huynh trưởng và đã xài cái website quản lý Thiếu nhi này suốt ba năm trời, nay tôi có cơ hội tham gia Team dev website ***doantnttbinhthuan***. Mấy khi được chạm tay vào một hệ thống tầm cỡ, thực tế thế này, nên sau khi được invite collaborator, tôi bắt đầu mổ xẻ đống code để xem bên trong có gì.
+Làm Huynh trưởng và đã xài cái website quản lý Thiếu nhi này suốt ba năm trời, nay tôi có cơ hội tham gia Team Dev website ***doantnttbinhthuan***. Mấy khi được chạm tay vào một hệ thống tầm cỡ, thực tế thế này, nên sau khi được invite collaborator, tôi bắt đầu mổ xẻ đống code để xem bên trong có gì.
 
 P/s: Tôi hoàn toàn - thật sự mù tịt về website development… *Cũng dễ hiểu thôi mà nhỉ... Các học kì trước tôi toàn ngặm ngoạn Computer Architecture, Operating System, Computer Network hay gần đây là môn System Programming, nên nói tới Low Level tôi còn biết chứ Web đồ thì bó tay.
 
@@ -104,8 +104,52 @@ Nhưng mã định danh có thể nhìn thấy không tự nó tạo thành lỗ
 
 Một 'Huynh trưởng mũ đen' (maybe UITer năm 2) có thể tự động hóa bruce force để thu thập dữ liệu hàng loạt.
 
-## 6. Suggest a fix.
+
+## 6. Suggest a fix
+
+Nhưng tìm ra vấn đề mới chỉ là một nửa câu chuyện. Dù gì tôi cũng đã join vào Team Dev rồi, biết đâu đây sẽ là contribution đầu tiên của tôi thì sao ^^. Tôi muốn thử xem liệu mình có thể tự đề xuất một bản sửa, với sự hỗ trợ của AI, thay vì chỉ dừng lại ở việc phát hiện vấn đề.
+
+Thật ra có nhiều hướng xử lý: Nhưng đơn giản là Trước khi truy vấn điểm danh, server phải kiểm tra người đang đăng nhập có được phân công vào lớp đang yêu cầu hay không.
+
+Thế là tôi promt AI viết đoạn code fix bổ sung đoạn kiểm tra vào `getAttendancesByCourse()`:
+
+```python
+user_courses = course_service.getUserCourses(
+    user_code=g.user.code,
+    year_code=course.get('year_code')
+)
+
+has_access = any(
+    c.get('code') == code
+    and c.get('level') in (
+        UserLevel.TEACHER.value,
+        UserLevel.ASSISTANT.value
+    )
+    and not c.get('is_abandoned')
+    for c in user_courses
+)
+
+if not has_access:
+    abort(403, "Bạn không có quyền xem điểm danh chi đoàn này")
+```
 
 
-  
-**
+## 7. Retest — Thử lại sau khi sửa
+
+Nhờ tình yêu với UIT (cụ thể là AI Pro) mạnh mẽ hơn sự newbie của tôi, nên code cuối cùng cũng chạy được. Và đưa ra kết quả đẹp như mơ!
+
+|Trường hợp|Trước sửa|Sau sửa|
+|---|--:|--:|
+|A xem lớp A|`200`|`200`|
+|A xem lớp B|`200`|`403`|
+|B xem lớp B|`200`|`200`|
+
+Đúng với kỳ vọng của quy tắc phân quyền đang thử nghiệm: Teacher A vẫn xem được Lớp A mà mình phụ trách, nhưng bị từ chối khi yêu cầu Lớp B ngoài phạm vi được phân công.
+
+**Vậy là tôi đã có một bản fix hoạt động đúng với ba testcase trên môi trường localhost!** Dĩ nhiên, đây chưa phải bằng chứng rằng production có cùng hành vi, và quy tắc phân quyền vẫn cần được Team Dev xác nhận.
+
+## 9. What I learnt & what I will do next
+
+Điều tôi học được không chỉ là sự khác biệt giữa Authentication và Authorization. Tôi còn hiểu hơn cách biến một nghi vấn thành một thí nghiệm có thể kiểm chứng, và vì sao phải phân biệt kết quả thực tế với điều mình chỉ đang suy đoán.
+
+Tiếp theo thì tôi muốn hoàn thiện bộ bằng chứng để người khác có thể review: lưu script kiểm thử, dữ liệu giả và `git diff`. Đồng thời, tôi sẽ hỏi Team Dev về chính sách phân quyền thực tế trước khi đề xuất đưa bản sửa vào nhánh chính và có contribution đầu tiên ^^

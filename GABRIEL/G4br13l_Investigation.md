@@ -235,11 +235,11 @@ PY
 
 Kết quả trước khi sửa:
 
-| Trường hợp  | HTTP | Dữ liệu trả về |
-| ----------- | ---: | -------------- |
-| A xem lớp A |  200 | `HQ261009S1`   |
-| A xem lớp B |  200 | `HQ261009S2`   |
-| B xem lớp B |  200 | `HQ261009S2`   |
+|Trường hợp|HTTP|Dữ liệu trả về|
+|---|--:|---|
+|A xem lớp A|200|`HQ261009S1`|
+|A xem lớp B|200|`HQ261009S2`|
+|B xem lớp B|200|`HQ261009S2`|
 
 Kết quả đáng chú ý nhất là Teacher A nhận được dữ liệu của `HQ261009S2`, dù trong dữ liệu thử nghiệm, A chỉ được phân công vào lớp A.
 
