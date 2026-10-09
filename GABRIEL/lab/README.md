@@ -42,14 +42,6 @@ Không cần MySQL, không cần backend Gabriel, không cần cấu hình Casdo
 
 Script kiểm tra cả HTTP status và danh sách mã Thiếu nhi trả về; nếu kết quả không khớp kỳ vọng, nó in FAIL và thoát với exit code khác 0.
 
-## Optional: run the demo server
-
-~~~bash
-python demo_app.py
-~~~
-
-Mở http://127.0.0.1:5055. API cần session mô phỏng; để xem các trường hợp một cách tự động, dùng test script ở trên. Demo chỉ bind vào loopback và sử dụng khóa session cố định mang tính minh họa — không được dùng cho production.
-
 ## Scope and limitations
 
 - Tất cả identifiers và dữ liệu điểm danh đều giả.
