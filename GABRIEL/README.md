@@ -45,6 +45,15 @@ Các chi tiết dùng để theo dõi và tái hiện thí nghiệm:
 - Kết quả trước/sau bản sửa.
 - Lệnh kiểm tra thay đổi bằng `git diff`.
 
+### 3. Reproducible local lab
+
+**[Open lab/](./lab/)** — hướng dẫn chạy, schema prerequisite local, SQL dữ liệu giả, regression test và diff bản sửa.
+
+- [Lab instructions](./lab/README.md)
+- [Fake-data seed](./lab/seed.sql)
+- [Attendance authorization test](./lab/test_attendance_access.py)
+- [Proposed patch diff](./lab/attendance-access-control.diff)
+
 ## Finding under investigation
 
 Endpoint được kiểm tra:
@@ -78,7 +87,7 @@ Bản sửa thử nghiệm dùng `getUserCourses()` để kiểm tra người d�
 
 1. Xin Team Dev xác nhận chính sách quyền xem điểm danh giữa các lớp.
 2. Kiểm tra hành vi cache khi phân công lớp thay đổi hoặc bị thu hồi.
-3. Làm sạch và đóng gói script, dữ liệu giả, và patch để người khác dễ review.
+3. Nhờ người khác review script, dữ liệu giả và patch trong thư mục `lab/`.
 4. Chỉ cân nhắc PR sau khi các điểm trên được xác nhận.
 
 ## Scope and safety
