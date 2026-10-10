@@ -59,7 +59,7 @@ Có thể 2 ngày cast (CN 25/10 & CN 1/11) dự kiến tổng cộng 4 buổi/ 
 |---|---|
 | **T7 10/10** | Họp chốt thời gian Casting, trình bày Bề trên để BTT kịp thời làm poster |
 | **CN 11/10** | Thông báo (sơ lược ờ sắp tới sẽ có Casting HCGS vào CN... Các bạn chờ thông báo nhe...) |
-| **Trong tuần từ CN 11/10 → CN 18/10** | thì có poster thông báo chính thức. Anh chị các phân cảnh brainstorm câu chuyện. |
+| **Trong tuần  từ CN 11/10 -> CN 18/10** | thì có poster thông báo chính thức. Anh chị các phân cảnh brainstorm câu chuyện. |
 | **CN 18/10** | Thông báo chính thức, bắt đầu ghi danh Trực tiếp. |
 | **CN 25/10** | CastingCall!! (Buổi sáng + Buổi Tối) |
 | **Trong tuần đến T5** | chốt nhân sự đợt 1, thông báo Casting bổ sung |
@@ -75,12 +75,12 @@ Có thể 2 ngày cast (CN 25/10 & CN 1/11) dự kiến tổng cộng 4 buổi/ 
 - 4 Ghế Nhựa: Trưởng BSK/ Phụ trách PC1/ Phụ trách PC2/ Phụ trách PC3. (Phụ trách PC là các anh chị chăm lo về Nhân sự).
 - Trên đề xuất không có Cha, nhưng lúc trình bày ngỏ ý mà Cha chấp thuận -> Cần bàn bạc lại =)))
 
-### 2. Lúc Cast cần hoàn thành bao nhiêu % kịch bản?
+### 1. Lúc Cast cần hoàn thành bao nhiêu % kịch bản?
 
 **Đề xuất:**
 - Anh chị cần: Chọn được câu chuyện, các nhân vật, hướng kể chuyện, hình thức kể chuyện
 
-### 3. Có nên giao đề tài trước không?
+### 1. Có nên giao đề tài trước không?
 
 **Đề xuất: CÓ!**
 
@@ -102,7 +102,7 @@ Lưu ý nếu chưa chọn được Nhân vật, chưa chuẩn bị kịp thoạ
 
 Số báo danh Casting sẽ được dán trước PMVTN sau khi kết thúc thời gian đăng ký, các bạn sắp xếp đi theo SBD
 
-### 4. Tổ chức Cast như thế nào?
+### 1. Tổ chức Cast như thế nào?
 
 **Đề xuất:**
 - 3 Khu vực: Phòng Casting (Phòng học tầng 1); Hàng lang chờ (tầng 1); Phòng chờ (Hoa viên)
