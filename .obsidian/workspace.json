@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Thư ngỏ giới thiệu bản thân.md",
+                "file": "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase B — Binary → Execution.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Thư ngỏ giới thiệu bản thân"
+              "title": "Phase B — Binary → Execution"
             }
           }
         ],
@@ -225,8 +225,14 @@
   },
   "active": "3ef2ee12fc670f2a",
   "lastOpenFiles": [
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/09. System call.md",
+    "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase A — C → Binary.md",
+    "00_TEAMQ_PRINT/06-Application.md",
+    "00_TEAMQ_PRINT/04-Experiments.md",
+    "00_TEAMQ_PRINT/03-Papers.md",
+    "00_TEAMQ_PRINT/01-Roadmap.md",
+    "00_TEAMQ_PRINT/02-Research-Notes.md",
     "Thư ngỏ giới thiệu bản thân.md",
+    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/09. System call.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/X.2 EXECUTABLE FORMATS.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/X.1 OS INTERNALS.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/11. Calling Convention & ABI.md",
@@ -253,12 +259,6 @@
     "GABRIEL/internal/README.md",
     "GABRIEL/internal",
     "GABRIEL/README.md",
-    "GABRIEL/*Cheat_Sheet.md",
-    "GABRIEL/G4br13l_Investigation.md",
-    "Creepie.md",
-    "GABRIEL/00_Attempt.md",
-    "Makedown_Sample.md",
-    "CV_ROAD.md",
     "GABRIEL",
     "02_SECURITY/2.2 MEMORY CORRUPTION",
     "Ảnh màn hình 2026-08-11 lúc 14.40.18.png",
