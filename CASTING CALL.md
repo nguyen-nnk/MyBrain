@@ -15,6 +15,11 @@
 - Đối với các em ngành nhỏ, cần sát sao cam kết với Phụ huynh, tránh trường hợp rút giữa chừng hoặc 1 số trường hợp không đảm bảo tiến độ.
 - Đối với các em ngành lớn, cần xem xét các góc nhìn từ Ban và các em, tránh tình trạng "ép" các em không có thời gian dẫn đến chễnh mãng, gia đình.
 
+Với đối tượng trên, đề xuất thời gian casting: 
+- SÁNG CN: 10h00 - 12h00 (nhắm vào các em nhỏ, song các em Nghĩa vẫn có thể tham gia được sau giờ học)
+- TỐI CN: 20h00 - 21h30 (nhắm vào các em Nghĩa)
+- TỐI T7: 19h30 - 21h30 (ko khuyến khích do Giờ chung Giáo Xứ Cung nghinh Đức Mẹ)
+
 *Tiêu chí Đánh giá: cần bàn bạc lại
 - Đề xuất Đánh giá dựa trên 3 tiêu chí sau:
  (1) Các em có lòng yêu mến, có ước muốn tham gia.
@@ -30,6 +35,24 @@
  - Đề xuất: xin Chúa Thánh Thần soi sáng.
  
 3. Casting On-air
+
+TIMELINE đề xuất 
+Có thể 2 ngày cast (CN 25/10 & CN 1/11) dự kiến tổng cộng 4 buổi/ 1 buổi 20-25 em. Tuy nhiên chỉ thông báo Ngày CN 25/10 để các bạn chú trọng! CN 1/11 sẽ mở nếu: Đăng ký quá đông, Đăng ký quá flop (sẽ có SBD để các bạn biết tham gia buổi nào)
+T10
+
+T7 10/10 - Họp chốt thời gian Casting, trình bày Bề trên để BTT kịp thời làm poster
+CN 11/10 - Thông báo (sơ lược ờ sắp tới sẽ có Casting HCGS vào CN... Các bạn chờ thông báo nhe...)
+Trong tuần  từ CN 11/10 -> CN 18/10 thì có poster thông báo chính thức. Anh chị các phân cảnh brainstorm câu chuyện.
+CN 18/10 - Thông báo chính thức, bắt đầu ghi danh Trực tiếp.
+
+CN 25/10 - CastingCall!! (Buổi sáng + Buổi Tối) 
+Trong tuần đến T5 chốt nhân sự đợt 1, thông báo Casting bổ sung
+
+CN 1/11 - Casting bổ sung
+Trong tuần đến T5, chốt nhân sự đợt 2, Đăng & dán thông báo
+
+tuần từ CN 07/11- bắt đầu tập!
+
 *Một số suy tư:
     1. Giám khảo là ai? Có các Cha không?
     Đề xuất:
@@ -39,22 +62,27 @@
     1. Lúc Cast cần hoàn thành bao nhiêu % kịch bản?
     Đề xuất:
     - Anh chị cần: Chọn được câu chuyện, các nhân vật, hướng kể chuyện, hình thức kể chuyện
-    
-	1. Có nên giao đề tài trước không?
+
+1. Có nên giao đề tài trước không?
     Đề xuất: CÓ!
 	- Nhằm giúp Ban tối ưu thời gian và thấy rõ được thế mạnh khi các em có sự chuẩn bị trau chuốt từ trước. Tránh việc ập ờ chờ nhảy số.
 - Đề xuất đề taì cụ thể:
 	Thể hiện 1 nhân vật Kinh Thánh mà em có lòng yêu mến/ Thể hiện một tiết mục văn nghệ ngắn: Hát, Múa, Nhảy, Đàn,... 
-	Thời gian trình bày: 2p. (2p trình bày + 3p hỏi thăm ~ 5p/ 1em, Nếu flop quá thì giãn giãn thoải méi thoải méi)
+	Thời gian trình bày: 2p. (2p trình bày + 3p hỏi thăm ~ 5p/ 1em, Nếu flop quá thì giãn giãn thoải méi thoải méi) --> Một buổi có thể cast 20 - 25 em.
 	Hình thức: Cá nhân.
 	(*Nếu cần hỗ trợ bạn diễn phụ trong tiết mục thì tự chuẩn bị, tối đa 2 bạn diễn/ Hoặc không khuyến khích bạn diễn -> Cần bàn bạc lại.*)
 	Tự chuẩn bị thoại, trang phục, đạo cụ (nếu có)
 Lưu ý nếu chưa chọn được Nhân vật, chưa chuẩn bị kịp thoại thì BTC có sẵn mẫu sẽ cho các em trong lúc chờ đợi.
 
-Hình thức đăng ký: Điền Form, Trực tiếp. 
+Hình thức đăng ký: Điền Form, Trực tiếp (các ngày học GL trong tuần). 
 - Nội dung đăng ký: Thông tin cá nhân, Đề tài đăng ký ()
-Số báo danh Casting sẽ được dán trước PMVTN sau khi kết thúc thời gian đăng ký
+Số báo danh Casting sẽ được dán trước PMVTN sau khi kết thúc thời gian đăng ký, các bạn sắp xếp đi theo SBD
 
 		1. Tổ chức Cast như thế nào?
 	Đề xuất:
-- 3 Khu vực: Phòng Casting (Phòng học tầng 1); Hàng lang
+- 3 Khu vực: Phòng Casting (Phòng học tầng 1); Hàng lang chờ (tầng 1); Phòng chờ (Hoa viên)
+  - Phòng Casting: A/c cần dọn bàn ghế ra ngoài,...
+  - Hàng lang chờ: tối đa 2-3 em. Bàn ghế bị đẩy ra thì để đây các em ngồi, Nơi giao đề tài cho các bạn chưa có Đề tài.
+  - Phòng chờ: Đề xuất ngỏ lời với TrBSH tổ chức các hoạt động sinh hoạt vui vừa sức. Mục đích để tránh "không khí băng" căng thẳng, khởi động nhẹ hàng Xương khớp, Mảng miếng tinh thần -> Lát các em sợ cũng không trình bày tốt được, hoặc mất thời gian "làm nóng"
+
+
