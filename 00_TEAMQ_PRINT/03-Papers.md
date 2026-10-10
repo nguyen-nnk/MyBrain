@@ -1,20 +1,9 @@
-# Papers — InSecLab Atlas
+# Paper Reading — Private Shortcut
 
-> Danh mục paper sẽ được mở rộng dần. Trạng thái phản ánh mức độ mình đã đọc, không phải mức độ nổi tiếng hay chất lượng của paper.
+Danh mục và các ghi chú được publish của InSecLab Atlas đã chuyển sang repository độc lập:
 
-## Current collection
+**[Open 1nS3cL4b_Atlas](https://github.com/nguyen-nnk/1nS3cL4b_Atlas)**
 
-| ID | Paper | Chủ đề chính | Trạng thái |
-|---|---|---|---|
-| 01 | [Leveraging LLMs to Support Malware Analysis from Structured and Semantic Binary Data](../04_RESEARCH/INSECLAB_ATLAS/Paper-01_LLM-Malware-Analysis.md) | Malware analysis · LLM/RAG · Threat Intelligence · MITRE ATT&CK | Đã khởi động; tiếp tục kiểm tra theo từng phần của paper |
+File này chỉ giữ vai trò shortcut trong MyBrain. Không duy trì bản sao Paper Notes hoặc cấu trúc project Atlas tại đây.
 
-## Chưa cần làm ngay
-
-Chưa cần gom thật nhiều paper hoặc tuyên bố Atlas đã bao phủ một lĩnh vực. Paper tiếp theo nên được chọn từ một kết nối xuất hiện tự nhiên trong Paper 01 — ví dụ một phương pháp nền, một baseline, một limitation hoặc một câu hỏi còn bỏ ngỏ.
-
-## Quy ước trạng thái
-
-- **Đã chọn:** xác định được paper và nguồn đáng tin cậy.
-- **Đang đọc:** đang làm rõ nội dung paper, có thể mới ở abstract/overview.
-- **Đã đọc có ghi chú:** đã ghi problem, method, evidence, limitations và các câu hỏi của mình.
-- **Đã kết nối:** đã xác định được liên hệ cụ thể với paper/chủ đề khác.
+Ghi chú học tập cá nhân, câu hỏi nháp và phần chưa muốn public vẫn có thể tiếp tục nằm trong MyBrain.
