@@ -9,6 +9,7 @@
 2. Đối tượng tham gia & Tiêu chí đanh giá
  *Đối tượng tham gia: cần bàn bạc lại
 - Đề xuất: Các em Thiếu Nhi các ngành từ Chiên Con đến Dự Trưởng 1.
+Về việc "Cast vai phụ/ Mời vai chính": Đối với các em mà anh chị nhắm đến, chỉ được mời các em đó tham gia buổi Casting, không mời trực tiếp tham gia vào vai diễn. Tránh 1 số trường hợp "tao được ưu tiên mấy ac phải mời nè có cần casting gì đâu"
 
 *Một số lưu ý về Đối tượng tham gia: 
 - Anh chị lưu tâm, suy tư về việc hạn chế các em đang học cuối các cấp I, II, III.
