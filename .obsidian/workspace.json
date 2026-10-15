@@ -8,17 +8,13 @@
         "type": "tabs",
         "children": [
           {
-            "id": "a5a1236413f96276",
+            "id": "093da829d1443f4c",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "SS004_JD.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "SS004_JD"
+              "title": "Tab mới"
             }
           }
         ],
@@ -208,8 +204,12 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "a5a1236413f96276",
+  "active": "626041e1bfe7d81c",
   "lastOpenFiles": [
+    "Ảnh màn hình 2026-10-11 lúc 20.16.51.png",
+    "Ảnh màn hình 2026-10-11 lúc 20.16.01.png",
+    "Ảnh màn hình 2026-10-11 lúc 20.14.17.png",
+    "SS004_JD.md",
     "Creepie.md",
     "Mong muốn.md",
     "Thư ngỏ.md",
@@ -223,14 +223,10 @@
     "Ảnh màn hình 2026-10-11 lúc 20.28.32.png",
     "Ảnh màn hình 2026-10-11 lúc 20.28.06.png",
     "Ảnh màn hình 2026-10-11 lúc 20.17.21.png",
-    "Ảnh màn hình 2026-10-11 lúc 20.16.51.png",
-    "Ảnh màn hình 2026-10-11 lúc 20.16.01.png",
-    "Ảnh màn hình 2026-10-11 lúc 20.14.17.png",
     "SecurityEngineer_JD/Chưa đặt tên 4.md",
     "SecurityEngineer_JD/Chưa đặt tên 3.md",
     "SecurityEngineer_JD/Chưa đặt tên 2.md",
     "SecurityEngineer_JD",
-    "SS004_JD.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/09. System call.md",
     "00_TEAMQ_PRINT/Daily_Check/Day 1/Phase B — Binary → Execution.md",
     "04_RESEARCH/INSECLAB_ATLAS/README.md",
@@ -249,7 +245,6 @@
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/10. Kernel.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/08. Privilege_Protection.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/07. Memory Mangement Model.md",
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/06.1. Virtual Memory — TLB, Page Fault & Protection.md",
     "GABRIEL/lab/test_attendance_access.py",
     "GABRIEL/lab/seed.sql",
     "GABRIEL/lab/requirements.txt",
