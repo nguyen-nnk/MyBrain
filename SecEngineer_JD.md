@@ -4,7 +4,7 @@ Read this first!!
 - Tổng hợp theo flow: Job category, Core responsibilities, Technical profile, Seniority signal, Preferred capabilitie (nếu có) và Remote arrangement.
 Chúc cho chúng ta sớm nhận được các job remote sau =)))) *Làm remote ngon lắm ~(chắc thế)*
 
-### ***#1 Headway - Security Engineer (Product)
+### #1 Headway - Security Engineer (Product)
 Link: https://www.linkedin.com/jobs/view/senior-security-engineer-product-at-headway-4448846435/ 
 Job category:*** Product Security / Application Security Engineering.
 ***Core responsibilities:*** Secure product design and development, security reviews, vulnerability discovery, developer guardrails, AI-powered security tooling, incident response and vulnerability management.
@@ -31,7 +31,7 @@ Job category:*** Product Security / Application Security Engineering.
 ***Remote arrangement:*** Remote USA, restricted to approved states listed in the posting.
 
 
-### ***#4 Ninh Thành - Kỹ sư An toàn Thông tin
+### #4 Ninh Thành - Kỹ sư An toàn Thông tin
 ***Link: https://www.topcv.vn/viec-lam/ky-su-an-toan-thong-tin/2267611.html?ta_source=JobSearchList_LinkDetail&u_sr_id=mqzIWTxsKMXdrQBagoAUImQbuyAYnyD6PIx4Ht48_1791728140***
 Nhóm chuyên môn:*** Enterprise Security Engineering / Security Controls / Security Risk Management.
 ***Trách nhiệm chính:*** Xây dựng yêu cầu và thiết kế an toàn thông tin, mô hình hóa rủi ro, triển khai các biện pháp kiểm soát bảo mật; cập nhật và đánh giá lỗ hổng; phối hợp ứng phó sự cố; xây dựng, vận hành và tối ưu chính sách bảo mật cho hệ thống mạng, định danh và truy cập, dữ liệu và thiết bị đầu cuối.
@@ -40,7 +40,7 @@ Nhóm chuyên môn:*** Enterprise Security Engineering / Security Controls / Sec
 ***Đãi ngộ:*** Lương 30–70 triệu VNĐ/tháng; thử việc hưởng 100% lương; bảo hiểm xã hội, thưởng tháng 13, thưởng hiệu quả công việc, được cấp máy tính và du lịch công ty hai lần mỗi năm.
 
 
-### ***#5 Viettel high-tech industry - Kỹ Sư An Toàn Thông Tin
+### #5 Viettel high-tech industry - Kỹ Sư An Toàn Thông Tin
 Link: https://www.topcv.vn/viec-lam/ky-su-an-toan-thong-tin/2217432.html?ta_source=JobSearchList_LinkDetail&u_sr_id=mqzIWTxsKMXdrQBagoAUImQbuyAYnyD6PIx4Ht48_1791728294
 Nhóm chuyên môn:*** Network Operations & Security Engineering / Infrastructure Security.
 ***Trách nhiệm chính:*** Vận hành và đảm bảo hệ thống mạng tại trụ sở, chi nhánh hoạt động ổn định; thiết lập kết nối và môi trường làm việc an toàn cho người dùng; tham gia rà soát, đánh giá an toàn thông tin cho các đề tài và dự án.
@@ -49,7 +49,7 @@ Nhóm chuyên môn:*** Network Operations & Security Engineering / Infrastructur
 ***Đãi ngộ:*** 15–50 triệu VNĐ/tháng; có bảo hiểm, hỗ trợ ăn trưa và điện thoại, thưởng theo dự án, cùng cơ hội đào tạo và tham gia nghiên cứu, thiết kế sản phẩm công nghệ cao.
 
 
-### ***#6 Bảo Việt — Kỹ sư An ninh Bảo mật Công nghệ Thông tin
+### #6 Bảo Việt — Kỹ sư An ninh Bảo mật Công nghệ Thông tin
 Link: https://www.vietnamworks.com/chuyen-vien-an-ninh-bao-mat-security-engineer-ma-so-anbm-03-1791368473391844517-2116963-jv?source=searchResults&searchType=2&placement=2116964&sortBy=date&qs=0
 Nhóm chuyên môn:*** Security Engineering / DevSecOps / Security Architecture / Security Operations.
 ***Trách nhiệm chính:*** Nghiên cứu, thử nghiệm và triển khai các giải pháp an ninh bảo mật CNTT; giám sát, phân tích và xử lý sự cố an toàn thông tin; tham gia phân tích, thiết kế và triển khai giải pháp bảo mật cho ứng dụng phần mềm và hệ thống thiết bị CNTT, đảm bảo tuân thủ kiến trúc bảo mật.
@@ -57,7 +57,7 @@ Nhóm chuyên môn:*** Security Engineering / DevSecOps / Security Architecture 
 ***Kinh nghiệm:*** Tối thiểu 1 năm kinh nghiệm liên quan đến triển khai DevSecOps, security testing pipeline hoặc security architecture trong các tổ chức thuộc lĩnh vực an toàn thông tin, tài chính, dịch vụ hoặc viễn thông. Yêu cầu tốt nghiệp đại học chuyên ngành CNTT, An toàn thông tin, Toán tin hoặc Tin học; có khả năng đọc hiểu tài liệu kỹ thuật tiếng Anh, phân tích rủi ro, điều tra và ứng phó sự cố tấn công mạng, mã độc. Các chứng chỉ CEH, CHFI, OSCP và CISSP là lợi thế.
 ***Đãi ngộ:*** Thu nhập năm cạnh tranh gồm lương, thưởng và phúc lợi; xét tăng lương 1–2 lần/năm; bảo hiểm xã hội, y tế, thất nghiệp, bảo hiểm sức khỏe cho nhân viên và người thân, bảo hiểm hưu trí và nhân thọ; thưởng hiệu quả công việc, lợi nhuận và sáng kiến; đào tạo nội bộ và quốc tế, cơ hội lấy chứng chỉ chuyên ngành và du lịch nước ngoài 1–2 lần/năm.
 
-### ***#7 VTC Mobile — Kỹ sư An toàn Bảo mật Thông tin
+### #7 VTC Mobile — Kỹ sư An toàn Bảo mật Thông tin
 Link: https://www.topcv.vn/viec-lam/ky-su-an-toan-bao-mat-thong-tin/2305377.html?ta_source=JobSearchList_LinkDetail&u_sr_id=mqzIWTxsKMXdrQBagoAUImQbuyAYnyD6PIx4Ht48_1791728294
 Nhóm chuyên môn:*** Cybersecurity Engineering / Security Operations / Application Security.
 ***Trách nhiệm chính:*** Giám sát, phát hiện và xử lý sự cố an toàn thông tin trên hệ thống server, network, web/API, cloud và ứng dụng; phân tích log, điều tra hành vi tấn công, rà quét lỗ hổng và pentest Web/API; phối hợp triển khai Secure SDLC, DevSecOps và hardening hệ thống. Đặc biệt, vị trí còn yêu cầu phân tích các nguy cơ hack/cheat, bypass authentication và giả mạo request trong hệ thống game.
@@ -73,7 +73,7 @@ Nhóm chuyên môn:*** Cybersecurity Engineering / Security Operations / Applica
 ***Kinh nghiệm:*** Tối thiểu 3 năm làm việc trong lĩnh vực IT tại doanh nghiệp sản xuất FDI; tốt nghiệp đại học chuyên ngành liên quan đến IT. Yêu cầu khả năng xử lý sự cố, quản lý các bên liên quan, làm việc độc lập và theo nhóm; tiếng Anh ở trình độ trung cấp.
 ***Đãi ngộ:*** Thử việc hưởng 100% lương; thưởng tháng 13, thưởng KPI, xét tăng lương hằng năm, bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp, bảo hiểm tai nạn 24/24 và xe đưa đón nhân viên. Có cơ hội được đào tạo ở nước ngoài.
 
-### *#9 Cloudteam — Infrastructure & Security Engineer
+### #9 Cloudteam — Infrastructure & Security Engineer
 **Link: https://itviec.com/viec-lam-it/security-engineer?job_selected=infrastructure-cyber-security-engineer-devsecops-cloudteam-3810&page=2** 
 ***Nhóm chuyên môn:*** Infrastructure Security Engineering / IT Operations / Security Operations.
 ***Trách nhiệm chính:*** Triển khai, vận hành, giám sát và bảo trì hạ tầng Linux/Windows; cấu hình firewall, VPN và chính sách bảo mật mạng; xử lý sự cố hệ thống, phân tích nguyên nhân gốc rễ, hardening và khắc phục lỗ hổng. Vị trí còn hỗ trợ Active Directory, DNS, DHCP, quản lý truy cập, ứng phó sự cố bảo mật, rà soát tuân thủ và tự động hóa các tác vụ vận hành bằng scripting hoặc công cụ AI hỗ trợ.
@@ -81,7 +81,7 @@ Nhóm chuyên môn:*** Cybersecurity Engineering / Security Operations / Applica
 ***Kinh nghiệm:*** Tin đăng nhấn mạnh kinh nghiệm thực hành với quản trị Linux, Windows Server, thiết bị firewall và xử lý sự cố mạng. Không nêu rõ số năm kinh nghiệm tối thiểu trong nội dung được cung cấp; bằng đại học chuyên ngành IT, Khoa học máy tính, An ninh mạng hoặc lĩnh vực liên quan là yêu cầu. Nhà tuyển dụng ưu tiên nền tảng vững, kinh nghiệm thực tế và tinh thần học hỏi hơn là đáp ứng toàn bộ danh sách kỹ năng bổ sung.
 ***Đãi ngộ:*** Mức lương không hiển thị trong nội dung được cung cấp; có lương tháng 13 đảm bảo, chuyến du lịch công ty hằng năm, đào tạo và hỗ trợ chứng chỉ chuyên môn, môi trường làm việc hiện đại cùng các tiện ích tại văn phòng.
 
-### *#10 VNPT — Kỹ sư An ninh Thông tin
+### #10 VNPT — Kỹ sư An ninh Thông tin
 **Link: https://www.vietnamworks.com/ky-su-an-ninh-thong-tin-1791528541517633190-2117703-jv?source=searchResults&searchType=2&placement=2117704&sortBy=date&qs=0** 
 ***Nhóm chuyên môn:*** Security Operations / SOC Engineering / Security Incident Response.
 ***Trách nhiệm chính:*** Kiểm tra định kỳ tình trạng hoạt động của các thiết bị bảo mật; tiếp nhận yêu cầu từ DevOps và các đơn vị vận hành, phát triển dịch vụ; giám sát, phân loại và phân tích sự cố an toàn thông tin qua SIEM, antivirus và cảnh báo email; điều tra nguyên nhân sự cố liên quan đến lỗ hổng, hệ thống hoặc mã độc; đề xuất biện pháp khắc phục, cập nhật phần mềm và playbook; tham gia các dự án triển khai hệ thống bảo mật.
