@@ -11,10 +11,14 @@
             "id": "093da829d1443f4c",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "GABRIEL/internal/README.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Tab mới"
+              "title": "README"
             }
           }
         ],
@@ -204,11 +208,15 @@
       "chatting-with-ai:Open Chatting with AI": false
     }
   },
-  "active": "626041e1bfe7d81c",
+  "active": "093da829d1443f4c",
   "lastOpenFiles": [
+    "GABRIEL/*Cheat_Sheet.md",
+    "GABRIEL/G4br13l_Investigation.md",
+    "GABRIEL/Project_G4br13l.md",
+    "GABRIEL/README.md",
+    "Ảnh màn hình 2026-10-11 lúc 20.14.17.png",
     "Ảnh màn hình 2026-10-11 lúc 20.16.51.png",
     "Ảnh màn hình 2026-10-11 lúc 20.16.01.png",
-    "Ảnh màn hình 2026-10-11 lúc 20.14.17.png",
     "SS004_JD.md",
     "Creepie.md",
     "Mong muốn.md",
@@ -242,9 +250,6 @@
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/X.2 EXECUTABLE FORMATS.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/X.1 OS INTERNALS.md",
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/11. Calling Convention & ABI.md",
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/10. Kernel.md",
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/08. Privilege_Protection.md",
-    "01_LOW_LEVEL/KNOWLEGDE BASEMENT/07. Memory Mangement Model.md",
     "GABRIEL/lab/test_attendance_access.py",
     "GABRIEL/lab/seed.sql",
     "GABRIEL/lab/requirements.txt",
