@@ -1068,7 +1068,7 @@
 
         let letterIndex = 0;
         segments.forEach(segment => {
-          if (/^\\s+$/u.test(segment)) {
+          if (/^\s+$/u.test(segment)) {
             element.appendChild(document.createTextNode(segment));
             return;
           }
