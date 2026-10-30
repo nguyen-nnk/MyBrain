@@ -80,50 +80,6 @@
       opacity: var(--site-decoration-opacity);
       z-index: -1;
     }
-    .milky-way-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      opacity: var(--site-decoration-opacity);
-      z-index: -1;
-      mix-blend-mode: screen;
-    }
-    .milky-way-layer::before,
-    .milky-way-layer::after {
-      content: "";
-      position: absolute;
-      left: -18%;
-      width: 136%;
-      border-radius: 50%;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 18% 50%, rgba(255,255,255,.045), transparent 44%),
-        radial-gradient(ellipse at 52% 50%, rgba(235,242,255,.16), transparent 63%),
-        radial-gradient(ellipse at 84% 48%, rgba(255,255,255,.065), transparent 47%),
-        linear-gradient(90deg, transparent, rgba(237,244,255,.055) 22%, rgba(255,255,255,.12) 52%, rgba(232,240,255,.05) 78%, transparent);
-      filter: blur(27px);
-    }
-    .milky-way-layer::before {
-      top: 20%;
-      height: 17%;
-      transform: rotate(-17deg);
-      animation: milkyWayDrift 38s ease-in-out infinite alternate;
-    }
-    .milky-way-layer::after {
-      top: 32%;
-      left: -12%;
-      width: 124%;
-      height: 12%;
-      opacity: .62;
-      background:
-        radial-gradient(ellipse at 30% 50%, rgba(255,255,255,.08), transparent 48%),
-        radial-gradient(ellipse at 68% 50%, rgba(224,236,255,.11), transparent 58%),
-        linear-gradient(90deg, transparent, rgba(241,246,255,.07) 34%, rgba(255,255,255,.09) 60%, transparent);
-      filter: blur(34px);
-      transform: rotate(-14deg);
-      animation: milkyWayDriftSoft 52s ease-in-out -13s infinite alternate;
-    }
     .sky-depth {
       position: absolute;
       inset: 0;
@@ -405,6 +361,50 @@
       animation: glowBreathe 4.5s ease-in-out infinite;
     }
     .nativity-svg { display: block; width: 100%; height: auto; max-height: 400px; overflow: visible; }
+    .nativity-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .nativity-veil::before,
+    .nativity-veil::after {
+      content: "";
+      position: absolute;
+      left: -14%;
+      width: 128%;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .nativity-veil::before {
+      top: 46%;
+      height: 23%;
+      background:
+        radial-gradient(ellipse at 18% 50%, rgba(255,255,255,.15), transparent 42%),
+        radial-gradient(ellipse at 49% 48%, rgba(246,249,255,.24), transparent 58%),
+        radial-gradient(ellipse at 82% 52%, rgba(255,255,255,.13), transparent 45%),
+        linear-gradient(90deg, transparent, rgba(237,243,255,.08) 16%, rgba(255,255,255,.20) 49%, rgba(237,243,255,.10) 82%, transparent);
+      filter: blur(8px);
+      opacity: .76;
+      transform: rotate(-8deg);
+      animation: nativityVeilDrift 32s ease-in-out infinite alternate;
+    }
+    .nativity-veil::after {
+      top: 52%;
+      left: -11%;
+      width: 122%;
+      height: 11%;
+      background:
+        radial-gradient(ellipse at 28% 50%, rgba(255,255,255,.12), transparent 48%),
+        radial-gradient(ellipse at 67% 50%, rgba(241,247,255,.17), transparent 56%),
+        linear-gradient(90deg, transparent, rgba(245,248,255,.05) 24%, rgba(255,255,255,.14) 55%, transparent 88%);
+      filter: blur(5px);
+      opacity: .68;
+      transform: rotate(-7deg);
+      animation: nativityVeilFoldDrift 41s ease-in-out -11s infinite alternate;
+    }
     .nativity-star { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 9px rgba(255,255,246,1)) drop-shadow(0 0 23px rgba(255,232,157,.88)) drop-shadow(0 0 44px rgba(248,190,114,.56)) drop-shadow(0 0 67px rgba(255,219,130,.24)); animation: nativityStarFloat 4.8s ease-in-out infinite, nativityStarShimmer 3.15s ease-in-out infinite; }
     .nativity-star-glow { transform-box: fill-box; transform-origin: center; filter: blur(3.5px); animation: nativityStarAura 3.4s ease-in-out infinite; }
     .nativity-star-sparkles { pointer-events: none; }
@@ -577,9 +577,9 @@
       display: inline-block;
       opacity: 0;
       transform-origin: 50% 78%;
-      text-shadow: 0 0 12px rgba(248,222,145,.18);
-      animation: nameLetterReveal .64s cubic-bezier(.2,.8,.2,1) both;
-      will-change: opacity, transform, filter;
+      text-shadow: 0 0 8px rgba(255,248,224,.28), 0 0 14px rgba(248,222,145,.20);
+      animation: nameLetterReveal .46s cubic-bezier(.2,.8,.2,1) both;
+      will-change: opacity, transform, filter, text-shadow;
     }
     .result-name.name-reveal::after {
       content: "";
@@ -587,13 +587,13 @@
       z-index: 2;
       top: -5%;
       bottom: -5%;
-      left: -28%;
-      width: 22%;
+      left: -42%;
+      width: 28%;
       pointer-events: none;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), rgba(255,255,255,.78), rgba(255,255,255,.12), transparent);
-      filter: blur(1.5px);
+      background: linear-gradient(90deg, transparent, rgba(255,248,216,.72), rgba(248,222,145,.28), transparent);
+      filter: blur(1px);
       transform: skewX(-20deg);
-      animation: nameShine 1.12s ease-out .25s both;
+      animation: nameShine 1.5s ease .18s both;
     }
     .result-meta { margin-top: 9px; font-size: 14px; color: light-dark(var(--muted), #AEBBAE); }
     .result-congrats { margin: 0 0 18px; text-align: center; color: light-dark(var(--red), #F0B9A8); font-family: var(--site-font-heading); font-size: clamp(22px, 3.4vw, 29px); }
@@ -677,22 +677,37 @@
     @keyframes resultRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes congratsPop { 0% { opacity: 0; transform: scale(.84); } 72% { opacity: 1; transform: scale(1.045); } 100% { opacity: 1; transform: scale(1); } }
     @keyframes nameLetterReveal {
-      0% { opacity: 0; transform: translateY(.38em) rotateX(-42deg); filter: blur(3px); }
-      70% { opacity: 1; transform: translateY(-.045em) rotateX(4deg); filter: blur(0); }
-      100% { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+      0% {
+        opacity: 0;
+        transform: translateY(9px);
+        filter: blur(1.5px) brightness(1.35);
+        text-shadow: 0 0 18px rgba(255,248,216,.75);
+      }
+      58% {
+        opacity: 1;
+        transform: translateY(-1px);
+        filter: blur(0) brightness(1.18);
+        text-shadow: 0 0 12px rgba(255,248,216,.55), 0 0 22px rgba(248,222,145,.34);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: none;
+        text-shadow: 0 0 8px rgba(255,248,224,.28), 0 0 14px rgba(248,222,145,.20);
+      }
     }
     @keyframes nameShine {
-      0% { left: -28%; opacity: 0; }
-      16% { opacity: .85; }
-      100% { left: 122%; opacity: 0; }
+      0% { left: -42%; opacity: 0; }
+      18% { opacity: 1; }
+      100% { left: 125%; opacity: 0; }
     }
-    @keyframes milkyWayDrift {
-      from { opacity: .56; transform: translate3d(-1.2%, -1%, 0) rotate(-17deg) scale(1); }
-      to { opacity: 1; transform: translate3d(1.4%, 2%, 0) rotate(-16deg) scale(1.035); }
+    @keyframes nativityVeilDrift {
+      from { transform: translate3d(-1.2%, -1%, 0) rotate(-8deg) scale(1); }
+      to { transform: translate3d(1.4%, 1.6%, 0) rotate(-6deg) scale(1.035); }
     }
-    @keyframes milkyWayDriftSoft {
-      from { opacity: .35; transform: translate3d(1%, 1%, 0) rotate(-14deg) scale(1); }
-      to { opacity: .78; transform: translate3d(-1.2%, -1.4%, 0) rotate(-13deg) scale(1.04); }
+    @keyframes nativityVeilFoldDrift {
+      from { transform: translate3d(1%, 1%, 0) rotate(-7deg) scale(1); }
+      to { transform: translate3d(-1.2%, -1.2%, 0) rotate(-5.5deg) scale(1.04); }
     }
     @keyframes roleReveal { 0% { opacity: 0; transform: translateY(20px) scale(.96); } 75% { opacity: 1; transform: translateY(-2px) scale(1.008); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     #resultView.result-arrival .paper-card { animation: resultPaperBloom .85s cubic-bezier(.2,.8,.2,1) both; }
@@ -748,7 +763,6 @@
 </head>
 <body>
   <div class="app-root" id="appRoot" data-sites-preview-theme="custom">
-    <div class="milky-way-layer decorative-only" aria-hidden="true"></div>
     <div class="stars-layer decorative-only" aria-hidden="true" id="starsLayer">
       <span class="star-dot" style="left:55.5%;top:4.4%;animation-delay:-3.39s"></span>
       <span class="star-dot star-tiny" style="left:22.9%;top:5.9%;animation-delay:-2.4s"></span>
@@ -916,6 +930,7 @@
 <!-- Mép nền mảnh để nối phần nhà và dáng cỏ mà không thành một mảng đặc -->
 <path d="M111 381Q320 388 529 381" fill="none" stroke="#1B2940" stroke-width="1.1" opacity=".65"/>
 </svg>
+              <div class="nativity-veil decorative-only" aria-hidden="true"></div>
             </div>
             <button class="primary-button" id="openBook" type="button"><span>TRA CỨU KẾT QUẢ</span><span class="button-arrow" aria-hidden="true">→</span></button>
           </div>
@@ -1076,7 +1091,7 @@
           letter.className = "name-letter";
           letter.setAttribute("aria-hidden", "true");
           letter.textContent = segment;
-          letter.style.animationDelay = `${0.1 + letterIndex * 0.045}s`;
+          letter.style.animationDelay = `${Math.min(0.1 + letterIndex * 0.035, 1.1)}s`;
           element.appendChild(letter);
           letterIndex += 1;
         });
