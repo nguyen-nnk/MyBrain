@@ -433,7 +433,27 @@
     .result-blessing { margin: 25px auto 0; max-width: 620px; text-align: center; font-family: var(--site-font-heading); font-size: clamp(15px, 2vw, 18px); font-style: italic; line-height: 1.7; color: light-dark(#6A725F, #CCD5C5); }
     .result-actions { display: flex; justify-content: center; gap: 11px; flex-wrap: wrap; margin-top: 24px; }
 
-    .result-preferences { display:flex; justify-content:center; align-items:center; gap:9px; flex-wrap:wrap; margin:20px auto 0; }
+
+    @property --border-spark-angle { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+    .paper-card::after {
+      content:""; position:absolute; inset:0; z-index:2; padding:1.5px; border-radius:inherit;
+      pointer-events:none; opacity:0;
+      background:conic-gradient(from var(--border-spark-angle),transparent 0deg 296deg,rgba(255,255,246,.9) 316deg,#F8DE91 332deg,transparent 350deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+    }
+    #resultView.result-arrival .paper-card::after {
+      opacity:.92; animation:borderSparkOrbit 3.4s linear .12s 1,borderSparkFade 3.4s ease .12s 1 both;
+    }
+    @keyframes borderSparkOrbit { to { --border-spark-angle:360deg; } }
+    @keyframes borderSparkFade { 0%,100% { opacity:0; } 18%,78% { opacity:.92; } }
+    #resultView.not-selected-state .paper-card::before {
+      background:linear-gradient(90deg,#294D3B,#D8C58B,#829477);
+    }
+    .nativity-star.is-hovered {
+      filter:drop-shadow(0 0 14px rgba(255,255,255,1)) drop-shadow(0 0 34px rgba(255,232,157,1)) drop-shadow(0 0 68px rgba(248,190,114,.82)) drop-shadow(0 0 100px rgba(255,219,130,.45));
+    }
+        .result-preferences { display:flex; justify-content:center; align-items:center; gap:9px; flex-wrap:wrap; margin:20px auto 0; }
     .effect-toggle { appearance:none; border:1px solid rgba(185,151,76,.42); border-radius:999px; background:rgba(248,222,145,.08); color:light-dark(#68705E,#E8D9AF); padding:8px 13px; font-size:12px; cursor:pointer; transition:background .2s ease,border-color .2s ease,transform .2s ease; }
     .effect-toggle[aria-pressed="true"] { background:rgba(248,222,145,.2); border-color:#D8B757; color:light-dark(#6D5422,#FFE6A0); }
     .effect-toggle:hover { transform:translateY(-1px); }
@@ -1001,6 +1021,7 @@
           const dt = lastFrame ? Math.min(.05,(timestamp-lastFrame)/1000) : .016;
           lastFrame = timestamp; elapsed += dt;
           tilt.x += (targetTilt.x-tilt.x)*.035; tilt.y += (targetTilt.y-tilt.y)*.035;
+          if (scene !== "home" && elapsed >= sceneEndElapsed) scene = "home";
           if (scene === "success" && elapsed < sceneEndElapsed && Math.random() < (compact?.22:.3)) {
             const card = document.querySelector("#resultView .paper-card");
             const rect = card && card.getBoundingClientRect();
@@ -1063,6 +1084,7 @@
           }
         }
         function setHaptics(value) { hapticEnabled=value&&("vibrate" in navigator); }
+        function reset() { scene="home"; sceneEndElapsed=0; flashUntil=0; particles=[]; meteors=[]; start(); }
         function showResult(notSelected) {
           scene=notSelected?"notSelected":"success";
           sceneEndElapsed=elapsed+(notSelected?4.4:6.2);
@@ -1103,12 +1125,18 @@
         root.addEventListener("pointermove",event=>{
           pointer={x:event.clientX,y:event.clientY,active:event.pointerType==="mouse"};
           if(event.pointerType==="mouse") updateTilt((event.clientX/width-.5)*2,(event.clientY/height-.5)*2);
+          const focal=document.querySelector(".nativity-star");
+          if(focal&&event.pointerType==="mouse") {
+            const r=focal.getBoundingClientRect();
+            focal.classList.toggle("is-hovered",event.clientX>=r.left-12&&event.clientX<=r.right+12&&event.clientY>=r.top-12&&event.clientY<=r.bottom+12);
+          }
         },{passive:true});
-        root.addEventListener("pointerleave",()=>{pointer.active=false;updateTilt(0,0);},{passive:true});
+        root.addEventListener("pointerleave",()=>{pointer.active=false;updateTilt(0,0);document.querySelector(".nativity-star")?.classList.remove("is-hovered");},{passive:true});
         root.addEventListener("pointerdown",event=>{
           if(!document.getElementById("homeView")?.classList.contains("active")) return;
           if(event.target.closest("button,a,input,textarea,select,.paper-card,.role-card")) return;
           requestWish(event.clientX,event.clientY);
+          flashUntil=performance.now()+750;
           const Orientation=window.DeviceOrientationEvent;
           if(Orientation&&typeof Orientation.requestPermission==="function") {
             Orientation.requestPermission().then(permission=>{
@@ -1119,7 +1147,7 @@
         if(!window.DeviceOrientationEvent||typeof window.DeviceOrientationEvent.requestPermission!=="function") {
           window.addEventListener("deviceorientation",orientationHandler,{passive:true});
         }
-        return {showResult,setSound,setHaptics,requestWish};
+        return {showResult,setSound,setHaptics,requestWish,reset};
       }
 
       const skyFX = initSkyCanvas();
@@ -1140,6 +1168,7 @@
       let toastTimer;
 
       function showView(viewName) {
+        if (viewName === "home") skyFX.reset();
         Object.entries(views).forEach(([name, element]) => {
           element.classList.toggle("active", name === viewName);
           element.setAttribute("aria-hidden", name === viewName ? "false" : "true");
