@@ -361,50 +361,19 @@
       animation: glowBreathe 4.5s ease-in-out infinite;
     }
     .nativity-svg { display: block; width: 100%; height: auto; max-height: 400px; overflow: visible; }
-    .nativity-veil {
+    .nativity-silk-canvas {
       position: absolute;
       inset: 0;
-      z-index: 3;
-      overflow: hidden;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
+      overflow: visible;
+      opacity: var(--site-decoration-opacity);
       mix-blend-mode: screen;
     }
-    .nativity-veil::before,
-    .nativity-veil::after {
-      content: "";
-      position: absolute;
-      left: -14%;
-      width: 128%;
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .nativity-veil::before {
-      top: 46%;
-      height: 23%;
-      background:
-        radial-gradient(ellipse at 18% 50%, rgba(255,255,255,.15), transparent 42%),
-        radial-gradient(ellipse at 49% 48%, rgba(246,249,255,.24), transparent 58%),
-        radial-gradient(ellipse at 82% 52%, rgba(255,255,255,.13), transparent 45%),
-        linear-gradient(90deg, transparent, rgba(237,243,255,.08) 16%, rgba(255,255,255,.20) 49%, rgba(237,243,255,.10) 82%, transparent);
-      filter: blur(8px);
-      opacity: .76;
-      transform: rotate(-8deg);
-      animation: nativityVeilDrift 32s ease-in-out infinite alternate;
-    }
-    .nativity-veil::after {
-      top: 52%;
-      left: -11%;
-      width: 122%;
-      height: 11%;
-      background:
-        radial-gradient(ellipse at 28% 50%, rgba(255,255,255,.12), transparent 48%),
-        radial-gradient(ellipse at 67% 50%, rgba(241,247,255,.17), transparent 56%),
-        linear-gradient(90deg, transparent, rgba(245,248,255,.05) 24%, rgba(255,255,255,.14) 55%, transparent 88%);
-      filter: blur(5px);
-      opacity: .68;
-      transform: rotate(-7deg);
-      animation: nativityVeilFoldDrift 41s ease-in-out -11s infinite alternate;
-    }
+    .nativity-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; max-height: 400px; overflow: visible; }
     .nativity-star { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 9px rgba(255,255,246,1)) drop-shadow(0 0 23px rgba(255,232,157,.88)) drop-shadow(0 0 44px rgba(248,190,114,.56)) drop-shadow(0 0 67px rgba(255,219,130,.24)); animation: nativityStarFloat 4.8s ease-in-out infinite, nativityStarShimmer 3.15s ease-in-out infinite; }
     .nativity-star-glow { transform-box: fill-box; transform-origin: center; filter: blur(3.5px); animation: nativityStarAura 3.4s ease-in-out infinite; }
     .nativity-star-sparkles { pointer-events: none; }
@@ -701,14 +670,6 @@
       18% { opacity: 1; }
       100% { left: 125%; opacity: 0; }
     }
-    @keyframes nativityVeilDrift {
-      from { transform: translate3d(-1.2%, -1%, 0) rotate(-8deg) scale(1); }
-      to { transform: translate3d(1.4%, 1.6%, 0) rotate(-6deg) scale(1.035); }
-    }
-    @keyframes nativityVeilFoldDrift {
-      from { transform: translate3d(1%, 1%, 0) rotate(-7deg) scale(1); }
-      to { transform: translate3d(-1.2%, -1.2%, 0) rotate(-5.5deg) scale(1.04); }
-    }
     @keyframes roleReveal { 0% { opacity: 0; transform: translateY(20px) scale(.96); } 75% { opacity: 1; transform: translateY(-2px) scale(1.008); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     #resultView.result-arrival .paper-card { animation: resultPaperBloom .85s cubic-bezier(.2,.8,.2,1) both; }
     #resultView.result-arrival .result-header { animation: resultRise .68s cubic-bezier(.2,.8,.2,1) .05s both; }
@@ -930,7 +891,7 @@
 <!-- Mép nền mảnh để nối phần nhà và dáng cỏ mà không thành một mảng đặc -->
 <path d="M111 381Q320 388 529 381" fill="none" stroke="#1B2940" stroke-width="1.1" opacity=".65"/>
 </svg>
-              <div class="nativity-veil decorative-only" aria-hidden="true"></div>
+              <canvas id="nativitySilkCanvas" class="nativity-silk-canvas decorative-only" aria-hidden="true"></canvas>
             </div>
             <button class="primary-button" id="openBook" type="button"><span>TRA CỨU KẾT QUẢ</span><span class="button-arrow" aria-hidden="true">→</span></button>
           </div>
@@ -1023,11 +984,199 @@
       const toast = document.getElementById("toast");
       let toastTimer;
 
+      function initNativitySilk() {
+        const canvas = document.getElementById("nativitySilkCanvas");
+        const stage = canvas && canvas.closest(".nativity-stage");
+        const ctx = canvas && canvas.getContext("2d", { alpha: true });
+        if (!canvas || !stage || !ctx) return { setActive() {} };
+
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const dust = Array.from({ length: 42 }, () => ({
+          t: Math.random() * .94 + .03,
+          offset: (Math.random() - .5) * .028,
+          radius: .45 + Math.random() * .9,
+          alpha: .045 + Math.random() * .075,
+          speed: .65 + Math.random() * .7,
+          phase: Math.random() * Math.PI * 2,
+          gold: Math.random() < .18
+        }));
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let elapsed = 0;
+        let lastFrame = 0;
+        let raf = 0;
+        let active = true;
+
+        function getCurve(time) {
+          const phase = time * .24;
+          const drift = Math.sin(phase) * width * .012;
+          const sway = Math.sin(phase * .85) * height * .018;
+          return {
+            p0: { x: -width * .08 + drift, y: height * .75 + Math.sin(phase * .7) * height * .012 },
+            p1: { x: width * .22 + drift * .35, y: height * .28 - sway },
+            p2: { x: width * .62 - drift * .28, y: height * .86 + sway },
+            p3: { x: width * 1.08 - drift, y: height * .22 - Math.sin(phase * .65) * height * .012 }
+          };
+        }
+
+        function pointOnCurve(t, curve) {
+          const u = 1 - t;
+          const a = u * u * u;
+          const b = 3 * u * u * t;
+          const c = 3 * u * t * t;
+          const d = t * t * t;
+          return {
+            x: a * curve.p0.x + b * curve.p1.x + c * curve.p2.x + d * curve.p3.x,
+            y: a * curve.p0.y + b * curve.p1.y + c * curve.p2.y + d * curve.p3.y
+          };
+        }
+
+        function draw(time) {
+          if (!width || !height) return;
+          ctx.clearRect(0, 0, width, height);
+
+          const curve = getCurve(time);
+          const band = ctx.createLinearGradient(0, height * .72, width, height * .3);
+          band.addColorStop(0, "rgba(135,165,218,0)");
+          band.addColorStop(.24, "rgba(161,185,224,.085)");
+          band.addColorStop(.55, "rgba(203,211,235,.105)");
+          band.addColorStop(.78, "rgba(248,222,145,.055)");
+          band.addColorStop(1, "rgba(135,165,218,0)");
+
+          ctx.save();
+          ctx.globalCompositeOperation = "screen";
+          ctx.beginPath();
+          ctx.moveTo(curve.p0.x, curve.p0.y);
+          ctx.bezierCurveTo(curve.p1.x, curve.p1.y, curve.p2.x, curve.p2.y, curve.p3.x, curve.p3.y);
+          ctx.strokeStyle = band;
+          ctx.lineWidth = Math.max(18, height * .105);
+          ctx.lineCap = "round";
+          ctx.shadowColor = "rgba(160,185,230,.18)";
+          ctx.shadowBlur = Math.max(10, height * .035);
+          ctx.stroke();
+
+          // A faint inner fold gives the broad translucent band a soft silk-like edge.
+          const fold = ctx.createLinearGradient(0, height * .72, width, height * .3);
+          fold.addColorStop(0, "rgba(255,255,255,0)");
+          fold.addColorStop(.34, "rgba(238,244,255,.065)");
+          fold.addColorStop(.58, "rgba(255,255,255,.09)");
+          fold.addColorStop(.82, "rgba(255,239,198,.035)");
+          fold.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.beginPath();
+          ctx.moveTo(curve.p0.x, curve.p0.y - height * .012);
+          ctx.bezierCurveTo(curve.p1.x, curve.p1.y - height * .012, curve.p2.x, curve.p2.y - height * .012, curve.p3.x, curve.p3.y - height * .012);
+          ctx.globalAlpha = .65;
+          ctx.strokeStyle = fold;
+          ctx.lineWidth = Math.max(1.2, height * .016);
+          ctx.shadowBlur = 0;
+          ctx.stroke();
+
+          // Sparse dust glides along the curve, matching the reference's quiet, luminous texture.
+          for (const mote of dust) {
+            const t = (mote.t + time * .006 * mote.speed) % 1;
+            const p = pointOnCurve(t, curve);
+            const next = pointOnCurve(Math.min(1, t + .002), curve);
+            const dx = next.x - p.x;
+            const dy = next.y - p.y;
+            const length = Math.hypot(dx, dy) || 1;
+            const offset = mote.offset * height;
+            const x = p.x - dy / length * offset;
+            const y = p.y + dx / length * offset;
+            ctx.globalAlpha = mote.alpha * (.72 + .28 * Math.sin(time * .42 + mote.phase));
+            ctx.fillStyle = mote.gold ? "#F8DE91" : "#DAE7FF";
+            ctx.beginPath();
+            ctx.arc(x, y, mote.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        function resize() {
+          const rect = stage.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          width = rect.width;
+          height = rect.height;
+          dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 760 ? 1.2 : 1.35);
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          draw(elapsed);
+        }
+
+        function animate(timestamp) {
+          raf = 0;
+          if (!active || document.hidden || reducedMotion.matches) return;
+          const dt = lastFrame ? Math.min(.06, (timestamp - lastFrame) / 1000) : .016;
+          lastFrame = timestamp;
+          elapsed += dt;
+          draw(elapsed);
+          raf = window.requestAnimationFrame(animate);
+        }
+
+        function start() {
+          if (!active || document.hidden) return;
+          resize();
+          if (reducedMotion.matches) {
+            draw(elapsed);
+            return;
+          }
+          if (!raf) {
+            lastFrame = 0;
+            raf = window.requestAnimationFrame(animate);
+          }
+        }
+
+        function setActive(value) {
+          active = Boolean(value);
+          if (!active) {
+            if (raf) window.cancelAnimationFrame(raf);
+            raf = 0;
+            lastFrame = 0;
+            return;
+          }
+          start();
+        }
+
+        if ("ResizeObserver" in window) {
+          const observer = new ResizeObserver(resize);
+          observer.observe(stage);
+        } else {
+          window.addEventListener("resize", resize, { passive: true });
+        }
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            if (raf) window.cancelAnimationFrame(raf);
+            raf = 0;
+            lastFrame = 0;
+          } else if (active) {
+            start();
+          }
+        });
+        if (typeof reducedMotion.addEventListener === "function") {
+          reducedMotion.addEventListener("change", () => {
+            if (active) {
+              if (raf) window.cancelAnimationFrame(raf);
+              raf = 0;
+              lastFrame = 0;
+              start();
+            }
+          });
+        }
+
+        start();
+        return { setActive };
+      }
+
+      const nativitySilk = initNativitySilk();
+
       function showView(viewName) {
         Object.entries(views).forEach(([name, element]) => {
           element.classList.toggle("active", name === viewName);
           element.setAttribute("aria-hidden", name === viewName ? "false" : "true");
         });
+        nativitySilk.setActive(viewName === "home");
         window.scrollTo({ top: 0, behavior: "smooth" });
         if (viewName === "lookup") window.setTimeout(() => nameInput.focus({ preventScroll: true }), 100);
       }
