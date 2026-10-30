@@ -366,8 +366,6 @@
       padding: calc(32px * var(--site-spacing-scale));
       box-shadow: 0 20px 55px rgba(0,0,0,.12), 0 0 0 1px rgba(248,222,145,.025);
       overflow: hidden;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
     }
     .paper-card::before {
       content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
@@ -451,15 +449,7 @@
     #resultView.not-selected-state .paper-card::before {
       background:linear-gradient(90deg,#294D3B,#D8C58B,#829477);
     }
-    .nativity-star.is-hovered {
-      filter:drop-shadow(0 0 14px rgba(255,255,255,1)) drop-shadow(0 0 34px rgba(255,232,157,1)) drop-shadow(0 0 68px rgba(248,190,114,.82)) drop-shadow(0 0 100px rgba(255,219,130,.45));
-    }
-        .result-preferences { display:flex; justify-content:center; align-items:center; gap:9px; flex-wrap:wrap; margin:20px auto 0; }
-    .effect-toggle { appearance:none; border:1px solid rgba(185,151,76,.42); border-radius:999px; background:rgba(248,222,145,.08); color:light-dark(#68705E,#E8D9AF); padding:8px 13px; font-size:12px; cursor:pointer; transition:background .2s ease,border-color .2s ease,transform .2s ease; }
-    .effect-toggle[aria-pressed="true"] { background:rgba(248,222,145,.2); border-color:#D8B757; color:light-dark(#6D5422,#FFE6A0); }
-    .effect-toggle:hover { transform:translateY(-1px); }
-    .effect-toggle[hidden] { display:none !important; }
-    .star-comfort { font-family:var(--site-font-heading); font-size:clamp(17px,2.4vw,20px); color:light-dark(#66745E,#E5D29B); }
+.star-comfort { font-family:var(--site-font-heading); font-size:clamp(17px,2.4vw,20px); color:light-dark(#66745E,#E5D29B); }
     .name-letter { display:inline-block; white-space:pre; opacity:0; transform:translateY(9px); animation:nameLetter .46s cubic-bezier(.2,.8,.2,1) var(--letter-delay,0s) both; }
     .result-name.name-reveal::after { content:""; position:absolute; top:-5px; bottom:-5px; left:-42%; width:28%; pointer-events:none; transform:skewX(-20deg); background:linear-gradient(90deg,transparent,rgba(255,248,216,.72),rgba(248,222,145,.28),transparent); filter:blur(1px); animation:nameShine 1.5s ease .18s both; }
     #resultView.result-arrival .paper-card { animation:resultPaperBloom .85s cubic-bezier(.2,.8,.2,1) both,ticketEdgeGlow 3.1s ease .55s 1 both; }
@@ -550,6 +540,18 @@
       .group-button { width: 100%; }
       .group-note { line-height: 1.45; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
+      /* Keep the nativity scene expressive without stacking expensive mobile filters. */
+      .paper-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .nativity-stage::before { filter: none; animation: none; }
+      .nativity-star {
+        filter: drop-shadow(0 0 6px rgba(255,255,246,.82)) drop-shadow(0 0 17px rgba(255,232,157,.48));
+        animation-duration: 6s, 4.5s;
+      }
+      .nativity-star-glow, .nativity-star-spark,
+      .nativity-baby-aurora, .nativity-baby-core {
+        filter: none;
+        animation: none;
+      }
     }
     @media (max-width: 390px) {
       .topbar { gap: 8px; }
@@ -742,10 +744,6 @@
                 <p class="signoff">Thân mến,<br>Ban Tổ chức Hoạt cảnh Giáng Sinh 2026</p>
               </div>
               <p class="result-blessing" id="resultBlessing">“Ngôi Lời đã trở nên người phàm và cư ngụ giữa chúng ta.”<br>(Ga 1,14)</p>
-              <div class="result-preferences" aria-label="Tùy chọn hiệu ứng">
-                <button class="effect-toggle" id="soundToggle" type="button" aria-pressed="false">♫ Chuông: Tắt</button>
-                <button class="effect-toggle" id="hapticToggle" type="button" aria-pressed="false">✧ Rung: Tắt</button>
-              </div>
               <div class="result-actions">
                 <button class="secondary-button" id="anotherSearch" type="button">TRA CỨU LẠI</button>
               </div>
@@ -771,402 +769,313 @@
         const canvas = document.getElementById("skyCanvas");
         const root = document.getElementById("appRoot");
         const ctx = canvas && canvas.getContext("2d", { alpha: true });
-        if (!canvas || !ctx) return { showResult() {}, requestWish() {}, setSound() {}, setHaptics() {} };
+        if (!canvas || !ctx) return { showResult() {}, reset() {}, setView() {} };
+
+        const baseCanvas = document.createElement("canvas");
+        const baseCtx = baseCanvas.getContext("2d", { alpha: true });
+        if (!baseCtx) return { showResult() {}, reset() {}, setView() {} };
 
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const smallScreen = window.matchMedia("(max-width: 760px)");
-        const lowMemory = Number(navigator.deviceMemory || 8) <= 4;
+        const lowMemory =
+          Number(navigator.deviceMemory || 8) <= 4 ||
+          Number(navigator.hardwareConcurrency || 8) <= 4;
         const compact = smallScreen.matches || lowMemory;
-        const starCounts = compact ? [52, 34, 18] : [112, 82, 42];
+        const starCounts = compact ? [30, 22, 12] : [68, 44, 24];
         const rand = (min, max) => min + Math.random() * (max - min);
         const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+        const frameInterval = compact ? 45 : 34;
+
         let width = 0, height = 0, dpr = 1, raf = 0, lastFrame = 0, elapsed = 0;
-        let scene = "home", sceneEndElapsed = 0, flashUntil = 0, nextMeteorAt = rand(7, 15);
-        let pointer = { x: -1000, y: -1000, active: false };
-        let tilt = { x: 0, y: 0 }, targetTilt = { x: 0, y: 0 };
-        let stars = [], milkyDust = [], clouds = [], meteors = [], particles = [];
-        let audioContext = null, soundEnabled = false, hapticEnabled = false;
-        let lastTarget = { x: 0, y: 120 };
+        let isHomeView = true, stars = [], staticStars = [], twinkleStars = [];
+        let dust = [], meteor = null, nextMeteorAt = rand(7, 11), nextPathIndex = 0;
+
+        const meteorPaths = [
+          { sx: .78, sy: -.08, ex: .52, ey: .43 },
+          { sx: .18, sy: -.07, ex: .45, ey: .42 },
+          { sx: .94, sy: .03, ex: .69, ey: .56 }
+        ];
 
         function makeStars(count, depth) {
           return Array.from({ length: count }, () => ({
             x: Math.random(), y: Math.random(), depth,
-            radius: rand(depth > .75 ? .85 : .45, depth > .75 ? 1.8 : 1.05),
-            alpha: rand(depth > .75 ? .34 : .14, depth > .75 ? .88 : .58),
-            phase: rand(0, Math.PI * 2), speed: rand(.35, 1.35),
+            radius: rand(depth > .75 ? 1.05 : .48, depth > .75 ? 1.75 : 1.02),
+            alpha: rand(depth > .75 ? .38 : .16, depth > .75 ? .82 : .58),
+            phase: rand(0, Math.PI * 2),
+            speed: rand(.35, 1.1),
             hue: Math.random() < .12 ? "blue" : (Math.random() < .17 ? "gold" : "white"),
-            cross: depth > .75 && Math.random() < .12
+            cross: depth > .75 && Math.random() < .1
           }));
         }
+
+        function starColor(star) {
+          return star.hue === "blue" ? "#C9DFFF" :
+            star.hue === "gold" ? "#F8DE91" : "#FFF8E5";
+        }
+
         function seedSky() {
-          stars = starCounts.flatMap((count, index) => makeStars(count, [.22, .56, 1][index]));
-          const specks = compact ? 135 : 285;
-          milkyDust = Array.from({ length: specks }, () => {
-            const x = Math.random(), center = .72 - .43 * x;
-            return { x, y: clamp(center + rand(-.12, .12), 0, 1), r: rand(.25, .9), a: rand(.05, .27), phase: rand(0, 6.28) };
+          stars = starCounts.flatMap((count, index) =>
+            makeStars(count, [.22, .56, 1][index])
+          );
+          const twinkleCount = compact ? 10 : 18;
+          twinkleStars = stars.slice(0, twinkleCount);
+          staticStars = stars.slice(twinkleCount);
+
+          const dustCount = compact ? 46 : 84;
+          dust = Array.from({ length: dustCount }, () => {
+            const x = Math.random();
+            const center = .72 - .43 * x;
+            return {
+              x,
+              y: clamp(center + rand(-.12, .12), 0, 1),
+              radius: rand(.25, .75),
+              alpha: rand(.045, .16),
+              gold: Math.random() < .2
+            };
           });
-          clouds = Array.from({ length: compact ? 3 : 5 }, () => ({
-            x: rand(-.2, 1.2), y: rand(.05, .78), size: rand(.16, .33),
-            speed: rand(.002, .008), phase: rand(0, 6.28), alpha: rand(.20, .42)
-          }));
         }
+
+        function drawStaticSky() {
+          baseCanvas.width = Math.max(1, Math.round(width * dpr));
+          baseCanvas.height = Math.max(1, Math.round(height * dpr));
+          baseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          baseCtx.clearRect(0, 0, width, height);
+
+          // Milky Way is rendered once per resize, not on every animation frame.
+          baseCtx.save();
+          baseCtx.beginPath();
+          baseCtx.moveTo(-width * .08, height * .75);
+          baseCtx.bezierCurveTo(
+            width * .22, height * .28,
+            width * .62, height * .86,
+            width * 1.08, height * .22
+          );
+          const band = baseCtx.createLinearGradient(0, height * .72, width, height * .3);
+          band.addColorStop(0, "rgba(135,165,218,0)");
+          band.addColorStop(.24, "rgba(161,185,224,.07)");
+          band.addColorStop(.55, "rgba(203,211,235,.09)");
+          band.addColorStop(.78, "rgba(248,222,145,.045)");
+          band.addColorStop(1, "rgba(135,165,218,0)");
+          baseCtx.strokeStyle = band;
+          baseCtx.lineWidth = compact ? height * .075 : height * .1;
+          baseCtx.lineCap = "round";
+          baseCtx.shadowColor = "rgba(160,185,230,.12)";
+          baseCtx.shadowBlur = compact ? 9 : 14;
+          baseCtx.stroke();
+          baseCtx.restore();
+
+          // Dust and most stars are baked into the background layer.
+          for (const speck of dust) {
+            baseCtx.globalAlpha = speck.alpha;
+            baseCtx.fillStyle = speck.gold ? "#F8DE91" : "#DAE7FF";
+            baseCtx.beginPath();
+            baseCtx.arc(speck.x * width, speck.y * height, speck.radius, 0, Math.PI * 2);
+            baseCtx.fill();
+          }
+
+          for (const star of staticStars) {
+            const x = star.x * width;
+            const y = star.y * height;
+            const color = starColor(star);
+            baseCtx.globalAlpha = star.alpha;
+            baseCtx.fillStyle = color;
+            baseCtx.beginPath();
+            baseCtx.arc(x, y, star.radius, 0, Math.PI * 2);
+            baseCtx.fill();
+            if (star.cross) {
+              baseCtx.globalAlpha = star.alpha * .32;
+              baseCtx.strokeStyle = color;
+              baseCtx.lineWidth = .65;
+              baseCtx.beginPath();
+              baseCtx.moveTo(x - 4, y);
+              baseCtx.lineTo(x + 4, y);
+              baseCtx.moveTo(x, y - 4);
+              baseCtx.lineTo(x, y + 4);
+              baseCtx.stroke();
+            }
+          }
+          baseCtx.globalAlpha = 1;
+        }
+
         function resize() {
           width = Math.max(1, window.innerWidth);
           height = Math.max(1, window.innerHeight);
-          dpr = Math.min(window.devicePixelRatio || 1, compact ? 1.15 : 1.45);
+          dpr = Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.35);
+
           canvas.width = Math.round(width * dpr);
           canvas.height = Math.round(height * dpr);
           canvas.style.width = width + "px";
           canvas.style.height = height + "px";
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          draw(elapsed, 0);
-        }
-        function getBethlehemPoint() {
-          const star = document.querySelector(".nativity-star");
-          const rect = star && star.getBoundingClientRect();
-          if (rect && rect.width > 0 && rect.height > 0) {
-            lastTarget = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-          } else if (scene !== "home") {
-            const card = document.querySelector("#resultView .paper-card");
-            const cardRect = card && card.getBoundingClientRect();
-            lastTarget = cardRect && cardRect.width
-              ? { x: cardRect.left + cardRect.width / 2, y: Math.max(42, cardRect.top - 115) }
-              : { x: width * .5, y: 92 };
-          } else {
-            lastTarget = { x: width * .78, y: Math.min(170, height * .22) };
-          }
-          return lastTarget;
-        }
-        function fourPointStar(x, y, radius, alpha, color, rotation = 0) {
-          ctx.save();
-          ctx.translate(x, y); ctx.rotate(rotation); ctx.globalAlpha = alpha; ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.moveTo(0, -radius * 2.8);
-          ctx.quadraticCurveTo(radius * .28, -radius * .28, radius * 2.8, 0);
-          ctx.quadraticCurveTo(radius * .28, radius * .28, 0, radius * 2.8);
-          ctx.quadraticCurveTo(-radius * .28, radius * .28, -radius * 2.8, 0);
-          ctx.quadraticCurveTo(-radius * .28, -radius * .28, 0, -radius * 2.8);
-          ctx.closePath(); ctx.fill(); ctx.restore();
-        }
-        function drawCloud(cloud, time) {
-          const drift = (cloud.x + time * cloud.speed) % 1.35 - .15;
-          const x = drift * width, y = cloud.y * height + Math.sin(time * .08 + cloud.phase) * 8;
-          const w = cloud.size * width;
-          const g = ctx.createRadialGradient(x, y, 1, x, y, w);
-          g.addColorStop(0, "rgba(167,190,226,.17)");
-          g.addColorStop(.45, "rgba(177,194,224,.065)");
-          g.addColorStop(1, "rgba(177,194,224,0)");
-          ctx.save();
-          ctx.globalAlpha = cloud.alpha * (.82 + .18 * Math.sin(time * .12 + cloud.phase));
-          ctx.fillStyle = g; ctx.fillRect(x - w, y - w * .35, w * 2, w * .7); ctx.restore();
-        }
-        function drawMilkyWay(time) {
-          ctx.save(); ctx.translate(tilt.x * .3, tilt.y * .3);
-          ctx.beginPath(); ctx.moveTo(-width * .08, height * .75);
-          ctx.bezierCurveTo(width * .22, height * .28, width * .62, height * .86, width * 1.08, height * .22);
-          const band = ctx.createLinearGradient(0, height * .72, width, height * .3);
-          band.addColorStop(0, "rgba(135,165,218,0)");
-          band.addColorStop(.24, "rgba(161,185,224,.085)");
-          band.addColorStop(.55, "rgba(203,211,235,.105)");
-          band.addColorStop(.78, "rgba(248,222,145,.055)");
-          band.addColorStop(1, "rgba(135,165,218,0)");
-          ctx.strokeStyle = band; ctx.lineWidth = compact ? height * .09 : height * .12;
-          ctx.lineCap = "round"; ctx.shadowColor = "rgba(160,185,230,.18)"; ctx.shadowBlur = 35; ctx.stroke();
-          for (const dust of milkyDust) {
-            const x = dust.x * width + tilt.x * .35, y = dust.y * height + tilt.y * .35;
-            ctx.globalAlpha = dust.a * (.72 + .28 * Math.sin(time * .4 + dust.phase));
-            ctx.fillStyle = dust.phase > 3 ? "#F8DE91" : "#DAE7FF";
-            ctx.beginPath(); ctx.arc(x, y, dust.r, 0, Math.PI * 2); ctx.fill();
-          }
-          ctx.restore();
-        }
-        function drawStars(time) {
-          for (const star of stars) {
-            const px = star.x * width + tilt.x * star.depth * (compact ? 7 : 15);
-            const py = star.y * height + tilt.y * star.depth * (compact ? 5 : 11);
-            const pulse = .69 + .31 * Math.sin(time * star.speed + star.phase);
-            const hover = pointer.active ? Math.max(0, 1 - Math.hypot(pointer.x - px, pointer.y - py) / (compact ? 38 : 58)) : 0;
-            const alpha = Math.min(1, star.alpha * pulse + hover * .72);
-            const color = star.hue === "blue" ? "#C9DFFF" : star.hue === "gold" ? "#F8DE91" : "#FFF8E5";
-            ctx.save(); ctx.globalAlpha = alpha * (scene === "notSelected" ? .72 : 1);
-            ctx.shadowColor = color; ctx.shadowBlur = star.radius * (2.5 + hover * 6);
-            ctx.fillStyle = color; ctx.beginPath(); ctx.arc(px, py, star.radius * (1 + hover * .65), 0, Math.PI * 2); ctx.fill();
-            if (star.cross || hover > .8) {
-              const ray = star.radius * (star.cross ? 5.2 : 7.2) + hover * 7;
-              ctx.strokeStyle = color; ctx.globalAlpha = alpha * (star.cross ? .34 : .8);
-              ctx.lineWidth = .75; ctx.beginPath();
-              ctx.moveTo(px - ray, py); ctx.lineTo(px + ray, py);
-              ctx.moveTo(px, py - ray); ctx.lineTo(px, py + ray); ctx.stroke();
-            }
-            ctx.restore();
-          }
-        }
-        function drawBeam(time, target) {
-          const homeActive = document.getElementById("homeView")?.classList.contains("active");
-          const card = document.querySelector("#resultView .paper-card");
-          const cardRect = card && card.getBoundingClientRect();
-          let startX = target.x, startY = target.y, endY = 0, spread = 78;
-          if (homeActive) {
-            const stage = document.querySelector(".nativity-stage");
-            const rect = stage && stage.getBoundingClientRect();
-            if (!rect || !rect.height) return;
-            endY = Math.min(height, rect.bottom, target.y + Math.min(185, rect.height * .5));
-          } else if (scene === "success" && cardRect && cardRect.width) {
-            startX = cardRect.left + cardRect.width / 2;
-            startY = Math.max(18, cardRect.top - 112);
-            endY = Math.max(startY + 12, cardRect.top + 10);
-            spread = Math.min(170, cardRect.width * .42);
-          } else return;
-          const shimmer = .6 + .4 * Math.sin(time * .72);
-          ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(startX - 3, startY + 5);
-          ctx.lineTo(startX - spread, endY);
-          ctx.lineTo(startX + spread, endY);
-          ctx.closePath();
-          const beam = ctx.createLinearGradient(startX, startY, startX, endY);
-          beam.addColorStop(0, "rgba(255,239,181," + (.11 * shimmer) + ")");
-          beam.addColorStop(.45, "rgba(248,222,145," + (.055 * shimmer) + ")");
-          beam.addColorStop(1, "rgba(248,222,145,0)");
-          ctx.fillStyle = beam;
-          ctx.fill();
-          ctx.restore();
-        }
-        function addParticle(x, y, kind = "dust", options = {}) {
-          const cap = compact ? 90 : 190;
-          if (particles.length >= cap) particles.splice(0, particles.length - cap + 1);
-          particles.push({
-            x, y, vx: options.vx ?? rand(-14, 14), vy: options.vy ?? rand(-20, 12),
-            life: options.life ?? rand(.8, 2.1), age: 0, size: options.size ?? rand(1, 2.6),
-            kind, color: options.color || "#F8DE91", spin: rand(-2, 2), rotation: rand(0, 6.28)
-          });
-        }
-        function launchMeteor(fromX, fromY, toX, toY, options = {}) {
-          const dx = toX - fromX, dy = toY - fromY, distance = Math.hypot(dx, dy) || 1;
-          meteors.push({
-            sx: fromX, sy: fromY, dx: dx / distance, dy: dy / distance, distance,
-            age: 0, duration: options.duration || rand(.8, 1.55),
-            length: options.length || rand(80, compact ? 130 : 230),
-            alpha: options.alpha ?? 1, wish: Boolean(options.wish)
-          });
-          for (let i = 0; i < 7; i++) {
-            const p = i / 7;
-            addParticle(fromX + dx * p * .13, fromY + dy * p * .13, "dust", {
-              vx:rand(-7,7),vy:rand(-7,7),life:rand(.35,.9),size:rand(.7,1.7),
-              color:Math.random()<.5?"#FFF4C8":"#DDEAFF"
-            });
-          }
-        }
-        function requestWish(x, y) {
-          if (reducedMotion.matches) return;
-          const target = getBethlehemPoint();
-          launchMeteor(x, y, target.x, target.y, { wish:true, length:compact?74:118, duration:1.05, alpha:1 });
-        }
-        function drawMeteors(dt) {
-          for (let i = meteors.length - 1; i >= 0; i--) {
-            const m = meteors[i]; m.age += dt;
-            const t = clamp(m.age / m.duration, 0, 1), ease = 1 - Math.pow(1 - t, 1.25);
-            const x = m.sx + m.dx * m.distance * ease, y = m.sy + m.dy * m.distance * ease;
-            const fade = Math.min(1,t*5) * Math.min(1,(1-t)*5) * m.alpha;
-            const tx = x - m.dx * m.length, ty = y - m.dy * m.length;
-            const tail = ctx.createLinearGradient(x,y,tx,ty);
-            tail.addColorStop(0,"rgba(255,255,248,.98)");
-            tail.addColorStop(.12,"rgba(255,231,165,.86)");
-            tail.addColorStop(.42,"rgba(191,216,255,.4)");
-            tail.addColorStop(1,"rgba(191,216,255,0)");
-            ctx.save(); ctx.globalAlpha = fade; ctx.strokeStyle = tail;
-            ctx.lineWidth = m.wish ? 2 : 2.5; ctx.lineCap = "round";
-            ctx.shadowColor = "#F8DE91"; ctx.shadowBlur = m.wish ? 17 : 12;
-            ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(tx,ty); ctx.stroke();
-            ctx.fillStyle = "#FFFFFF"; ctx.shadowBlur = 15;
-            ctx.beginPath(); ctx.arc(x,y,m.wish?2.5:2.1,0,Math.PI*2); ctx.fill(); ctx.restore();
-            if (Math.random() < .32) addParticle(x-m.dx*rand(6,m.length*.72),y-m.dy*rand(6,m.length*.72),"dust", {life:.42,size:rand(.7,1.7),color:"#FFF0BD"});
-            if (t >= 1) meteors.splice(i,1);
-          }
-        }
-        function drawParticles(dt) {
-          for (let i = particles.length - 1; i >= 0; i--) {
-            const p = particles[i]; p.age += dt;
-            if (p.age >= p.life) { particles.splice(i,1); continue; }
-            const fade = Math.sin(Math.PI * p.age / p.life);
-            p.x += p.vx * dt; p.y += p.vy * dt; p.rotation += p.spin * dt;
-            ctx.save(); ctx.globalAlpha = fade * .82;
-            if (p.kind === "star") fourPointStar(p.x,p.y,p.size,fade*.88,p.color,p.rotation);
-            else {
-              ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = p.size * 5;
-              ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
-            }
-            ctx.restore();
-          }
-        }
-        function drawFireflies(time, target) {
-          if (scene === "notSelected") return;
-          for (let i = 0; i < (compact ? 5 : 9); i++) {
-            const phase = time * (.32 + i * .018) + i * 2.399;
-            const x = target.x + Math.cos(phase) * (19 + i * 2.8);
-            const y = target.y + Math.sin(phase * .83) * (14 + i * 1.8);
-            const glow = .35 + .65 * (.5 + .5 * Math.sin(time * 1.8 + i));
-            ctx.save(); ctx.globalAlpha = glow * .8; ctx.fillStyle = "#F8DE91";
-            ctx.shadowColor = "#F8DE91"; ctx.shadowBlur = 10;
-            ctx.beginPath(); ctx.arc(x,y,1.2+glow*.8,0,Math.PI*2); ctx.fill(); ctx.restore();
-          }
-        }
-        function drawFocalFlash(target) {
-          if (flashUntil <= performance.now()) return;
-          const remain = clamp((flashUntil - performance.now()) / 1700,0,1);
-          const pulse = .5 + .5 * Math.sin((1-remain) * Math.PI * 2);
-          const radius = 32 + pulse * 45;
-          const glow = ctx.createRadialGradient(target.x,target.y,1,target.x,target.y,radius);
-          glow.addColorStop(0,"rgba(255,255,245,"+(.58*remain)+")");
-          glow.addColorStop(.28,"rgba(255,231,163,"+(.29*remain)+")");
-          glow.addColorStop(1,"rgba(255,231,163,0)");
-          ctx.fillStyle = glow; ctx.fillRect(target.x-radius,target.y-radius,radius*2,radius*2);
-          fourPointStar(target.x,target.y,6+pulse*4,.9*remain,"#FFF9E5");
-        }
-        function draw(timeSeconds, dt = 0) {
-          ctx.clearRect(0,0,width,height);
-          const target = getBethlehemPoint();
-          drawMilkyWay(timeSeconds);
-          drawStars(timeSeconds);
-          for (const cloud of clouds) drawCloud(cloud,timeSeconds);
-          drawBeam(timeSeconds,target);
-          drawFireflies(timeSeconds,target); drawFocalFlash(target);
-          drawMeteors(dt); drawParticles(dt);
-        }
-        function animate(timestamp) {
-          raf = 0;
-          if (document.hidden || reducedMotion.matches) return;
-          if (timestamp - lastFrame < 30) { raf=requestAnimationFrame(animate); return; }
-          const dt = lastFrame ? Math.min(.05,(timestamp-lastFrame)/1000) : .016;
-          lastFrame = timestamp; elapsed += dt;
-          tilt.x += (targetTilt.x-tilt.x)*.035; tilt.y += (targetTilt.y-tilt.y)*.035;
-          if (scene !== "home" && elapsed >= sceneEndElapsed) scene = "home";
-          if (scene === "success" && elapsed < sceneEndElapsed && Math.random() < (compact ? 0.22 : 0.3)) {
-            const card = document.querySelector("#resultView .paper-card");
-            const rect = card && card.getBoundingClientRect();
-            const cx = rect && rect.width ? rect.left+rect.width/2 : width*.5;
-            const top = rect && rect.width ? Math.max(36,rect.top-26) : height*.35;
-            addParticle(cx+rand(-Math.min(120,width*.3),Math.min(120,width*.3)),top-rand(24,100),"star",{
-              vx:rand(-10,10),vy:rand(14,35),life:rand(1.2,2.2),size:rand(1.8,3.2),color:"#F8DE91"
-            });
-          } else if (scene === "notSelected" && elapsed < sceneEndElapsed && Math.random() < .2) {
-            addParticle(rand(width*.25,width*.75),height*rand(.55,.88),"dust",{
-              vx:rand(-8,8),vy:rand(-30,-12),life:rand(1.3,2.4),size:rand(1.1,2.5),color:"#EADBAF"
-            });
-          }
-          if (elapsed > nextMeteorAt && scene === "home") {
-            const burst = Math.random()<.13 ? (Math.random()<.5?2:3) : 1;
-            for(let i=0;i<burst;i++) {
-              const target=getBethlehemPoint(), sx=rand(width*.52,width*1.08), sy=rand(-height*.08,height*.46);
-              const toward=Math.random()<.62, angle=rand(2.1,2.75), distance=rand(compact?150:230,compact?260:460);
-              launchMeteor(sx,sy,toward?target.x+rand(-15,15):sx+Math.cos(angle)*distance,toward?target.y+rand(-8,8):sy+Math.sin(angle)*distance,{
-                length:rand(compact?55:85,compact?120:220),duration:rand(.7,1.6),alpha:rand(.7,1)
-              });
-            }
-            nextMeteorAt=elapsed+rand(10,23);
-          }
-          draw(elapsed,dt);
-          raf=requestAnimationFrame(animate);
-        }
-        function start() {
-          if (reducedMotion.matches) { draw(elapsed,0); return; }
-          if (!document.hidden && !raf) { lastFrame=0; raf=requestAnimationFrame(animate); }
-        }
-        function stop() { if(raf) cancelAnimationFrame(raf); raf=0; lastFrame=0; }
-        function updateTilt(x,y) { targetTilt.x=clamp(x,-1,1); targetTilt.y=clamp(y,-1,1); }
-        function playBell() {
-          try {
-            const AudioCtor=window.AudioContext||window.webkitAudioContext;
-            if(!AudioCtor) return;
-            if(!audioContext) audioContext=new AudioCtor();
-            if(audioContext.state==="suspended") audioContext.resume();
-            const now=audioContext.currentTime;
-            [880,1320].forEach((frequency,index)=>{
-              const osc=audioContext.createOscillator(), gain=audioContext.createGain();
-              osc.type="sine"; osc.frequency.value=frequency;
-              gain.gain.setValueAtTime(.0001,now);
-              gain.gain.exponentialRampToValueAtTime(index ? 0.035 : 0.05,now+.025);
-              gain.gain.exponentialRampToValueAtTime(.0001,now+1.15+index*.15);
-              osc.connect(gain); gain.connect(audioContext.destination);
-              osc.start(now); osc.stop(now+1.4+index*.15);
-            });
-          } catch (_) {}
-        }
-        function setSound(value) {
-          soundEnabled=value;
-          if(soundEnabled) {
-            try {
-              const AudioCtor=window.AudioContext||window.webkitAudioContext;
-              if(AudioCtor&&!audioContext) audioContext=new AudioCtor();
-              if(audioContext&&audioContext.state==="suspended") audioContext.resume();
-            } catch (_) {}
-          }
-        }
-        function setHaptics(value) { hapticEnabled=value&&("vibrate" in navigator); }
-        function reset() { scene="home"; sceneEndElapsed=0; flashUntil=0; particles=[]; meteors=[]; start(); }
-        function showResult(notSelected) {
-          scene=notSelected?"notSelected":"success";
-          sceneEndElapsed=elapsed+(notSelected?4.4:6.2);
-          flashUntil=performance.now()+(notSelected?500:1700);
-          const card=document.querySelector("#resultView .paper-card");
-          const rect=card&&card.getBoundingClientRect();
-          const originX=rect&&rect.width?rect.left+rect.width/2:width*.5;
-          const originY=rect&&rect.width?Math.max(35,rect.top-85):height*.25;
-          if(!notSelected) {
-            for(let i=0;i<(compact?28:52);i++) {
-              addParticle(originX+rand(-Math.min(130,width*.32),Math.min(130,width*.32)),originY+rand(-30,20),"star",{
-                vx:rand(-12,12),vy:rand(22,54),life:rand(1.2,2.6),size:rand(1.5,3.2),color:Math.random()<.22?"#FFF7D5":"#F8DE91"
-              });
-            }
-            if(soundEnabled) playBell();
-            if(hapticEnabled&&navigator.vibrate) navigator.vibrate(24);
-          } else {
-            for(let i=0;i<(compact?12:24);i++) {
-              addParticle(rand(width*.25,width*.75),rand(height*.62,height*.86),"dust",{
-                vx:rand(-9,9),vy:rand(-35,-16),life:rand(1.5,2.8),size:rand(1,2.2),color:"#EADBAF"
-              });
-            }
-            launchMeteor(width*.84,Math.max(55,originY-40),width*.43,Math.max(110,originY+90),{duration:2.6,length:compact?76:118,alpha:.58});
-            if(hapticEnabled&&navigator.vibrate) navigator.vibrate(14);
-          }
-          start();
-        }
-        function orientationHandler(event) {
-          if(event.gamma==null||event.beta==null) return;
-          updateTilt(clamp(event.gamma/35,-1,1),clamp((event.beta-35)/45,-1,1));
+
+          drawStaticSky();
+          draw(0);
         }
 
-        seedSky(); resize(); start();
-        window.addEventListener("resize",resize,{passive:true});
-        window.addEventListener("scroll",()=>{if(reducedMotion.matches) draw(elapsed,0);},{passive:true});
-        document.addEventListener("visibilitychange",()=>{root.classList.toggle("sky-paused",document.hidden);if(document.hidden) stop(); else start();});
-        reducedMotion.addEventListener?.("change",()=>{stop();if(reducedMotion.matches)draw(elapsed,0);else start();});
-        root.addEventListener("pointermove",event=>{
-          pointer={x:event.clientX,y:event.clientY,active:event.pointerType==="mouse"};
-          if(event.pointerType==="mouse") updateTilt((event.clientX/width-.5)*2,(event.clientY/height-.5)*2);
-          const focal=document.querySelector(".nativity-star");
-          if(focal&&event.pointerType==="mouse") {
-            const r=focal.getBoundingClientRect();
-            focal.classList.toggle("is-hovered",event.clientX>=r.left-12&&event.clientX<=r.right+12&&event.clientY>=r.top-12&&event.clientY<=r.bottom+12);
+        function drawTwinkleStars(time) {
+          for (const star of twinkleStars) {
+            const x = star.x * width;
+            const y = star.y * height;
+            const pulse = .72 + .28 * Math.sin(time * star.speed + star.phase);
+            const alpha = star.alpha * pulse;
+            const color = starColor(star);
+
+            ctx.globalAlpha = alpha * .2;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(x, y, star.radius * 2.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.arc(x, y, star.radius, 0, Math.PI * 2);
+            ctx.fill();
           }
-        },{passive:true});
-        root.addEventListener("pointerleave",()=>{pointer.active=false;updateTilt(0,0);document.querySelector(".nativity-star")?.classList.remove("is-hovered");},{passive:true});
-        root.addEventListener("pointerdown",event=>{
-          if(!document.getElementById("homeView")?.classList.contains("active")) return;
-          if(event.target.closest("button,a,input,textarea,select,.paper-card,.role-card")) return;
-          requestWish(event.clientX,event.clientY);
-          flashUntil=performance.now()+750;
-          const Orientation=window.DeviceOrientationEvent;
-          if(Orientation&&typeof Orientation.requestPermission==="function") {
-            Orientation.requestPermission().then(permission=>{
-              if(permission==="granted") window.addEventListener("deviceorientation",orientationHandler,{passive:true});
-            }).catch(()=>{});
-          }
-        },{passive:true});
-        if(!window.DeviceOrientationEvent||typeof window.DeviceOrientationEvent.requestPermission!=="function") {
-          window.addEventListener("deviceorientation",orientationHandler,{passive:true});
+          ctx.globalAlpha = 1;
         }
-        return {showResult,setSound,setHaptics,requestWish,reset};
+
+        function startMeteor() {
+          const path = meteorPaths[nextPathIndex % meteorPaths.length];
+          nextPathIndex += 1;
+          meteor = { path, age: 0, duration: rand(1.25, 1.6) };
+        }
+
+        function drawMeteor(dt) {
+          if (!meteor) return;
+          meteor.age += dt;
+
+          const progress = clamp(meteor.age / meteor.duration, 0, 1);
+          const eased = progress * progress * (3 - 2 * progress);
+          const path = meteor.path;
+          const sx = path.sx * width, sy = path.sy * height;
+          const ex = path.ex * width, ey = path.ey * height;
+          const x = sx + (ex - sx) * eased;
+          const y = sy + (ey - sy) * eased;
+          const dx = ex - sx, dy = ey - sy;
+          const length = Math.hypot(dx, dy) || 1;
+          const tailLength = compact ? 58 : 86;
+          const tx = x - dx / length * tailLength;
+          const ty = y - dy / length * tailLength;
+          const fade = Math.min(1, progress * 7) * Math.min(1, (1 - progress) * 4);
+
+          // A clean two-stroke tail; no particles, bursts, or per-frame glow filters.
+          ctx.save();
+          ctx.globalAlpha = fade * .48;
+          ctx.strokeStyle = "#F8DE91";
+          ctx.lineWidth = compact ? 2.2 : 2.8;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+
+          ctx.globalAlpha = fade;
+          ctx.strokeStyle = "#FFF9E8";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.beginPath();
+          ctx.arc(x, y, 1.65, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          if (progress >= 1) {
+            meteor = null;
+            nextMeteorAt = elapsed + rand(10, 16);
+          }
+        }
+
+        function draw(dt = 0) {
+          ctx.clearRect(0, 0, width, height);
+          ctx.drawImage(baseCanvas, 0, 0, width, height);
+          drawTwinkleStars(elapsed);
+          drawMeteor(dt);
+        }
+
+        function animate(timestamp) {
+          raf = 0;
+          if (document.hidden || reducedMotion.matches || !isHomeView) return;
+          if (timestamp - lastFrame < frameInterval) {
+            raf = requestAnimationFrame(animate);
+            return;
+          }
+
+          const dt = lastFrame ? Math.min(.06, (timestamp - lastFrame) / 1000) : .016;
+          lastFrame = timestamp;
+          elapsed += dt;
+
+          if (!meteor && elapsed >= nextMeteorAt) startMeteor();
+          draw(dt);
+          raf = requestAnimationFrame(animate);
+        }
+
+        function start() {
+          if (reducedMotion.matches) {
+            draw(0);
+            return;
+          }
+          if (!document.hidden && isHomeView && !raf) {
+            lastFrame = 0;
+            raf = requestAnimationFrame(animate);
+          }
+        }
+
+        function stop() {
+          if (raf) cancelAnimationFrame(raf);
+          raf = 0;
+          lastFrame = 0;
+        }
+
+        function setView(viewName) {
+          isHomeView = viewName === "home";
+          if (isHomeView) {
+            start();
+          } else {
+            stop();
+            meteor = null;
+            draw(0);
+          }
+        }
+
+        function reset() {
+          isHomeView = true;
+          elapsed = 0;
+          meteor = null;
+          nextMeteorAt = rand(7, 11);
+          start();
+        }
+
+        function showResult() {
+          meteor = null;
+          draw(0);
+        }
+
+        seedSky();
+        resize();
+        start();
+
+        window.addEventListener("resize", () => {
+          resize();
+          start();
+        }, { passive: true });
+
+        document.addEventListener("visibilitychange", () => {
+          root.classList.toggle("sky-paused", document.hidden);
+          if (document.hidden) stop();
+          else start();
+        });
+
+        reducedMotion.addEventListener?.("change", () => {
+          stop();
+          if (reducedMotion.matches) draw(0);
+          else start();
+        });
+
+        return { showResult, reset, setView };
       }
 
       const skyFX = initSkyCanvas();
@@ -1188,6 +1097,7 @@
 
       function showView(viewName) {
         if (viewName === "home") skyFX.reset();
+        else skyFX.setView(viewName);
         Object.entries(views).forEach(([name, element]) => {
           element.classList.toggle("active", name === viewName);
           element.setAttribute("aria-hidden", name === viewName ? "false" : "true");
@@ -1313,22 +1223,6 @@
         window.requestAnimationFrame(() => skyFX.showResult(notSelected));
       }
 
-
-      const soundToggle=document.getElementById("soundToggle");
-      const hapticToggle=document.getElementById("hapticToggle");
-      if(!("vibrate" in navigator)) hapticToggle.hidden=true;
-      soundToggle.addEventListener("click",()=>{
-        const enabled=soundToggle.getAttribute("aria-pressed")!=="true";
-        soundToggle.setAttribute("aria-pressed",String(enabled));
-        soundToggle.textContent=enabled?"♫ Chuông: Bật":"♫ Chuông: Tắt";
-        skyFX.setSound(enabled);
-      });
-      hapticToggle.addEventListener("click",()=>{
-        const enabled=hapticToggle.getAttribute("aria-pressed")!=="true";
-        hapticToggle.setAttribute("aria-pressed",String(enabled));
-        hapticToggle.textContent=enabled?"✧ Rung: Bật":"✧ Rung: Tắt";
-        skyFX.setHaptics(enabled);
-      });
 
       document.getElementById("openBook").addEventListener("click", () => showView("lookup"));
       document.getElementById("navLookup").addEventListener("click", () => showView("lookup"));
