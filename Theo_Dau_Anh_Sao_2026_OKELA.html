@@ -80,6 +80,50 @@
       opacity: var(--site-decoration-opacity);
       z-index: -1;
     }
+    .milky-way-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: var(--site-decoration-opacity);
+      z-index: -1;
+      mix-blend-mode: screen;
+    }
+    .milky-way-layer::before,
+    .milky-way-layer::after {
+      content: "";
+      position: absolute;
+      left: -18%;
+      width: 136%;
+      border-radius: 50%;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 18% 50%, rgba(255,255,255,.045), transparent 44%),
+        radial-gradient(ellipse at 52% 50%, rgba(235,242,255,.16), transparent 63%),
+        radial-gradient(ellipse at 84% 48%, rgba(255,255,255,.065), transparent 47%),
+        linear-gradient(90deg, transparent, rgba(237,244,255,.055) 22%, rgba(255,255,255,.12) 52%, rgba(232,240,255,.05) 78%, transparent);
+      filter: blur(27px);
+    }
+    .milky-way-layer::before {
+      top: 20%;
+      height: 17%;
+      transform: rotate(-17deg);
+      animation: milkyWayDrift 38s ease-in-out infinite alternate;
+    }
+    .milky-way-layer::after {
+      top: 32%;
+      left: -12%;
+      width: 124%;
+      height: 12%;
+      opacity: .62;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(255,255,255,.08), transparent 48%),
+        radial-gradient(ellipse at 68% 50%, rgba(224,236,255,.11), transparent 58%),
+        linear-gradient(90deg, transparent, rgba(241,246,255,.07) 34%, rgba(255,255,255,.09) 60%, transparent);
+      filter: blur(34px);
+      transform: rotate(-14deg);
+      animation: milkyWayDriftSoft 52s ease-in-out -13s infinite alternate;
+    }
     .sky-depth {
       position: absolute;
       inset: 0;
@@ -523,6 +567,34 @@
     .result-header .section-kicker { justify-content: center; }
     .result-header h2 { margin-bottom: 8px; }
     .result-name { font-family: var(--site-font-heading); font-size: clamp(24px, 3.8vw, 32px); color: light-dark(var(--pine-soft), #F8DE91); line-height: 1.3; overflow-wrap: anywhere; }
+    .result-name.name-reveal {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      isolation: isolate;
+    }
+    .result-name .name-letter {
+      display: inline-block;
+      opacity: 0;
+      transform-origin: 50% 78%;
+      text-shadow: 0 0 12px rgba(248,222,145,.18);
+      animation: nameLetterReveal .64s cubic-bezier(.2,.8,.2,1) both;
+      will-change: opacity, transform, filter;
+    }
+    .result-name.name-reveal::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: -5%;
+      bottom: -5%;
+      left: -28%;
+      width: 22%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), rgba(255,255,255,.78), rgba(255,255,255,.12), transparent);
+      filter: blur(1.5px);
+      transform: skewX(-20deg);
+      animation: nameShine 1.12s ease-out .25s both;
+    }
     .result-meta { margin-top: 9px; font-size: 14px; color: light-dark(var(--muted), #AEBBAE); }
     .result-congrats { margin: 0 0 18px; text-align: center; color: light-dark(var(--red), #F0B9A8); font-family: var(--site-font-heading); font-size: clamp(22px, 3.4vw, 29px); }
     .not-selected-panel { max-width: 680px; margin: 0 auto; border: 1px solid light-dark(#DED4BE, #536557); background: light-dark(#FFFCF4, #10271F); border-radius: 16px; padding: 24px; color: light-dark(#465747, #D5DFD0); line-height: 1.75; text-align: center; }
@@ -604,6 +676,24 @@
     @keyframes resultPaperBloom { 0% { opacity: .72; transform: scale(.965); box-shadow: 0 0 0 rgba(248,222,145,0); } 68% { opacity: 1; transform: scale(1.008); box-shadow: 0 0 42px rgba(248,222,145,.19); } 100% { opacity: 1; transform: scale(1); box-shadow: 0 20px 55px rgba(0,0,0,.12), 0 0 0 1px rgba(248,222,145,.025); } }
     @keyframes resultRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes congratsPop { 0% { opacity: 0; transform: scale(.84); } 72% { opacity: 1; transform: scale(1.045); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes nameLetterReveal {
+      0% { opacity: 0; transform: translateY(.38em) rotateX(-42deg); filter: blur(3px); }
+      70% { opacity: 1; transform: translateY(-.045em) rotateX(4deg); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); }
+    }
+    @keyframes nameShine {
+      0% { left: -28%; opacity: 0; }
+      16% { opacity: .85; }
+      100% { left: 122%; opacity: 0; }
+    }
+    @keyframes milkyWayDrift {
+      from { opacity: .56; transform: translate3d(-1.2%, -1%, 0) rotate(-17deg) scale(1); }
+      to { opacity: 1; transform: translate3d(1.4%, 2%, 0) rotate(-16deg) scale(1.035); }
+    }
+    @keyframes milkyWayDriftSoft {
+      from { opacity: .35; transform: translate3d(1%, 1%, 0) rotate(-14deg) scale(1); }
+      to { opacity: .78; transform: translate3d(-1.2%, -1.4%, 0) rotate(-13deg) scale(1.04); }
+    }
     @keyframes roleReveal { 0% { opacity: 0; transform: translateY(20px) scale(.96); } 75% { opacity: 1; transform: translateY(-2px) scale(1.008); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     #resultView.result-arrival .paper-card { animation: resultPaperBloom .85s cubic-bezier(.2,.8,.2,1) both; }
     #resultView.result-arrival .result-header { animation: resultRise .68s cubic-bezier(.2,.8,.2,1) .05s both; }
@@ -658,6 +748,7 @@
 </head>
 <body>
   <div class="app-root" id="appRoot" data-sites-preview-theme="custom">
+    <div class="milky-way-layer decorative-only" aria-hidden="true"></div>
     <div class="stars-layer decorative-only" aria-hidden="true" id="starsLayer">
       <span class="star-dot" style="left:55.5%;top:4.4%;animation-delay:-3.39s"></span>
       <span class="star-dot star-tiny" style="left:22.9%;top:5.9%;animation-delay:-2.4s"></span>
@@ -964,12 +1055,41 @@
         errorBox.classList.remove("show");
       }
 
+      function revealResultName(element, value) {
+        const fullName = String(value ?? "");
+        element.classList.remove("name-reveal");
+        element.replaceChildren();
+        element.setAttribute("aria-label", fullName);
+        if (!fullName) return;
+
+        const segments = typeof Intl !== "undefined" && typeof Intl.Segmenter === "function"
+          ? Array.from(new Intl.Segmenter("vi", { granularity: "grapheme" }).segment(fullName), item => item.segment)
+          : Array.from(fullName);
+
+        let letterIndex = 0;
+        segments.forEach(segment => {
+          if (/^\\s+$/u.test(segment)) {
+            element.appendChild(document.createTextNode(segment));
+            return;
+          }
+          const letter = document.createElement("span");
+          letter.className = "name-letter";
+          letter.setAttribute("aria-hidden", "true");
+          letter.textContent = segment;
+          letter.style.animationDelay = `${0.1 + letterIndex * 0.045}s`;
+          element.appendChild(letter);
+          letterIndex += 1;
+        });
+
+        element.classList.add("name-reveal");
+      }
+
       function renderResult(record) {
         const resultView = views.result;
         resultView.classList.remove("result-arrival");
         void resultView.offsetWidth;
         resultView.classList.add("result-arrival");
-        document.getElementById("resultName").textContent = record.fullName;
+        revealResultName(document.getElementById("resultName"), record.fullName);
         document.getElementById("resultMeta").textContent = `SBD: ${record.sbd}`;
         const assignments = Array.isArray(record.assignments) && record.assignments.length
           ? record.assignments
