@@ -11,12 +11,14 @@
             "id": "8a8b37fd23c38c75",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "LogoXD.jpg"
+                "file": "04_NeoVim/CheatSheet.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-image",
-              "title": "LogoXD"
+              "icon": "lucide-file",
+              "title": "CheatSheet"
             }
           }
         ],
@@ -208,10 +210,12 @@
   },
   "active": "8a8b37fd23c38c75",
   "lastOpenFiles": [
+    "Mong muốn.md",
+    "Thư ngỏ.md",
+    "LogoXD.jpg",
     "04_NeoVim/PlaceToGo.md",
     "04_NeoVim/diagnostic.sh",
     "04_NeoVim/CheatSheet.md",
-    "LogoXD.jpg",
     "Chưa đặt tên.md",
     "04_NeoVim",
     "Chưa đặt tên 1.md",
@@ -219,9 +223,7 @@
     "Chưa đặt tên",
     "Creepie.md",
     "GIÁO TRÌNH CHỦ NGHĨA XÃ HỘI KHOA HỌC (K-2021)-trang.pdf",
-    "Thư ngỏ.md",
     "Makedown_Sample.md",
-    "Mong muốn.md",
     "PLDC.md",
     "SS004_JD.md",
     "TaiLieuTongHop.pdf",
