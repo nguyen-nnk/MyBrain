@@ -11,14 +11,12 @@
             "id": "8a8b37fd23c38c75",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "04_NeoVim/PlaceToGo.md",
-                "mode": "source",
-                "source": false
+                "file": "LogoXD.jpg"
               },
-              "icon": "lucide-file",
-              "title": "PlaceToGo"
+              "icon": "lucide-image",
+              "title": "LogoXD"
             }
           }
         ],
@@ -210,10 +208,10 @@
   },
   "active": "8a8b37fd23c38c75",
   "lastOpenFiles": [
+    "04_NeoVim/PlaceToGo.md",
     "04_NeoVim/diagnostic.sh",
     "04_NeoVim/CheatSheet.md",
     "LogoXD.jpg",
-    "04_NeoVim/PlaceToGo.md",
     "Chưa đặt tên.md",
     "04_NeoVim",
     "Chưa đặt tên 1.md",
@@ -237,7 +235,6 @@
     "01_LOW_LEVEL/KNOWLEGDE BASEMENT/11. Calling Convention & ABI.md",
     "Theo_Dau_Anh_Sao_OKELA.html",
     "Theo_Dau_Anh_Sao.html",
-    "00_TEAMQ_PRINT/TaiLieuTongHop.txt",
     "GABRIEL/internal/README.md",
     "GABRIEL/*Cheat_Sheet.md",
     "GABRIEL/G4br13l_Investigation.md",
