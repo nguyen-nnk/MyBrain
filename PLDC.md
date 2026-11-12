@@ -1,1 +1,0 @@
-![[196_Nhan_Dinh_PLDC_Hieu_Dinh 1]]
