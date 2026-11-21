@@ -3,47 +3,46 @@
 
 #include <cstddef>
 
-// A small, header-only rotation module for 4x4 Tetrominoes.
-// The board must contain only fixed blocks (the active block has been erased).
 namespace tetris {
 
-// Returns true if rotation succeeded. On failure, shape is not modified.
-// (x, y) is the top-left corner of the 4x4 shape in board coordinates.
-// The outermost board cells are treated as walls, matching CodeTetris.cpp.
+// Xoay khối 4x4 sang phải 90 độ.
+// Trước khi gọi, cần xóa khối đang rơi khỏi board.
+// Nếu không xoay được thì giữ nguyên khối và trả về false.
 template <std::size_t Height, std::size_t Width>
 bool tryRotateClockwise(char (&shape)[4][4],
                         const char (&board)[Height][Width],
                         int x, int y) {
     char rotated[4][4];
 
-    // 90 degrees clockwise: (row, col) -> (col, 3 - row).
-    for (int row = 0; row < 4; ++row) {
-        for (int col = 0; col < 4; ++col) {
-            rotated[col][3 - row] = shape[row][col];
+    // Tạo hình sau khi xoay.
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            rotated[j][3 - i] = shape[i][j];
         }
     }
 
-    // Validate ALL occupied cells before changing the active shape.
-    for (int row = 0; row < 4; ++row) {
-        for (int col = 0; col < 4; ++col) {
-            if (rotated[row][col] == ' ') continue;
+    // Kiểm tra các ô của hình mới có vướng tường hoặc khối khác không.
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            if (rotated[i][j] == ' ') continue;
 
-            const int boardX = x + col;
-            const int boardY = y + row;
-            if (boardX < 1 || boardX >= static_cast<int>(Width) - 1 ||
-                boardY < 1 || boardY >= static_cast<int>(Height) - 1) {
+            int xt = x + j;
+            int yt = y + i;
+
+            if (xt < 1 || xt >= static_cast<int>(Width) - 1 ||
+                yt < 1 || yt >= static_cast<int>(Height) - 1) {
                 return false;
             }
-            if (board[boardY][boardX] != ' ') {
+            if (board[yt][xt] != ' ') {
                 return false;
             }
         }
     }
 
-    // Commit: the rotated shape is known to fit.
-    for (int row = 0; row < 4; ++row) {
-        for (int col = 0; col < 4; ++col) {
-            shape[row][col] = rotated[row][col];
+    // Hợp lệ thì cập nhật hình đang rơi.
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            shape[i][j] = rotated[i][j];
         }
     }
     return true;
