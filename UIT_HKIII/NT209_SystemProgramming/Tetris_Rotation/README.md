@@ -1,7 +1,6 @@
 # Tetris — Module xoay Tetromino (`Rotation.h`)
 
-> Mini-task NT209: Xoay Tetromino 90° theo chiều kim đồng hồ, tách riêng khỏi source game.  
-> Căn cứ tích hợp: `CodeTetris.cpp` của nhóm, với `board[20][15]`, `blocks[][4][4]`, `x`, `y`, `b`, `boardDelBlock()`, `block2Board()`, `canMove()`.
+> Mini-task: Xoay Tetromino 90° theo chiều kim đồng hồ, tách riêng khỏi source game.  
 
 ## 1. Cấu trúc và API
 
