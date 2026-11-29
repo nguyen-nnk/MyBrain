@@ -1,0 +1,8 @@
+/benchmark
+/benchmark_san
+__pycache__/
+.DS_Store
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
