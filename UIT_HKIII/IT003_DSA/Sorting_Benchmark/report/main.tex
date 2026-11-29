@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{fontspec,graphicx,booktabs,longtable,array,amsmath,xcolor,hyperref,fancyhdr}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\definecolor{navy}{HTML}{17334B}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy}
+\pagestyle{fancy}\fancyhf{}\lhead{\small IT003.R12 | Sorting Benchmark}\rhead{\small UIT}\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}\centering
+{\large ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\par TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\par}
+\vspace{25mm}{\color{navy}\rule{\textwidth}{1.5pt}}\vspace{8mm}
+{\Huge\bfseries SORTING BENCHMARK\par}\vspace{5mm}
+{\Large Phân tích thực nghiệm năm thuật toán sắp xếp\par}\vspace{3mm}
+{\large Data Structures and Algorithms\par}\vspace{8mm}{\color{navy}\rule{\textwidth}{1.5pt}}\vspace{18mm}
+\begin{tabular}{rl}Môn học:& IT003 -- Cấu trúc dữ liệu và giải thuật\\Lớp:& IT003.R12\\Giảng viên:& ThS. Nguyễn Thị Ngọc Diễm\\Sinh viên:& Nguyễn Nhật Khôi Nguyên\\MSSV:& 25521247\\\end{tabular}
+\vfill {\large TP. Hồ Chí Minh, 2026}\end{titlepage}
+\renewcommand{\contentsname}{Mục lục}\tableofcontents\newpage
+\section{Giới thiệu}
+Bài tập yêu cầu thống kê thời gian chạy của Selection Sort, Insertion Sort, Heap Sort, Quick Sort và Merge Sort trên ít nhất 20 mảng ngẫu nhiên. Mục tiêu là đối chiếu độ phức tạp lý thuyết với thời gian thực thi, đồng thời khảo sát ảnh hưởng của thứ tự và mức trùng lặp của dữ liệu. Nghiên cứu gồm 21 kích thước random theo đề và 15 bộ dữ liệu bổ sung, tổng cộng 36 bộ.
+
+Hai câu hỏi trọng tâm: thời gian tăng ra sao khi kích thước mảng tăng, và đặc điểm đầu vào ảnh hưởng như thế nào tới từng cách sắp xếp? Không giả định trước thuật toán thắng tuyệt đối; mỗi kết luận dựa trên phiên bản cài đặt và môi trường đo cụ thể.
+\section{Cơ sở lý thuyết}
+\subsection{Selection Sort}
+Tại bước $i$, tìm phần tử nhỏ nhất trong đoạn chưa sắp xếp rồi đổi chỗ với $a_i$. Invariant: prefix đã chứa đúng $i$ phần tử nhỏ nhất theo thứ tự. Số phép so sánh cố định là $\sum_{i=1}^{n-1}i=n(n-1)/2$, không phụ thuộc thứ tự ban đầu. Chỉ tối đa $n-1$ lần đổi chỗ; bộ nhớ phụ $O(1)$. Thuật toán không ổn định vì phép đổi chỗ có thể đảo vị trí của hai khóa bằng nhau.
+\subsection{Insertion Sort}
+Duy trì prefix đã sắp xếp; lấy khóa tiếp theo, dịch các phần tử lớn hơn về phải rồi chèn vào chỗ trống. Nếu $I$ là số nghịch thế, số phép dịch bằng $I$ và thời gian là $\Theta(n+I)$. Mảng tăng dần có $I=0$; mảng giảm dần với khóa phân biệt có $I=n(n-1)/2$. Với hoán vị ngẫu nhiên của các khóa phân biệt, kỳ vọng $I=n(n-1)/4$. Ổn định vì chỉ dịch khi lớn hơn khóa.
+\subsection{Heap Sort}
+Xây max-heap từ dưới lên, sau đó chuyển root lớn nhất về cuối đoạn và sift-down phần tử thay thế. Invariant: suffix chứa các phần tử lớn nhất đã đúng vị trí, phần còn lại là max-heap. Xây heap $O(n)$ vì tổng chiều cao các node là $O(n)$; mỗi lần lấy root tốn tối đa $O(\log n)$. Phiên bản sift-down lặp dùng $O(1)$ bộ nhớ phụ. Dữ liệu toàn bằng nhau có thể chạy tuyến tính do dừng sớm.
+\subsection{Quick Sort}
+Phiên bản này chọn giá trị ở giữa làm pivot và partition ba miền: nhỏ hơn, bằng, lớn hơn pivot. Sau đó xử lý hai miền ngoài; miền bằng đã đúng vị trí tương đối theo khóa. Khi phân hoạch cân bằng, $T(n)=2T(n/2)+\Theta(n)$; trường hợp lệch cực độ với khóa phân biệt dẫn đến $\Theta(n^2)$. Đệ quy vào miền nhỏ, dùng vòng lặp cho miền lớn để giới hạn stack $O(\log n)$ cả worst case. Với toàn khóa bằng nhau, chỉ cần một lần partition tuyến tính. Không ổn định.
+\subsection{Merge Sort}
+Chia mảng thành hai nửa, sắp xếp đệ quy rồi trộn hai dãy đã tăng dần. Công thức $T(n)=2T(n/2)+\Theta(n)$ cho $\Theta(n\log n)$ ở mọi trường hợp của phiên bản này. Mảng phụ kích thước $n$ cấp phát một lần; khi bằng khóa, ưu tiên nửa trái nên ổn định. Stack đệ quy $O(\log n)$, tổng bộ nhớ phụ $O(n)$.
+\subsection{Bảng so sánh}
+\begin{center}\small\begin{tabular}{lccccc}\toprule
+Thuật toán & Best & Average* & Worst & Space & Stable\\\midrule
+Selection & $\Theta(n^2)$ & $\Theta(n^2)$ & $\Theta(n^2)$ & $O(1)$ & Không\\
+Insertion & $\Theta(n)$ & $\Theta(n^2)$ & $\Theta(n^2)$ & $O(1)$ & Có\\
+Heap & $\Theta(n)$ & $\Theta(n\log n)$ & $\Theta(n\log n)$ & $O(1)$ & Không\\
+Quick & $\Theta(n)$ & $\Theta(n\log n)$ & $\Theta(n^2)$ & $O(\log n)$ & Không\\
+Merge & $\Theta(n\log n)$ & $\Theta(n\log n)$ & $\Theta(n\log n)$ & $O(n)$ & Có\\\bottomrule
+\end{tabular}\end{center}
+* Average giả định khóa phân biệt với thứ tự ngẫu nhiên; best Heap và Quick tính cả đầu vào toàn bằng nhau. Space không tính mảng input, bản sao benchmark hay reference.
+\section{Phương pháp thực nghiệm}
+\subsection{Dữ liệu}
+21 kích thước từ 100 tới 1.000.000 theo bảng đề. Mỗi mảng random lấy số nguyên phân bố đều trong $[-10^9,10^9]$, dùng Python Random (Mersenne Twister) với seed $42+n$. Các file có dòng đầu là $n$, sau đó là $n$ số nguyên cách nhau bằng khoảng trắng. Manifest lưu seed và SHA-256 của từng file. Với $n=1.000,10.000,100.000$, sinh thêm sorted, reverse, nearly sorted (hoán đổi cặp liền kề $\lfloor n/100\rfloor$ lần), duplicates (16 khóa), equal (mọi khóa bằng 7).
+\subsection{Môi trường}
+\input{environment.tex}
+\subsection{Đo thời gian và kiểm tra}
+C++17, single-thread, build tối ưu O2. Mỗi process đọc lại file, tạo reference bằng std::sort và bản sao làm việc; chỉ gọi hàm sorting giữa hai thời điểm steady\_clock. Thời gian tạo reference, đọc file, sao chép, kiểm chứng và xuất dữ liệu không tính vào thời gian sorting. Chi phí cấp phát buffer bên trong Merge Sort được tính. Kết quả phải bằng reference, bảo đảm thứ tự và không làm mất phần tử. Bộ test riêng gồm 9 edge cases và 300 mảng random nhỏ: 1.545 phép kiểm tra.
+
+\input{runconfig.tex}
+
+Timeout áp dụng cho toàn process (bao gồm I/O và validation), không phải một phép đo chính xác của thời gian sorting. Ký hiệu TO nghĩa là vượt giới hạn process, không phải thời gian hoàn tất. Từng lượt chạy được lưu trong raw\_results.csv; bảng tổng hợp dùng median của các lượt hoàn thành đủ kế hoạch. Thứ tự thuật toán được xáo trộn có seed theo kích thước. Các process chạy tuần tự, không benchmark song song.
+\section{Kiến trúc chương trình}
+\begin{tabular}{p{.35\linewidth}p{.58\linewidth}}\toprule
+Module & Vai trò\\\midrule
+\texttt{src/sorting.cpp} & Cài đặt độc lập năm thuật toán.\\
+\texttt{src/main.cpp} & Đọc input, kiểm thử, đo và xác minh kết quả.\\
+\texttt{scripts/generate.py} & Sinh dữ liệu và manifest.\\
+\texttt{scripts/run.py} & Điều phối process, timeout, CSV.\\
+\texttt{scripts/plot.py} & Vẽ biểu đồ log-log và input sensitivity.\\
+\texttt{scripts/report.py} & Sinh bảng LaTeX và tóm tắt từ CSV.\\\bottomrule\end{tabular}
+\section{Kết quả thực nghiệm}
+\subsection{Scalability: dữ liệu random}
+Đơn vị: giây. TO = timeout process; ERR = lỗi; dấu -- = chưa đo. Số liệu được trích trực tiếp từ CSV, làm tròn 6 chữ số thập phân.
+\begin{center}\small\setlength{\tabcolsep}{5pt}\begin{tabular}{rrrrrr}\toprule
+$n$ & Selection & Insertion & Heap & Quick & Merge\\\midrule
+\input{table_random.tex}\end{tabular}\end{center}
+\par\noindent\includegraphics[width=\linewidth]{../results/figures/scalability.pdf}
+\par{\small Hình 1. Thời gian sorting theo kích thước (log-log). Dấu x tại giới hạn process chỉ biểu thị timeout; không phải thời gian sorting.}
+\newpage
+\subsection{Nhóm thuật toán hiệu quả}
+\par\noindent\includegraphics[width=\linewidth]{../results/figures/efficient.pdf}
+\par{\small Hình 2. Heap, Quick và Merge trên cùng các mảng random.}
+\subsection{Nhận xét định lượng}
+\input{findings.tex}
+\subsection{Giải thích}
+Selection thực hiện số phép so sánh bậc hai bất kể thứ tự; Insertion thực hiện số phép dịch phụ thuộc số nghịch thế. Điều này giải thích khả năng Insertion tăng tốc mạnh trên dữ liệu sorted hoặc nearly sorted. Heap, Quick và Merge có trung bình bậc $n\log n$ nhưng khác hằng số, số lần ghi, cách truy cập bộ nhớ và chi phí partition/merge. Heap truy cập các vị trí cha--con xa nhau; Merge duyệt các đoạn liên tiếp nhưng cần buffer; Quick partition tại chỗ. Các yếu tố cache và branch prediction là giả thuyết giải thích, chưa đo hardware counters nên không khẳng định quan hệ nhân quả. Quick ba miền tránh xử lý lại khóa bằng nhau, nhưng pivot giữa không đảm bảo tránh worst case.
+\newpage
+\subsection{Input sensitivity}
+\begin{center}\scriptsize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+Dữ liệu & $n$ & Selection & Insertion & Heap & Quick & Merge\\\midrule
+\input{table_sensitivity.tex}\end{tabular}\end{center}
+\par\noindent\includegraphics[width=\linewidth]{../results/figures/sensitivity_1000.pdf}
+\par{\small Hình 3. So sánh phân bố đầu vào ở n = 1.000. Trục thời gian logarithm.}
+\newpage
+\par\noindent\includegraphics[width=\linewidth]{../results/figures/sensitivity_10000.pdf}
+\par{\small Hình 4. So sánh phân bố đầu vào ở n = 10.000.}
+\par\noindent\includegraphics[width=\linewidth]{../results/figures/sensitivity_100000.pdf}
+\par{\small Hình 5. So sánh phân bố đầu vào ở n = 100.000. Dấu x: timeout process.}
+\newpage
+\section{Giới hạn và kết luận}
+Chỉ một bộ random cho mỗi kích thước; lặp thời gian trên cùng dữ liệu không đánh giá biến thiên giữa nhiều seed. Kết quả phụ thuộc compiler, cấu hình CPU, cache, tải hệ thống, môi trường ảo hóa và phiên bản triển khai. Với mảng rất nhỏ, timer và nhiễu hệ điều hành có thể chiếm tỷ lệ lớn. Không đo memory footprint, cache misses hay số phép so sánh thực nghiệm. Giới hạn process khác thời gian sorting thuần; không suy diễn giá trị chính xác từ TO. Có thể tái lập trên một máy cố định bằng Makefile, dữ liệu lưu sẵn và script; khi thay đổi môi trường hoặc timeout phải sinh lại biểu đồ và bảng.
+
+Kết luận: độ phức tạp tiệm cận hữu ích để dự báo khả năng mở rộng nhưng không quyết định tuyệt đối thời gian thực tế. Dữ liệu gần có thứ tự có lợi cho Insertion, dữ liệu trùng lặp có lợi cho Quick ba miền, trong khi Heap và Merge cung cấp giới hạn worst case $O(n\log n)$. Chọn thuật toán phải xem xét cả kích thước, phân bố, bộ nhớ và tính ổn định.
+\section{Bảng phân công công việc}
+
+\begin{center}\begin{tabular}{p{.38\linewidth}p{.53\linewidth}}\toprule
+Sinh viên & Nhiệm vụ\\\midrule
+Nguyễn Nhật Khôi Nguyên -- 25521247 & Cài đặt và kiểm tra thuật toán, thực nghiệm, phân tích kết quả và tổng hợp báo cáo.\\
+\bottomrule\end{tabular}\end{center}
+\section{Tài liệu tham khảo}
+[1] Nguyễn Thị Ngọc Diễm, \emph{Bài tập chương tìm kiếm và sắp xếp}, đề assignment IT003, 3 trang.\par
+[2] Cormen, Leiserson, Rivest, Stein, \emph{Introduction to Algorithms}, 4th ed., MIT Press, 2022 (tài liệu nền tảng).\par
+[3] C++ reference, steady clock: \url{https://en.cppreference.com/w/cpp/chrono/steady_clock}.\par
+\end{document}
