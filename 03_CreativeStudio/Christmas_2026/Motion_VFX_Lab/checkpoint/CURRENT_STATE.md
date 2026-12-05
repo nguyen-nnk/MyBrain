@@ -1,5 +1,5 @@
-# Checkpoint 011 — Eden 2.0 L02
-Prior snapshot: [010](CHECKPOINT_010.md).
-- User requested one-shot L02, no sublabs. [Meadow wind test](../research/EDEN_2_L02_MEADOW_WIND.md): three methods A full warp / B spatial shading / C B + rooted high-frequency detail. Choose B for broad meadow, C selectively; no claim true blade animation. All raw protection/period checks pass; C sampled inverse determinant positive. Detail contribution small, visual and LED acceptance pending.
-- 1200 frames decoded; continuous internal seam near ordinary variation, independent MP4 seam elevated. No CapCut runtime. Local 16-file ZIP holds renderer and artifacts. Master unchanged, no AI generation or spend.
-- Next L03 Golden Stream, no L02 sublab. Carry limitations to L05 integration; preserve independent act styles and private assets.
+# Checkpoint 012 — Eden 2.0 L03
+Prior snapshot: [011](CHECKPOINT_011.md).
+- [Golden Stream one-shot](../research/EDEN_2_L03_GOLDEN_STREAM.md): A oscillating warp, B directional residual flow, C localized cascade/foam/ripples + anchored broad reflection. C candidate, B fallback; approximate masks and 2.5D, not fluid simulation.
+- 1000 decoded frames. Raw period and outside receiver exact; MP4 internal seam still elevated, not approved seamless. Source-frame still review only; no actual CapCut/LED validation.
+- Local 18-file ZIP with renderer/maps/media/QC and manifest. Master unchanged, no generation or spend. No sublab. Next L04 dynamic lighting, then L05 integrate and resolve quality limitations. Preserve private assets.
