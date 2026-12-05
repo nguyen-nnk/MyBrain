@@ -1,0 +1,2 @@
+# Archive scope
+This commit contains text/code recovery material, not all original Continuity Kit or Full Lab Archive binary files. Source text read from attached historical documents; restore snapshot remains immutable. Omitted/unavailable in this import: none of the requested historical text items. Additional ZIPs, masks, videos, original master images and third-party research assets are not committed. Keep private offline copies. Verify original code against archive before execution; no scripts re-run in this import.

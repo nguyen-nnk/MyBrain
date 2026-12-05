@@ -1,0 +1,15 @@
+{
+  "decoded_frames": 400,
+  "duration_seconds": 16,
+  "fps": 25,
+  "resolution": [
+    1920,
+    1280
+  ],
+  "seam_mean_abs_difference_half_res_rgb": 1.1541314019097222,
+  "adjacent_frame_median": 0.13683756510416667,
+  "adjacent_frame_p95": 0.1959906141493055,
+  "adjacent_frame_max": 1.3185796440972222,
+  "first_encode_seam": 1.1962456597222222,
+  "size_bytes": 16149236
+}

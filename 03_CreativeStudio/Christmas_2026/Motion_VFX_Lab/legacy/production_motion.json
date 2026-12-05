@@ -1,0 +1,34 @@
+{
+  "loop_seconds": 16,
+  "cloud_scroll_px": 160,
+  "gust_groups": {
+    "left_canopy": "10_Animation_Config/Wind_Group_Left_Canopy.png",
+    "right_canopy": "10_Animation_Config/Wind_Group_Right_Canopy.png",
+    "midground_plants": "10_Animation_Config/Wind_Group_Midground_Plants.png",
+    "foreground_plants": "10_Animation_Config/Wind_Group_Foreground_Plants.png"
+  },
+  "gust_phase_map": "10_Animation_Config/Gust_Phase_LeftToRight.png",
+  "water": {
+    "flowable_surface": "04_Motion_Mattes/Stream_Surface_Flowable_RGBA.png",
+    "flow_field": "04_Motion_Mattes/Stream_Flow_Field.npz",
+    "flow_zones": [
+      "04_Motion_Mattes/Flow_A_Plunge_Pool.png",
+      "04_Motion_Mattes/Flow_B_Upper_Bend.png",
+      "04_Motion_Mattes/Flow_C_Rock_Channel.png",
+      "04_Motion_Mattes/Flow_D_Shallow_Bend.png",
+      "04_Motion_Mattes/Flow_E_Foreground.png"
+    ],
+    "rock_keepout": "04_Motion_Mattes/Stream_Exposed_Rocks_Keepout.png"
+  },
+  "do_not_move": [
+    "03_Left_Rigid_Wood_and_Twigs",
+    "05_Right_Rigid_Wood_and_Twigs",
+    "terrain/rocks/background base"
+  ],
+  "lighting": [
+    "04_Motion_Mattes/Dappled_Light_Receivers.png",
+    "04_Motion_Mattes/Sky_Transmission.png",
+    "04_Motion_Mattes/Water_Reflection_Highlights.png",
+    "04_Motion_Mattes/Waterfall_Foam_Highlights.png"
+  ]
+}

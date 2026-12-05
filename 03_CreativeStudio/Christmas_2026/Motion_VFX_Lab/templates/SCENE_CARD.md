@@ -1,0 +1,14 @@
+# Scene card
+- Scene ID / act / script source / cue lines:
+- Master path / SHA-256 / dimensions / color profile:
+- Owner approval and version:
+- Narrative intent / actor safe zone / stage rhythm:
+- Observations: depth, materials, light, occlusion, fixed geometry:
+- Motion signature / causality / static holdouts:
+- Modules needed (ambient, hold, event, transition, safe):
+- Entry / exit states; transition neighbors and acceptable delay:
+- Alternatives / trade-offs / research gaps / references and licenses:
+- Layer manifest / clean plate / masks / flow units / motion envelope:
+- Motion Lab A/B, preview, actual measured result:
+- QC: static, motion, seam, decode, playback, stage, user approval:
+- Open issues / rejected methods / next gate:

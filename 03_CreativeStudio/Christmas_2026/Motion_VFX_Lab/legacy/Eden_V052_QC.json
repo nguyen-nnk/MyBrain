@@ -1,0 +1,14 @@
+{
+  "file": "Eden_V052_LED_Loop_16s.mp4",
+  "width": 1920,
+  "height": 1280,
+  "fps": 25.0,
+  "frame_count": 400,
+  "duration_sec": 16.0,
+  "decoded_frames_ok": 400,
+  "seam_mean_abs_diff_last_to_first": 1.4677014350891113,
+  "notes": [
+    "V05.2 adds selective flower-cluster sways, colored pollen clusters, lighter ground/top shadow treatment, and canopy-linked shadow motion.",
+    "Loop is periodic at source render; encoded seam may still have minor H.264 residual difference."
+  ]
+}
