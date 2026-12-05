@@ -1,0 +1,15 @@
+# Eden 2.0 — final Canva motion reference study
+User reviewed L05 24s: motion lacks precise object correspondence, needs stronger stage-readable motion, even somewhat exaggerated. Supplied one final 5s Canva image-to-video reference; study only, no further lab series or production render in this turn.
+Source 3840x2160 H264 BT709 30fps 150 frames decoded. Compare first 5s of L05 at common 960x540, 30fps (L05 native 25fps resampled with duplicates). DIS dense flow 29 pairs at 5-frame lag, partial affine fit from 3 candidate rigid ROIs removed; per-ROI spatial p90 then median across pairs. LK surviving forward-backward consistent features, max excursion relative to initial after rigid-track affine subtraction, p90 by ROI. Approximate flow includes brightness and generated texture changes, imperfect static masks and sparse tracks; not true geometry or precise object velocities. Still sheets inspected, no LED playback.
+| ROI | Canva flow | L05 flow | Canva excursion | L05 excursion |
+|---|---:|---:|---:|---:|
+| Fern |1.229|.047|15.709|2.007|
+| Broadleaf |1.542|.074|10.302|1.871|
+| Orchids |1.768|.003|18.690|.171|
+| Canopy |.914|.066|10.132|.459|
+| Blossom |1.021|.116|13.304|2.634|
+| Meadow |.311|.029|5.574|.167|
+| Water |.912|.206|8.556|1.295|
+| Cascade |.115|.057|2.102|.341|
+Units px at common resolution, flow over 0.167s; not matched motion phase. Palm/haze too few reliable tracks. Canva adjacent median RGB MAE 1.058; first-last 12.438, not a verified loop. Rigid candidate regions also show motion (left rock/trunk), avoid copying possible deformation. Sample shows strong local foliage motion on different depth planes, distinct broadleaf and flower silhouettes, relatively calm clearing, water highlights. Cannot infer Canva's internal implementation.
+L05 audit: extra local polygons nominal amp 1.6–2.4px at 960x540 before edge feather and anchor weighting; only two actual prior rigs. Improve semantic object coverage before amplitude. Object-first independent RGBA where silhouette must move, layered overlaps and reveal-band reconstruction, edge color decontamination; fixed heavy branches, rock, soil, roots; source+destination holdouts. Target provisional excursion ranges at 960x540: foreground tips 8–16px, orchids/flowers 8–15px, canopy 6–12px, middle foliage 3–8px, conditional on matte/reveal quality. Not hard values or universal scaling; water uses directional advection and independent specular/cascade. Shared gust with distinct organ stiffness, phase and depth. Test native and 480x270/320x180, silhouette visibility, static protection, deformation integrity, reveal stress, regional seam, then user review. Actual LED dimensions unknown. No forced layer count. Keep L01–L05 methods, prioritize art quality, no more independent lab unless a concrete failure requires it. Next G4 production decomposition, G5 actual pilot after assets quality gate. No generation or credit use, master unchanged. Private ZIP Eden_Canva_Reference_Study.zip contains numeric QC, analysis script and image sheets; CRC clean. No public source or derivatives.

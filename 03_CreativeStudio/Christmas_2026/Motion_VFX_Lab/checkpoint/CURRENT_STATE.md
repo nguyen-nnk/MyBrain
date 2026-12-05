@@ -1,5 +1,5 @@
-# Checkpoint 014 — Eden 2.0 L05
-Prior snapshot: [013](CHECKPOINT_013.md).
-- [Integrated Eden one-shot](../research/EDEN_2_L05_INTEGRATED.md): common 12s clock, actual L01–L04 code/maps, nine extra local foliage warps, particle alpha lifecycle, animated-composite relighting. Three silent previews, 1250 decoded frames. 960x540 lab only.
-- Raw period endpoint exact; raw water seam marginally >P95; all measured continuous MP4 internal ROIs below P95; file wrap remains elevated. No actual CapCut/LED test, physical simulation or complete production decomposition. Master unchanged.
-- Private ZIP includes complete dependencies and renderer; public notes only. L01–L05 completed experimental research; next user review and production pilot, not sublab. Prior unresolved matte/clean plate, strong gust, audio sync and stage specs still apply. No AI generation or spend.
+# Checkpoint 015 — Canva reference and motion art direction
+Prior snapshot: [014](CHECKPOINT_014.md).
+- User reviewed L05 and requested precise object-based layer separation plus substantially more readable motion for stage LED. One final 5s Canva reference analyzed; [study](../research/EDEN_2_CANVA_MOTION_REFERENCE.md). Direct 150-frame decode, 29 flow pairs, approximate regional tracking vs L05 first 5s. Clear motion gap, especially foreground and canopy; reference not seamless and some possible rigid-region drift.
+- New production rule: object-first coverage and occlusion/reveal assets before stronger amplitude, calibrated per material and distance, assess at reduced view size. Provisional pixel envelopes in study, not locked settings. Preserve master/camera, scene style, fixed structures and actor-safe clearing.
+- L01–L05 research remains complete; no new lab series. Next G4 production layer decomposition and asset QC, then ED-A pilot. No production render or AI spend in this turn. Private reference, media, QC and sheets not published. Actual stage specs unknown.
