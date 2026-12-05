@@ -1,0 +1,5 @@
+# Checkpoint 016 — Eden 2.0 Production G4 build 01
+Prior snapshot: [015](CHECKPOINT_015.md).
+- User approved production. [G4 object layer build](../production/EDEN_2_G4_OBJECT_LAYERS.md): 42 exported RGBA candidates, base proxy, 21 overlap pairs, native master unchanged. 13 priority rig candidates, 17 limited/grouped, 12 held. Rest recomposite exact; full-target rigid-core stress FAIL (841/894 changed pixels), reduced 10-layer selected still stress 0 on that authored core. Not final asset approval or motion video.
+- Private self-contained ZIP with master, scripts, maps, layers, stress reviews and QC; CRC and hashes verified. Public notes only. No generative inpainting, no AI spend. Some matte/hidden strips/attachment geometry remain weak.
+- Next targeted G4 correction of those specific assets and ED-A production pilot, no new research lab. Carry forward Canva readability benchmark, L01–L05, audio cue map and CapCut seam QC.
