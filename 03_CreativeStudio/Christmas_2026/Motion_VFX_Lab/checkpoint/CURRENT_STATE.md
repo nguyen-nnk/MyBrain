@@ -1,6 +1,5 @@
-# Checkpoint 008 — Eden 2.0 G2/G3
-Prior snapshot: [007](CHECKPOINT_007.md).
-- Owner supplied five stage-reference stills and explicitly requests no full reference video analysis; focus our Eden. Enough for qualitative stage mood, not choreography/timing.
-- Master reopened, hash matches intake; old skill/source reviewed. New golden stream invalidates old cool-color preference and coordinate masks. No reuse of old layer coordinates.
-- [Eden 2.0 research and blueprint v0.1](../research/EDEN_2_MOTION_RESEARCH_v0.1.md): primary-source research, proposed material map, motion states and isolated lab plan. Document research only, not new tested skill.
-- Next: G4/G5 small botanical/grass/stream crops, compare alternatives and QC before full layer build. No additional reference video needed now. Keep private cue map and screenshots outside public repo. No master edits, AI generation, motion rendering or credit use in this turn.
+# Checkpoint 009 — Eden 2.0 L01 experimental
+Prior snapshot: [008](CHECKPOINT_008.md).
+- User approved first botanical lab. [L01 test report](../research/EDEN_2_L01_BOTANICAL_v0.1.md). Two actual-master crops, three motion approaches; 9 video clips, 200 frames each decoded. Local 53-file ZIP holds scripts, media and QC. Public repo stores methods/results only.
+- Anchor/outer ROI locality passes measured raw tests for B/C; static source matching numerical pass; matte/occlusion partial or fail, H264 decoded seam partial. Flower ghost/blur and removal proxy not production quality. All-intra diagnostic not improvement. Do not scale to whole scene yet.
+- Next: refine botanical hierarchy/mattes in narrow reveal strips, then meadow L02 and golden stream L03; stage specifications and CapCut verification remain unknown. No master changes, AI credit use or full production.
