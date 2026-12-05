@@ -1,5 +1,5 @@
-# Checkpoint 013 — Eden 2.0 L04
-Prior snapshot: [012](CHECKPOINT_012.md).
-- [Dynamic Lighting one-shot](../research/EDEN_2_L04_DYNAMIC_LIGHTING.md): A global grade, B localized relight, C linked procedural lighting, five emotional states. C candidate; B fallback. Reused L02/L03 maps; approximate depth/occlusion, no physical relighting or geometry motion.
-- 1100 decoded frames. Raw ambient exact periodic endpoint but reflection ROI seam exceeds P95. Continuous encode internal full-frame seam below P95, file seam elevated. No CapCut/LED verification. Silent compressed state demo not audio timing.
-- Private 20-file ZIP includes renderer, original receiver inputs, maps, QC and three clips. Master unchanged, no spend or generation. Next L05 integrated one-shot pilot: common phase/timebase, overlap/relight order, particle lifecycle, local seam and stage visibility. No L04 sublab.
+# Checkpoint 014 — Eden 2.0 L05
+Prior snapshot: [013](CHECKPOINT_013.md).
+- [Integrated Eden one-shot](../research/EDEN_2_L05_INTEGRATED.md): common 12s clock, actual L01–L04 code/maps, nine extra local foliage warps, particle alpha lifecycle, animated-composite relighting. Three silent previews, 1250 decoded frames. 960x540 lab only.
+- Raw period endpoint exact; raw water seam marginally >P95; all measured continuous MP4 internal ROIs below P95; file wrap remains elevated. No actual CapCut/LED test, physical simulation or complete production decomposition. Master unchanged.
+- Private ZIP includes complete dependencies and renderer; public notes only. L01–L05 completed experimental research; next user review and production pilot, not sublab. Prior unresolved matte/clean plate, strong gust, audio sync and stage specs still apply. No AI generation or spend.
