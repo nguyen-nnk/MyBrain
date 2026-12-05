@@ -1,6 +1,6 @@
-# Checkpoint 007 — Audio intake and dramaturgy draft
-Prior snapshot: [006](CHECKPOINT_006.md).
-- R02 intake: two audio demos received, local MP3 hashes match Drive metadata. Working script re-read. 33-row local cue map and signal QC created; detailed timing and soundtrack remain private.
-- [R02 method notes](../research/R02_AUDIO_DRAMATURGY_v0.1.md). Musical theatre vs epic dance require different motion grammar. Hard sync anchors, flexible windows and soft phrase cues distinguished.
-- Red Sea time budget much shorter than generic earlier loop plan; exact second staff cue unresolved. Cain initial offering plate, Eden forbidden-tree blocking, Egypt insertion and final Act III handoff need review. YouTube source unavailable; no choreography inspection claim.
-- Next: review cue map, verify audio/action onsets in CapCut, then Eden 2.0 blueprint and targeted R&D. No generation, no credit spend, no master edits. Public archive does not include soundtrack, private links, or complete tracer.
+# Checkpoint 008 — Eden 2.0 G2/G3
+Prior snapshot: [007](CHECKPOINT_007.md).
+- Owner supplied five stage-reference stills and explicitly requests no full reference video analysis; focus our Eden. Enough for qualitative stage mood, not choreography/timing.
+- Master reopened, hash matches intake; old skill/source reviewed. New golden stream invalidates old cool-color preference and coordinate masks. No reuse of old layer coordinates.
+- [Eden 2.0 research and blueprint v0.1](../research/EDEN_2_MOTION_RESEARCH_v0.1.md): primary-source research, proposed material map, motion states and isolated lab plan. Document research only, not new tested skill.
+- Next: G4/G5 small botanical/grass/stream crops, compare alternatives and QC before full layer build. No additional reference video needed now. Keep private cue map and screenshots outside public repo. No master edits, AI generation, motion rendering or credit use in this turn.
