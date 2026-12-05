@@ -1,5 +1,6 @@
-# Checkpoint 009 — Eden 2.0 L01 experimental
-Prior snapshot: [008](CHECKPOINT_008.md).
-- User approved first botanical lab. [L01 test report](../research/EDEN_2_L01_BOTANICAL_v0.1.md). Two actual-master crops, three motion approaches; 9 video clips, 200 frames each decoded. Local 53-file ZIP holds scripts, media and QC. Public repo stores methods/results only.
-- Anchor/outer ROI locality passes measured raw tests for B/C; static source matching numerical pass; matte/occlusion partial or fail, H264 decoded seam partial. Flower ghost/blur and removal proxy not production quality. All-intra diagnostic not improvement. Do not scale to whole scene yet.
-- Next: refine botanical hierarchy/mattes in narrow reveal strips, then meadow L02 and golden stream L03; stage specifications and CapCut verification remain unknown. No master changes, AI credit use or full production.
+# Checkpoint 010 — Eden 2.0 L01 v0.2
+Prior snapshot: [009](CHECKPOINT_009.md).
+- User asked to continue botanical hierarchy and check context; actual token count/remaining context not available. Maintain independent checkpoint; no claim full chat retention.
+- [L01 hierarchical test report](../research/EDEN_2_L01_HIERARCHICAL_v0.2.md). Parent/child FK + soft 2D skinning, D/E matched-field, alpha refinement and reveal envelope. Rejected initial negative Jacobian; revised sampled determinant positive and inverse residual <.04px. D/E rest/protection/period exact in raw tests.
+- Still no verified production clean plate, true per-leaf segmentation or strong gust; flower matte partial. H264 continuous internal seam near normal changes, file boundary still elevated. No CapCut/LED verification.
+- Local 36-file ZIP holds exact renderer, media, input crop/mattes and QC; preserve privately. Public repo notes only. Next L02 meadow and L03 golden stream, then integrated pilot; revisit botanicals before full production. No master edits, AI generation or spend.
