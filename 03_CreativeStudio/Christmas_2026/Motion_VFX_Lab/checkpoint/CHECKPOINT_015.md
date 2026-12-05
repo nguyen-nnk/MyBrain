@@ -1,0 +1,5 @@
+# Checkpoint 015 — Canva reference and motion art direction
+Prior snapshot: [014](CHECKPOINT_014.md).
+- User reviewed L05 and requested precise object-based layer separation plus substantially more readable motion for stage LED. One final 5s Canva reference analyzed; [study](../research/EDEN_2_CANVA_MOTION_REFERENCE.md). Direct 150-frame decode, 29 flow pairs, approximate regional tracking vs L05 first 5s. Clear motion gap, especially foreground and canopy; reference not seamless and some possible rigid-region drift.
+- New production rule: object-first coverage and occlusion/reveal assets before stronger amplitude, calibrated per material and distance, assess at reduced view size. Provisional pixel envelopes in study, not locked settings. Preserve master/camera, scene style, fixed structures and actor-safe clearing.
+- L01–L05 research remains complete; no new lab series. Next G4 production layer decomposition and asset QC, then ED-A pilot. No production render or AI spend in this turn. Private reference, media, QC and sheets not published. Actual stage specs unknown.

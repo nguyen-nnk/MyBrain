@@ -1,5 +1,5 @@
-# Checkpoint 015 — Canva reference and motion art direction
-Prior snapshot: [014](CHECKPOINT_014.md).
-- User reviewed L05 and requested precise object-based layer separation plus substantially more readable motion for stage LED. One final 5s Canva reference analyzed; [study](../research/EDEN_2_CANVA_MOTION_REFERENCE.md). Direct 150-frame decode, 29 flow pairs, approximate regional tracking vs L05 first 5s. Clear motion gap, especially foreground and canopy; reference not seamless and some possible rigid-region drift.
-- New production rule: object-first coverage and occlusion/reveal assets before stronger amplitude, calibrated per material and distance, assess at reduced view size. Provisional pixel envelopes in study, not locked settings. Preserve master/camera, scene style, fixed structures and actor-safe clearing.
-- L01–L05 research remains complete; no new lab series. Next G4 production layer decomposition and asset QC, then ED-A pilot. No production render or AI spend in this turn. Private reference, media, QC and sheets not published. Actual stage specs unknown.
+# Checkpoint 016 — Eden 2.0 Production G4 build 01
+Prior snapshot: [015](CHECKPOINT_015.md).
+- User approved production. [G4 object layer build](../production/EDEN_2_G4_OBJECT_LAYERS.md): 42 exported RGBA candidates, base proxy, 21 overlap pairs, native master unchanged. 13 priority rig candidates, 17 limited/grouped, 12 held. Rest recomposite exact; full-target rigid-core stress FAIL (841/894 changed pixels), reduced 10-layer selected still stress 0 on that authored core. Not final asset approval or motion video.
+- Private self-contained ZIP with master, scripts, maps, layers, stress reviews and QC; CRC and hashes verified. Public notes only. No generative inpainting, no AI spend. Some matte/hidden strips/attachment geometry remain weak.
+- Next targeted G4 correction of those specific assets and ED-A production pilot, no new research lab. Carry forward Canva readability benchmark, L01–L05, audio cue map and CapCut seam QC.
