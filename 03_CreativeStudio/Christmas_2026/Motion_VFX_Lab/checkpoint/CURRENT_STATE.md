@@ -1,5 +1,5 @@
-# Checkpoint 021 — Eden Act I deadline delivery
-Prior snapshot: [020](CHECKPOINT_020.md).
-- [Delivery report](../production/EDEN_2_ACT1_DELIVERY.md). Owner requests completion tonight. Self-produced 17 old + 2 refined motion layers, 8s/16s candidate, no dense warp. Still not Canva-equivalent; no full autonomous act.
-- Deadline fallback delivered full 400.92s Act I (10023 frames, 720p25) using 4.2s forward motion-compensated Canva cycle plus L04 relighting and tracer cues; audio and silent MP4. Final GOP251 fixes most periodic codec seams, 95/95 full/canopy/foreground, 94/95 water under P95 on downscaled decoded QC. Do not use first GOP105 export as final. No new generation/spend, master unchanged. No actual LED/CapCut or exact soundtrack cue validation.
-- Private restore kit with sources/scripts/QC, CRC/SHA verified; final media separate; no public binaries. Next user review of final edit and stage timing, plan subsequent scenes. Autonomous clean plates and true amodal decomposition remain incomplete; retain knowledge and avoid High Coverage. Final fade black, Cain transition still pending.
+# Checkpoint 022 — Eden transition blueprint
+Prior snapshot: [021](CHECKPOINT_021.md).
+- Owner reviewed full draft: needs moving narrative transitions, not one repeated loop. [Transition & production blueprint](../production/EDEN_2_TRANSITION_BLUEPRINT.md). Reopened three mood PNGs, master, 192-frame Canva transition and source audio metadata; A/B/C target grades, D/F derived proposals.
+- Proposed T01 3:03–3:23 dusk, T02 4:26–4:34 serpent smoke, T03 5:24–5:32 late B→C (movable, not tracer), T04 5:40–5:46 false peace, E01 6:03–6:07 Fall; holds and provisional out to 6:40.92. Keep cue phase continuous, no static RGB blending, no camera drift, no High Coverage.
+- Next implement moving grade fits and T01/T02 first; then remaining modules and continuous assembly. Actual thunder alignment, actor blocking, stage smoke, LED specs, Cain transition and CapCut QC pending. Planning only; no new video or AI spend, private assets unchanged.
