@@ -1,5 +1,6 @@
-# Checkpoint 018 — Eden Production Pilot 02
-Prior snapshot: [017](CHECKPOINT_017.md).
-- [Pilot 02 report](../production/EDEN_2_PARADISE_PILOT_02.md). A padded radial rig + reference-guided dense foliage, 30 active RGBA layers. B high-coverage original-master vector warp over decoded A (second encode, not complete layer separation). Master unchanged. 5 clips, 1800 decoded frames, 8s cycle / 1280x720 /25fps. Private 118-file ZIP verified; depends on G4 ZIP.
-- A fixes crop guard restriction and improves all 7 benchmark flow metrics vs Pilot 01. B exceeds Canva flow proxy in 5/7 and excursion proxy in 4/7. Broadleaf and meadow remain below reference; B may be too strong/blurred or distort flowers, water. No artistic equivalence claim. Sampled geometry checks positive; measured rigid guards preserved in respective comparisons. A all six internal ROIs under P95, B full-frame internal under P95 only. File wrap not accepted.
-- Next user A/B visual review and targeted production adjustments; prioritize actual object fidelity/readability over numbers. No new lab series, no AI spend, no master edits, no audio/LED/CapCut validation. Public notes only.
+# Checkpoint 019 — Eden production review / asset-first reset
+Prior snapshot: [018](CHECKPOINT_018.md).
+- Owner reviewed Pilot 02: Object foundation acceptable but not polished enough; High Coverage rejected aesthetically. Wants one more autonomous production attempt before possible Canva loop extension. [Review and proposed next gate](../production/EDEN_2_PILOT02_REVIEW.md).
+- Reopened G4 solo/plate sheets, G4/Pilot02 documentation and High Coverage source. Root bottleneck: object segmentation, attachment, independent background/reveal reconstruction. Do not treat exact rest reconstruction or optical flow metrics as artistic acceptance.
+- Retain Object baseline and archive High Coverage as rejected. Proposed next: small representative asset-first repair batch, independent hide/reveal checks at target motion, then animate/expand after review. No new research series. Fallback: motion-aware extension of private 5s Canva clip; not seamless as-is.
+- Review only; no new media or generation/spend, master unchanged. No private assets published.

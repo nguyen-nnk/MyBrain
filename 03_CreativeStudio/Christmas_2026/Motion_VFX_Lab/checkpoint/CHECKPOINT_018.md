@@ -1,0 +1,5 @@
+# Checkpoint 018 — Eden Production Pilot 02
+Prior snapshot: [017](CHECKPOINT_017.md).
+- [Pilot 02 report](../production/EDEN_2_PARADISE_PILOT_02.md). A padded radial rig + reference-guided dense foliage, 30 active RGBA layers. B high-coverage original-master vector warp over decoded A (second encode, not complete layer separation). Master unchanged. 5 clips, 1800 decoded frames, 8s cycle / 1280x720 /25fps. Private 118-file ZIP verified; depends on G4 ZIP.
+- A fixes crop guard restriction and improves all 7 benchmark flow metrics vs Pilot 01. B exceeds Canva flow proxy in 5/7 and excursion proxy in 4/7. Broadleaf and meadow remain below reference; B may be too strong/blurred or distort flowers, water. No artistic equivalence claim. Sampled geometry checks positive; measured rigid guards preserved in respective comparisons. A all six internal ROIs under P95, B full-frame internal under P95 only. File wrap not accepted.
+- Next user A/B visual review and targeted production adjustments; prioritize actual object fidelity/readability over numbers. No new lab series, no AI spend, no master edits, no audio/LED/CapCut validation. Public notes only.
