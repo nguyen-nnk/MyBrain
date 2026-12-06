@@ -1,5 +1,5 @@
-# Checkpoint 020 — Eden G4 asset-first refinement
-Prior snapshot: [019](CHECKPOINT_019.md).
-- [Representative asset refinement](../production/EDEN_2_G4_ASSET_FIRST_REFINEMENT.md): four independent local RGBA/clean plate packages, traced candidate attachments and 17 sampled poses each. Actual master unchanged. No Canva RGB, AI generation, video or full 42-layer replacement.
-- Broadleaf PARTIAL, orchid PARTIAL priority, fern and canopy HOLD. Independent plate review reveals residual background/attachment problems. Do not treat sampled geometry stability or low average rest MAE as acceptance; max pixel errors remain.
-- Private 67-file ZIP self-contained with master/scripts/maps/reviews/QC, CRC/SHA checked. Public notes only. Next user visual review and specific structural repair before animation or scaling; consider approved targeted inpainting if classical plate remains insufficient. Plan B remains separate.
+# Checkpoint 021 — Eden Act I deadline delivery
+Prior snapshot: [020](CHECKPOINT_020.md).
+- [Delivery report](../production/EDEN_2_ACT1_DELIVERY.md). Owner requests completion tonight. Self-produced 17 old + 2 refined motion layers, 8s/16s candidate, no dense warp. Still not Canva-equivalent; no full autonomous act.
+- Deadline fallback delivered full 400.92s Act I (10023 frames, 720p25) using 4.2s forward motion-compensated Canva cycle plus L04 relighting and tracer cues; audio and silent MP4. Final GOP251 fixes most periodic codec seams, 95/95 full/canopy/foreground, 94/95 water under P95 on downscaled decoded QC. Do not use first GOP105 export as final. No new generation/spend, master unchanged. No actual LED/CapCut or exact soundtrack cue validation.
+- Private restore kit with sources/scripts/QC, CRC/SHA verified; final media separate; no public binaries. Next user review of final edit and stage timing, plan subsequent scenes. Autonomous clean plates and true amodal decomposition remain incomplete; retain knowledge and avoid High Coverage. Final fade black, Cain transition still pending.

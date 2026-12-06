@@ -1,0 +1,5 @@
+# Checkpoint 020 — Eden G4 asset-first refinement
+Prior snapshot: [019](CHECKPOINT_019.md).
+- [Representative asset refinement](../production/EDEN_2_G4_ASSET_FIRST_REFINEMENT.md): four independent local RGBA/clean plate packages, traced candidate attachments and 17 sampled poses each. Actual master unchanged. No Canva RGB, AI generation, video or full 42-layer replacement.
+- Broadleaf PARTIAL, orchid PARTIAL priority, fern and canopy HOLD. Independent plate review reveals residual background/attachment problems. Do not treat sampled geometry stability or low average rest MAE as acceptance; max pixel errors remain.
+- Private 67-file ZIP self-contained with master/scripts/maps/reviews/QC, CRC/SHA checked. Public notes only. Next user visual review and specific structural repair before animation or scaling; consider approved targeted inpainting if classical plate remains insufficient. Plan B remains separate.
