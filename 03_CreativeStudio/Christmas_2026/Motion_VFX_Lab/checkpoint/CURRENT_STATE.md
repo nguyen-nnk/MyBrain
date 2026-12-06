@@ -1,5 +1,5 @@
-# Checkpoint 024 — Eden narrative revision review
-Prior snapshot: [023](CHECKPOINT_023.md).
-- [Owner feedback and revision plan](../production/EDEN_2_NARRATIVE_REVISION_REVIEW.md): preserve smooth transitions, correct overlap acceleration, crescent moon replaces sun from dusk, denser cold fog in A; T02 deliberate push/pull and controlled jolts, thick smoke with internal colored scattering. User revises fixed-camera assumption for T02.
-- Actual source comparison confirms ~33–37% apparent flow increase within overlap for both old and new clips, not proof new faster. Reference apparent scale peaks 1.311 at 4.583s, returns near 1.0. Research SideFX internal scattering, PBRT, Adobe velocity/blur; approximate 2.5D implementation proposed.
-- Review only; no new render or generation/spend, original master unchanged. Next revise carrier and A/T01/B/T02, user review before remaining narrative events. Stage specs, blocking, audio onset, CapCut and LED still unverified.
+# Checkpoint 025 — Eden Narrative Revision 02
+Prior snapshot: [024](CHECKPOINT_024.md).
+- [Revision 02 report](../production/EDEN_2_NARRATIVE_REVISION_02.md): retimed 105-frame carrier, T01 moonlit dusk and thicker cold fog, T02 2.5D internal colored smoke and controlled push/pull camera. A/B/C revised. Master unchanged. No AI spend.
+- Six silent 720p25 videos, 2345 decoded frames. Retiming improves measured overlap velocity ratios, not fully solved; raw wrap slightly worsens. Context 20/20 regional joins and ambient internal 15/15 <= P95; individual wraps elevated. Camera event affects P95. No full perceptual playback, LED/CapCut/audio verification or artistic approval.
+- Private 17-member package verified; requires private Canva source and G4 ZIP. No public media. Next user review before T03/T04/E01, D/F and final assembly. Approximate solar reconstruction and procedural 2.5D fog, not true volume simulation.

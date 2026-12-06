@@ -1,0 +1,5 @@
+# Checkpoint 024 — Eden narrative revision review
+Prior snapshot: [023](CHECKPOINT_023.md).
+- [Owner feedback and revision plan](../production/EDEN_2_NARRATIVE_REVISION_REVIEW.md): preserve smooth transitions, correct overlap acceleration, crescent moon replaces sun from dusk, denser cold fog in A; T02 deliberate push/pull and controlled jolts, thick smoke with internal colored scattering. User revises fixed-camera assumption for T02.
+- Actual source comparison confirms ~33–37% apparent flow increase within overlap for both old and new clips, not proof new faster. Reference apparent scale peaks 1.311 at 4.583s, returns near 1.0. Research SideFX internal scattering, PBRT, Adobe velocity/blur; approximate 2.5D implementation proposed.
+- Review only; no new render or generation/spend, original master unchanged. Next revise carrier and A/T01/B/T02, user review before remaining narrative events. Stage specs, blocking, audio onset, CapCut and LED still unverified.
