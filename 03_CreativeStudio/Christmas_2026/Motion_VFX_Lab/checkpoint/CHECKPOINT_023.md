@@ -1,0 +1,5 @@
+# Checkpoint 023 — Eden moving states and T01/T02
+Prior snapshot: [022](CHECKPOINT_022.md).
+- [Production report](../production/EDEN_2_MOVING_STATES_T01_T02.md): A/B/C moving color grades from supplied still targets, T01 dusk 20s, T02 serpent 8s with independent procedural fog, continuous 40.6s review. Six silent 720p25 clips, 2345 frames decoded. No new AI generation or master changes.
+- Context 20/20 measured region joins below/equal P95; ambient internal 15/15, independent MP4 wrap still elevated. Approximate target colors and depth/occlusion; no autonomous new object motion. Not soundtrack or LED approved. Private 15-member package verified; requires prior carrier/maps and original mood assets.
+- Next user visual review, then T03/T04/E01, D/F states and remaining modules, continuous final assembly. Keep cue phases, avoid static still crossfade and High Coverage. Actual stage smoke, thunder onset, LED/CapCut and Cain transition pending.
