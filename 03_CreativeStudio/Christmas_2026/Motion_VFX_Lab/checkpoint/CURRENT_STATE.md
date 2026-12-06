@@ -1,6 +1,5 @@
-# Checkpoint 017 — Eden 2.0 The Living Paradise pilot 01
-Prior snapshot: [016](CHECKPOINT_016.md).
-- [Pilot 01 report](../production/EDEN_2_PARADISE_PILOT_01.md): 42-layer stack re-peeled, 881 per-layer alpha pixels edited, 30 active objects, 12 static. Rooted radial bend, not complete skeletal rig or new clean plate recovery.
-- Three silent clips, 1280x720 12s/24s and 320x180 preview, 1500 frames decoded. Rest and authored rigid core geometry exact in measured test; positive sampled determinant. Raw and internal encoded seams within P95; file wrap elevated.
-- Canva benchmark: faster fern/broadleaf/water motion but excursions for several groups remain lower than L05; still far below Canva. Do not claim art acceptance. Need coverage, attachments and reveal repair; guard calibration restricts excursion.
-- Private 100-member pilot ZIP, CRC/hash verified, depends on G4 ZIP for reproduction. No public assets, AI generation/spend, actual audio sync or LED/CapCut test. Next user review and targeted production revision, no new lab series.
+# Checkpoint 018 — Eden Production Pilot 02
+Prior snapshot: [017](CHECKPOINT_017.md).
+- [Pilot 02 report](../production/EDEN_2_PARADISE_PILOT_02.md). A padded radial rig + reference-guided dense foliage, 30 active RGBA layers. B high-coverage original-master vector warp over decoded A (second encode, not complete layer separation). Master unchanged. 5 clips, 1800 decoded frames, 8s cycle / 1280x720 /25fps. Private 118-file ZIP verified; depends on G4 ZIP.
+- A fixes crop guard restriction and improves all 7 benchmark flow metrics vs Pilot 01. B exceeds Canva flow proxy in 5/7 and excursion proxy in 4/7. Broadleaf and meadow remain below reference; B may be too strong/blurred or distort flowers, water. No artistic equivalence claim. Sampled geometry checks positive; measured rigid guards preserved in respective comparisons. A all six internal ROIs under P95, B full-frame internal under P95 only. File wrap not accepted.
+- Next user A/B visual review and targeted production adjustments; prioritize actual object fidelity/readability over numbers. No new lab series, no AI spend, no master edits, no audio/LED/CapCut validation. Public notes only.

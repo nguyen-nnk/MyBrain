@@ -1,0 +1,6 @@
+# Checkpoint 017 — Eden 2.0 The Living Paradise pilot 01
+Prior snapshot: [016](CHECKPOINT_016.md).
+- [Pilot 01 report](../production/EDEN_2_PARADISE_PILOT_01.md): 42-layer stack re-peeled, 881 per-layer alpha pixels edited, 30 active objects, 12 static. Rooted radial bend, not complete skeletal rig or new clean plate recovery.
+- Three silent clips, 1280x720 12s/24s and 320x180 preview, 1500 frames decoded. Rest and authored rigid core geometry exact in measured test; positive sampled determinant. Raw and internal encoded seams within P95; file wrap elevated.
+- Canva benchmark: faster fern/broadleaf/water motion but excursions for several groups remain lower than L05; still far below Canva. Do not claim art acceptance. Need coverage, attachments and reveal repair; guard calibration restricts excursion.
+- Private 100-member pilot ZIP, CRC/hash verified, depends on G4 ZIP for reproduction. No public assets, AI generation/spend, actual audio sync or LED/CapCut test. Next user review and targeted production revision, no new lab series.
