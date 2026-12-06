@@ -1,5 +1,5 @@
-# Checkpoint 022 — Eden transition blueprint
-Prior snapshot: [021](CHECKPOINT_021.md).
-- Owner reviewed full draft: needs moving narrative transitions, not one repeated loop. [Transition & production blueprint](../production/EDEN_2_TRANSITION_BLUEPRINT.md). Reopened three mood PNGs, master, 192-frame Canva transition and source audio metadata; A/B/C target grades, D/F derived proposals.
-- Proposed T01 3:03–3:23 dusk, T02 4:26–4:34 serpent smoke, T03 5:24–5:32 late B→C (movable, not tracer), T04 5:40–5:46 false peace, E01 6:03–6:07 Fall; holds and provisional out to 6:40.92. Keep cue phase continuous, no static RGB blending, no camera drift, no High Coverage.
-- Next implement moving grade fits and T01/T02 first; then remaining modules and continuous assembly. Actual thunder alignment, actor blocking, stage smoke, LED specs, Cain transition and CapCut QC pending. Planning only; no new video or AI spend, private assets unchanged.
+# Checkpoint 023 — Eden moving states and T01/T02
+Prior snapshot: [022](CHECKPOINT_022.md).
+- [Production report](../production/EDEN_2_MOVING_STATES_T01_T02.md): A/B/C moving color grades from supplied still targets, T01 dusk 20s, T02 serpent 8s with independent procedural fog, continuous 40.6s review. Six silent 720p25 clips, 2345 frames decoded. No new AI generation or master changes.
+- Context 20/20 measured region joins below/equal P95; ambient internal 15/15, independent MP4 wrap still elevated. Approximate target colors and depth/occlusion; no autonomous new object motion. Not soundtrack or LED approved. Private 15-member package verified; requires prior carrier/maps and original mood assets.
+- Next user visual review, then T03/T04/E01, D/F states and remaining modules, continuous final assembly. Keep cue phases, avoid static still crossfade and High Coverage. Actual stage smoke, thunder onset, LED/CapCut and Cain transition pending.

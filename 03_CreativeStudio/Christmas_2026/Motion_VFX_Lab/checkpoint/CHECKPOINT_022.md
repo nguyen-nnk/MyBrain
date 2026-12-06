@@ -1,0 +1,5 @@
+# Checkpoint 022 — Eden transition blueprint
+Prior snapshot: [021](CHECKPOINT_021.md).
+- Owner reviewed full draft: needs moving narrative transitions, not one repeated loop. [Transition & production blueprint](../production/EDEN_2_TRANSITION_BLUEPRINT.md). Reopened three mood PNGs, master, 192-frame Canva transition and source audio metadata; A/B/C target grades, D/F derived proposals.
+- Proposed T01 3:03–3:23 dusk, T02 4:26–4:34 serpent smoke, T03 5:24–5:32 late B→C (movable, not tracer), T04 5:40–5:46 false peace, E01 6:03–6:07 Fall; holds and provisional out to 6:40.92. Keep cue phase continuous, no static RGB blending, no camera drift, no High Coverage.
+- Next implement moving grade fits and T01/T02 first; then remaining modules and continuous assembly. Actual thunder alignment, actor blocking, stage smoke, LED specs, Cain transition and CapCut QC pending. Planning only; no new video or AI spend, private assets unchanged.
